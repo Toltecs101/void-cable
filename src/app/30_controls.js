@@ -23,9 +23,17 @@ async function enterFS(){
   pokeFsBar();$("fscouch").hidden=store("voidcable.fscouch")==="0";
   setTimeout(()=>{if(mode==="video")resyncVideo()},400);
 }
+/* turning a phone sideways while the TV is up fills the screen; turning it back puts you in the room again */
+const sideways=matchMedia("(orientation:landscape) and (max-height:500px)");
+function turned(){
+  const on=document.body.classList.contains("tvmode");
+  if(sideways.matches&&view==="tv"&&!on&&!fsElement()&&$("sheet").hidden){document.body.classList.add("tvmode","turned");pokeFsBar();$("fscouch").hidden=store("voidcable.fscouch")==="0"}
+  else if(!sideways.matches&&document.body.classList.contains("turned"))document.body.classList.remove("tvmode","turned");
+}
+sideways.addEventListener?.("change",()=>setTimeout(turned,120));
 function exitFS(){
   if(fsElement()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
-  document.body.classList.remove("tvmode");
+  document.body.classList.remove("tvmode","turned");
   setTimeout(()=>{if(mode==="video")resyncVideo()},300);
 }
 let fsT;function pokeFsBar(){const b=$("fsbar");b.classList.remove("fade");clearTimeout(fsT);fsT=setTimeout(()=>b.classList.add("fade"),3500)}

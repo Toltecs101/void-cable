@@ -512,3 +512,13 @@ body.remotemode .app,body.remotemode #nav,body.remotemode .view{display:none}
   .float,.float.up{animation:fadeout 2s forwards}@keyframes fadeout{to{opacity:0}}
   .screen.booting .pwr{display:none}body[data-crt="full"] .crt::after{animation:none;display:none}
 }
+
+/* the smallest phones */
+@media (max-width:360px){
+  .logo{font-size:17px;gap:5px}
+  .deck-b{gap:4px}.deck-b .key{font-size:10px;padding:0 2px;gap:4px}
+}
+
+/* the silhouettes in front of the picture belong to full screen only */
+.screen:not(:fullscreen) #fscouch{display:none}
+body.tvmode .screen #fscouch:not([hidden]){display:block}

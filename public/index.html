@@ -530,6 +530,16 @@ body.remotemode .app,body.remotemode #nav,body.remotemode .view{display:none}
   .screen.booting .pwr{display:none}body[data-crt="full"] .crt::after{animation:none;display:none}
 }
 
+/* the smallest phones */
+@media (max-width:360px){
+  .logo{font-size:17px;gap:5px}
+  .deck-b{gap:4px}.deck-b .key{font-size:10px;padding:0 2px;gap:4px}
+}
+
+/* the silhouettes in front of the picture belong to full screen only */
+.screen:not(:fullscreen) #fscouch{display:none}
+body.tvmode .screen #fscouch:not([hidden]){display:block}
+
 </style>
 </head>
 <body data-crt="soft" data-skin="night" data-view="tv">
@@ -828,7 +838,7 @@ const CHANNELS = [
   {id:"void-prime", num:"7", name:"VOID PRIME", type:"prime", icon:"⭐", blurb:"Real TV hours, Eastern time. Cartoons at dawn, anime after midnight."},
   {id:"after-hours", num:"54", name:"AFTER HOURS", type:"archive", minDur:600, breaks:"cn00s", icon:"🌙", blurb:"Past midnight. The cartoons got weird.",
    q:'(title:("adult swim") OR subject:("adult swim") OR title:("[adult swim]")) AND mediatype:movies'},
-  {id:"toon-time", num:"2", name:"TOON TIME", type:"archive", icon:"🥫", blurb:"Popeye, Betty Boop and the rubber-hose gang.",
+  {id:"toon-time", num:"2", name:"TOON TIME", type:"archive", exclude:/(banned|censored)/i, icon:"🥫", blurb:"Popeye, Betty Boop and the rubber-hose gang.",
    maxYear:1975, q:'(collection:(animationandcartoons) OR subject:(cartoon) OR subject:(cartoons) OR subject:(animation) OR subject:(animated)) AND mediatype:movies AND (title:(Popeye) OR title:("Betty Boop") OR title:(Fleischer) OR title:("Felix the Cat") OR title:("Merrie Melodies") OR title:("Looney Tunes") OR title:(Superman))'},
   {id:"kids-club", num:"4", name:"KIDS CLUB", type:"archive", icon:"🧃", blurb:"Saturday mornings, taped off the network.",
    q:'(title:("Fox Kids") OR title:("Kids WB") OR title:("Kids\' WB") OR title:("One Saturday Morning") OR title:("Disney Afternoon") OR title:("ABC Saturday")) AND mediatype:movies'},
@@ -847,7 +857,7 @@ const CHANNELS = [
    ids:["CCF-2000","blank-vhs-cn-2000s"],
    q:'title:("Cartoon Network") AND (year:[2000 TO 2009] OR title:(2000 OR 2001 OR 2002 OR 2003 OR 2004 OR 2005 OR 2006 OR 2007 OR 2008 OR 2009)) AND mediatype:movies',
    exclude:/(adult swim|\[as\]|commercial)/i},
-  {id:"slime-time", num:"31", name:"SLIME TIME", type:"archive", maxYear:2004, minDur:600, limit:18, exclude:/(recreation|kirby|\blogo\b|csupo|promo break|ad break|commercial for|nick ?jr|credits)/i, icon:"🟢", blurb:"Nick in the 90s. Get slimed.",
+  {id:"slime-time", num:"31", name:"SLIME TIME", type:"archive", maxYear:2004, minDur:600, limit:18, exclude:/(my little pony|recreation|kirby|\blogo\b|csupo|promo break|ad break|commercial for|nick ?jr|credits)/i, icon:"🟢", blurb:"Nick in the 90s. Get slimed.",
    q:'(title:(Nickelodeon) OR title:(Nicktoons) OR title:("Nick in the Afternoon")) AND '+TAPE_Q+' AND mediatype:movies'},
   {id:"anime-04", num:"56", name:"ANIME NIGHT", type:"archive", breaks:"toonami", icon:"🌸", blurb:"English dubs off Toonami and Adult Swim. Stay up late.",
    // Only tapes recorded off US Toonami / Adult Swim broadcasts, so every episode is the English dub. No open search here.
@@ -864,7 +874,7 @@ const CHANNELS = [
    playlist:"UUgPClNr5VSYC3syrDUIlzLw", slot:600},
   {id:"night-glow", num:"101", name:"NIGHT GLOW", type:"youtube", icon:"🌴", blurb:"George Clanton, straight off his official channel. Turn it up.",
    playlist:"UU6C01HYjoHZFNElj8WDjMWw", slot:300},
-  {id:"cable-access", num:"11", name:"CABLE ACCESS", type:"archive", maxYear:2005, exclude:/(public hearing|council|board of|commission|fincomm|committee|trustees|selectm[ae]n|town meeting|planning|bronxtalk|school board)/i, icon:"📼", blurb:"2 AM public access. Someone is doing… something.",
+  {id:"cable-access", num:"11", name:"CABLE ACCESS", type:"archive", maxYear:2005, exclude:/(graduat|commencement|spelling bee|kimball school|recital|mothers day|public hearing|council|board of|commission|fincomm|committee|trustees|selectm[ae]n|town meeting|planning|bronxtalk|school board)/i, icon:"📼", blurb:"2 AM public access. Someone is doing… something.",
    q:'(title:("public access") OR subject:("public access") OR title:("cable access") OR title:("community access") OR title:("access television")) AND ('+YRS(1975,2004)+' OR '+TAPE_Q+') AND mediatype:movies'},
   {id:"creature-feature", num:"202", name:"CREATURE FEATURE", type:"archive", icon:"🧛", blurb:"A horror host, a monster movie, and the wisecracks.",
    q:'(subject:("horror host") OR title:("Commander USA") OR title:("Joe Bob") OR title:("Svengoolie") OR title:("Elvira") OR title:("Creature Feature")) AND mediatype:movies'},
@@ -903,7 +913,7 @@ const CHANNELS = [
   {id:"morphin-hour", num:"26", name:"MORPHIN HOUR", icon:"⚡", type:"archive", maxYear:2005, blurb:"It's morphin time. Five teens, one giant robot.",
    q:'(title:("Power Rangers") OR title:("Mighty Morphin") OR title:(Ultraman) OR title:("VR Troopers") OR title:(Beetleborgs) OR title:("Super Sentai") OR title:("Masked Rider") OR title:("Big Bad Beetleborgs")) AND mediatype:movies',
    match:/(power rangers|morphin|ultraman|vr troopers|beetleborgs|super sentai|masked rider)/i,
-   exclude:/(critiqu|epis[oó]dio|\bcap \d|trocando|completo|movie all|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|fan film|remaster(ed)? by|upscal|parody|cosplay|toy|figure|legacy wars|battle for the grid|gameplay|playthrough|let'?s play|\bmmd\b|japanese|\bjp\b|eng(lish)? ?subs?\b|\b20(0[6-9]|[12]\d)\b)/i},
+   exclude:/(super legends|dragon force|\bjoe-|critiqu|epis[oó]dio|\bcap \d|trocando|completo|movie all|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|fan film|remaster(ed)? by|upscal|parody|cosplay|toy|figure|legacy wars|battle for the grid|gameplay|playthrough|let'?s play|\bmmd\b|japanese|\bjp\b|eng(lish)? ?subs?\b|\b20(0[6-9]|[12]\d)\b)/i},
   {id:"shop-at-home", num:"98", name:"SHOP AT HOME", icon:"💎", type:"archive", maxYear:2005, blurb:"Cubic zirconia. Call now, only 400 left.",
    q:'(title:(QVC) OR title:(HSN) OR title:("Home Shopping Network") OR title:("Home Shopping Club") OR title:("shopping channel") OR title:("Shop at Home") OR title:(ValueVision)) AND mediatype:movies',
    match:/(qvc|\bhsn\b|home shopping|shopping channel|shop at home|valuevision)/i,
@@ -919,8 +929,8 @@ const CHANNELS = [
    exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|\bsnl\b|tiktok|bloopers?|board game|pc game|video game|gameplay|playthrough|let'?s play|\bps[1-5]\b|xbox|\bwii\b|nintendo|\bds\b|mobile|\bapp\b|ubisoft|home game|\b20(0[6-9]|[12]\d)\b)/i},
   {id:"drive-in", num:"71", name:"DRIVE-IN", icon:"🚗", type:"archive", strict:true, limit:24, maxYear:1979, minDur:10, maxDur:900, blurb:"Visit the snack bar. Ten minutes till showtime.",
    q:'(title:("drive-in") OR title:("drive in") OR title:(intermission) OR title:(snipe) OR title:("let\'s all go to the lobby") OR subject:("drive-in") OR subject:(intermission)) AND mediatype:movies',
-   match:/(drive-? ?in|intermission|snipe|lobby|refreshment|concession|snack bar|countdown|trailer)/i,
-   exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|restaurant|food truck|\bvlog\b|music video|church|sermon|\b(19[89]\d|20\d\d)\b)/i},
+   match:/(drive-? ?in (movie|theat|intermission|snack|ads?\b|spots?|trailer|clock|countdown|promo)|intermission|snipe|lobby|refreshment|concession|snack bar|countdown|trailer)/i,
+   exclude:/(indoor|bowser|flooding|knights|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|restaurant|food truck|\bvlog\b|music video|church|sermon|\b(19[89]\d|20\d\d)\b)/i},
   {id:"sign-off", num:"100", name:"STATION SIGN-OFF", icon:"🌙", type:"archive", limit:24, maxYear:2005, maxDur:600, blurb:"The broadcast day is over. Goodnight.",
    q:'(title:("sign off") OR title:("sign-off") OR title:(signoff) OR title:("test pattern") OR title:("Indian head") OR title:("test card") OR title:("station closedown") OR (title:("national anthem") AND (title:(tv) OR title:(station) OR title:(broadcast) OR title:(sign)))) AND mediatype:movies',
    match:/(sign[- ]?off|test pattern|indian head|test card|national anthem|closedown|end of (the )?broadcast day)/i,
@@ -956,7 +966,7 @@ const CHANNELS = [
    q:'(title:("Mystery Science Theater") OR title:(MST3K) OR subject:(MST3K)) AND mediatype:movies'},
   {id:"rerun-city", num:"3", name:"RERUN CITY", icon:"🛋️", type:"archive", maxYear:1979, minDur:900, blurb:"Black-and-white sitcoms and westerns. Laugh track included.",
    q:'collection:(classic_tv) AND mediatype:movies'},
-  {id:"midnight-noir", num:"40", name:"MIDNIGHT NOIR", icon:"🕵️", type:"archive", exclude:/(\bvos?e?\b|crimen|asesino| - (el|la|los|las|un|una) |espa[nñ]ol)/i, maxYear:1965, blurb:"Rain, cigarette smoke and a dame in trouble.",
+  {id:"midnight-noir", num:"40", name:"MIDNIGHT NOIR", icon:"🕵️", type:"archive", exclude:/(^19\d\d - .+ - |\bvos?e?\b|crimen|asesino| - (el|la|los|las|un|una) |espa[nñ]ol)/i, maxYear:1965, blurb:"Rain, cigarette smoke and a dame in trouble.",
    q:'collection:(film_noir OR Film_Noir) AND mediatype:movies', minDur:2400},
   {id:"static-zone", num:"47", name:"THE STATIC ZONE", icon:"👽", type:"archive", maxYear:1975, blurb:"Flying saucers on strings and 1950s panic.",
    q:'collection:(SciFi_Horror) AND mediatype:movies'},
@@ -1041,7 +1051,7 @@ const CHANNELS = [
    q:'collection:(computerchronicles OR netcafe) AND mediatype:movies', exclude:/(arabic|spanish|french|german|japanese|portuguese|chinese)/i},
   {id:"kitchen-tv", num:"39", name:"KITCHEN TV", type:"archive", shows:true, limit:18, maxYear:2003, icon:"👨‍🍳", blurb:"Butter, wine and a wobbly soufflé. Julia Child, the Frugal Gourmet, Yan Can Cook.",
    q:'(title:("French Chef") OR title:("Julia Child") OR title:("Yan Can Cook") OR title:("Frugal Gourmet") OR title:("Galloping Gourmet") OR title:("Great Chefs") OR title:("Justin Wilson") OR title:("cooking show")) AND mediatype:movies',
-   match:/(french chef|julia child|yan can cook|frugal gourmet|galloping gourmet|great chefs|justin wilson|cooking show)/i, exclude:/(\bsml\b|pee pee|it'?s that cooking|exhibit|festival|interview)/i},
+   match:/(french chef|julia child|yan can cook|frugal gourmet|galloping gourmet|great chefs|justin wilson|cooking show)/i, exclude:/(chef dana|airing now|d ?& ?d\b|\bsml\b|pee pee|it'?s that cooking|exhibit|festival|interview)/i},
   {id:"orientation-day", num:"96", name:"ORIENTATION DAY", type:"archive", shows:true, limit:18, minDur:300, maxYear:2001, icon:"📋", blurb:"Welcome to the team. Please watch this tape before your first shift.",
    q:'(title:("training video") OR title:("employee training") OR title:("orientation video") OR title:("training tape") OR subject:("training video")) AND (collection:(vhsvault) OR year:[1960 TO 1999] OR title:(VHS) OR title:(1980s) OR title:(1990s)) AND mediatype:movies',
    match:/(training|orientation|employee)/i, exclude:/(\bdog\b|puppy|potty|fitness|workout|military|army|navy|air force|pilot|flight|football|basketball|baseball|soccer|martial|karate|weapon|firearm|pistol|rifle|sermon|church|\b20[012]\d\b)/i},
@@ -1167,7 +1177,7 @@ function etDate(t=Date.now()){   // Eastern calendar day, so the lineup turns ov
 function thisNight(ch,md=etDate().md){
   const days=[];for(let y=1950;y<=2009;y++)days.push(`${y}-${md}`);
   const month=["January","February","March","April","May","June","July","August","September","October","November","December"][+md.slice(0,2)-1], day=+md.slice(3);
-  return {...ch, key:ch.id+"-"+md, minDur:240, maxDur:21600, maxYear:2009, sort:"downloads desc", rows:300, limit:80, exclude:YEAR_SKIP,
+  return {...ch, key:ch.id+"-"+md, minDur:240, maxDur:21600, maxYear:2009, sort:"downloads desc", rows:300, limit:40, exclude:YEAR_SKIP,
     q:`(date:(${days.join(" OR ")}) AND (collection:(vhsvault OR classic_tv OR vhskids OR wrestling OR television OR classic_tv_1970s OR classic_tv_1980s OR universal_newsreels OR prelinger) OR title:(WOC OR commercials OR broadcast OR newscast OR news OR episode OR "${month} ${day}" OR wrestling OR WWF OR NWA OR special OR christmas OR "price is right" OR game OR show))) AND mediatype:movies`};
 }
 /* what to actually build for a channel right now, and the key its lineup is stored under */
@@ -1175,7 +1185,7 @@ const lineupDef = ch => ch.daily?thisNight(ch):ch;
 const lineupKey = ch => ch.daily?ch.id+"-"+etDate().md:ch.id;
 
 /* ================= building a schedule ================= */
-const LINEUP_VER="v22";
+const LINEUP_VER="v23";
 function partLabel(base,i){
   const m=base.split("/").pop().match(/\b(part|pt|ep(?:isode)?|tape|disc|hour|reel|vol(?:ume)?)[\s._#-]*(\d{1,3})\b/i);
   if(!m)return `Part ${i+1}`;
@@ -1186,7 +1196,7 @@ const DESC_JUNK=/(download|description (to come|coming)|video player|does ?n[o']
 const YEAR_RE=/\b(19[0-9]\d|20[0-3]\d)\b/g;
 const titleOf=d=>unent(String((Array.isArray(d.title)?d.title[0]:d.title)||""));
 const TAPEISH=/(vhs|\bwoc\b|w\/o\/c|commercials|broadcast|\bairings?\b|\baired\b|taped|\btape\b|recording|recorded|off[- ]air|betamax|\bblock\b)/i;
-const JUNK_TITLE=/(!\w+ +!\w+|\bzoom\b|virtual (aerobics|class|meeting|tour|event)|affidavit|hunter biden|secret galaxy|fan ?made|titles recreation|split screen credits|city pop|\bi fixed\b|skate ?park|covid|webinar|roblox|minecraft|fortnite|\bgmod\b|\bytp\b|youtube poop|\bxxx\b|\bporn|funny or die|\[\d\d \d\d 2\d\]|hustle|g4tv\.com-video|appjudgment|big city greens|longplay|adults? (footage|films?|videos?|content|movies?|only|entertainment)|explicit|erotic|topless|\bnud(e|es|ity|ist|ists)\b|playboy|penthouse|softcore|stripper|striptease|sex (tape|scene|symbol)|\bfetish|\bgore\b|snuff|beheading|execution|autopsy|faces of death)/i;
+const JUNK_TITLE=/(!\w+ +!\w+|\bzoom\b|virtual (aerobics|class|meeting|tour|event)|affidavit|hunter biden|secret galaxy|fan ?made|titles recreation|split screen credits|city pop|\bi fixed\b|skate ?park|covid|webinar|roblox|minecraft|fortnite|\bgmod\b|\bytp\b|youtube poop|\bxxx\b|\bporn|funny or die|\[\d\d \d\d 2\d\]|hustle|g4tv\.com-video|appjudgment|big city greens|longplay|minstrel|blackface|banned cartoon|censored eleven|gizmoplex|adults? (footage|films?|videos?|content|movies?|only|entertainment)|explicit|erotic|topless|\bnud(e|es|ity|ist|ists)\b|playboy|penthouse|softcore|stripper|striptease|sex (tape|scene|symbol)|\bfetish|\bgore\b|snuff|beheading|execution|autopsy|faces of death)/i;
 const ADULT=/(adults? (footage|films?|videos?|movies?|entertainment)|\bxxx\b|\bporn|\berotic|softcore|hardcore sex|\bnudity|full frontal|sexploitation|\bplayboy|\bpenthouse|\bhustler|spice channel|skinemax|faces of death)/i;
 /* what can be ruled out from the search result alone, before asking archive.org for the item */
 function titleOK(d,ch){
@@ -1203,8 +1213,9 @@ function cleanTitle(t){
   let s=t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu," ").replace(/_/g," ").replace(/\s*[¦|]\s*/g,", ")
     .replace(/^\s*rinse repeat\s*-\s*/i,"").replace(/^\s*yt ?5s\.? ?com\s*/i,"").replace(/^\s*\[ ?(\d{3,4}x ?\d{3,4}|anime ?rg) ?\]\s*/i,"").replace(/^cc(\d{3,4}) (\w+)$/i,"Computer Chronicles, show $1")
     .replace(/[(\[]\s*(woc|w\/o\/c|(high|poor|low|good) quality|incomplete|vhs ?rip|with commercials|4k[^)\]]*)\s*[)\]]/gi," ").replace(/\b(WOC|W\/O\/C)\b/g," ")
-    .replace(/[\s,-]*\bfull episodes?\b([ ,]*(with|w\/) ?(commercials|interstitials|ads)\b.*)?$/i,"").replace(/\. ?(3gp|mp4|avi|mkv|mpe?g|mov|wmv)$/i,"")
+    .replace(/[\s,-]*\bfull episodes?\b([ ,]*(with|w\/) ?(comm|inter|ads)\w*.*)?$/i,"").replace(/\. ?(3gp|mp4|avi|mkv|mpe?g|mov|wmv)$/i,"")
     .replace(/([(\[]) +/g,"$1").replace(/ +([)\],;:])/g,"$1").replace(/[(\[]\s*[)\]]/g," ").replace(/\s+/g," ").replace(/(, ?){2,}/g,", ").replace(/^[ ,:·–-]+|[ ,:·–-]+$/g,"");
+  s=s.replace(/^([^\[\]]*)\] /,"$1: ").replace(/^(.{3,60}), (The|A|An)$/,"$2 $1").replace(/''/g,'"');
   if(s.length>12&&s===s.toUpperCase()&&/[A-Z]{5}/.test(s))s=s.replace(/[A-Z']+/g,(w,i)=>w.length<4&&!SMALL.test(w)?w:SMALL.test(w)&&i&&w.length<4?w.toLowerCase():w[0]+w.slice(1).toLowerCase());
   if(s.length>96)s=s.slice(0,96).replace(/[\s,(\[-]+\S*$/,"")+"…";
   return s||t;
@@ -1267,6 +1278,7 @@ async function buildArchive(ch){
   /* throw out what the title alone gives away, then open tapes a batch at a time until the channel is full */
   found=shuffleSeeded(found.filter(d=>titleOK(d,ch)),seedOf(ch.id));
   if(ch.match)found=found.filter(d=>ch.match.test(titleOf(d))).concat(found.filter(d=>!ch.match.test(titleOf(d))));
+  if(ch.daily)found=found.filter(d=>TAPEISH.test(titleOf(d))).concat(found.filter(d=>!TAPEISH.test(titleOf(d))));
   const want=ch.limit||ITEMS_PER_CHANNEL, order=fixed.concat(found), good=[], began=Date.now();
   for(let at=0;at<order.length&&good.length<want&&at<want*4&&(!at||Date.now()-began<13000);){
     const wave=order.slice(at,at+Math.max(12,want-good.length+3));at+=wave.length;
@@ -1312,6 +1324,7 @@ function tapeSegs(ch,d,m){
     }
     let bases=Object.keys(groups).sort();
     if(bases.length>(d.all?16:10))bases=shuffleSeeded(bases,seedOf(d.identifier)).slice(0,d.all?16:10).sort();   // one big upload can't take over a channel
+    let labels=bases.map(partLabel);if(new Set(labels).size<labels.length)labels=bases.map((_,i)=>`Part ${i+1}`);
     for(const base of bases){
       const fs=groups[base];
       const dur=Math.max(...fs.map(f=>parseLen(f.length)));
@@ -1320,7 +1333,7 @@ function tapeSegs(ch,d,m){
       if(+fs[0].size&&(+fs[0].size*8)/(dur*1e6)>(ch.maxMbps||(ch.shows?5:MAX_MBPS)))continue;
       if(+fs[0].size&&dur>60&&(+fs[0].size*8)/(dur*1e6)<0.18)continue; // too low-bitrate to watch
       const shot=shots[base]||shots[base.split("/").pop()];
-      segs.push({title:name+(bases.length>1?", "+partLabel(base,bases.indexOf(base)).toLowerCase():""), year, date, dur,
+      segs.push({title:name+(bases.length>1?", "+labels[bases.indexOf(base)].toLowerCase():""), year, date, dur,
         mbps:+fs[0].size?Math.round((+fs[0].size*8)/(dur*1e6)*100)/100:0, notes, item:d.identifier, file:fs[0].name,
         th:shot&&shot.length?base.split("/").pop():"", tt:shot?packTimes(shot.sort((a,b)=>a-b)):""});
     }
@@ -1376,7 +1389,7 @@ async function buildNasa(ch){
     if(metaUrl){try{dur=nasaDuration(await getJSON(https(metaUrl)))}catch(e){}}
     if(!dur&&typeof document!=="undefined")dur=await probeDuration(mp4);
     if(!dur||dur<10)return null;
-    return {title:d.title||id, year:(d.date_created||"").slice(0,4), dur, src:mp4,
+    return {title:cleanTitle(String(d.title||id)).replace(/^(iss|jsc|ksc|nhq)[\w-]*\d\w*[ -]+/i,"").replace(/ \d{6}$/,"")||id, year:(d.date_created||"").slice(0,4), dur, src:mp4,
       link:"https://images.nasa.gov/details/"+encodeURIComponent(id), via:"via NASA"};
   }));
   return finish(segs);
@@ -2099,9 +2112,17 @@ async function enterFS(){
   pokeFsBar();$("fscouch").hidden=store("voidcable.fscouch")==="0";
   setTimeout(()=>{if(mode==="video")resyncVideo()},400);
 }
+/* turning a phone sideways while the TV is up fills the screen; turning it back puts you in the room again */
+const sideways=matchMedia("(orientation:landscape) and (max-height:500px)");
+function turned(){
+  const on=document.body.classList.contains("tvmode");
+  if(sideways.matches&&view==="tv"&&!on&&!fsElement()&&$("sheet").hidden){document.body.classList.add("tvmode","turned");pokeFsBar();$("fscouch").hidden=store("voidcable.fscouch")==="0"}
+  else if(!sideways.matches&&document.body.classList.contains("turned"))document.body.classList.remove("tvmode","turned");
+}
+sideways.addEventListener?.("change",()=>setTimeout(turned,120));
 function exitFS(){
   if(fsElement()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
-  document.body.classList.remove("tvmode");
+  document.body.classList.remove("tvmode","turned");
   setTimeout(()=>{if(mode==="video")resyncVideo()},300);
 }
 let fsT;function pokeFsBar(){const b=$("fsbar");b.classList.remove("fade");clearTimeout(fsT);fsT=setTimeout(()=>b.classList.add("fade"),3500)}
@@ -3408,7 +3429,7 @@ function seatLayout(){
   seats.extra=Math.max(0,seats.list.length-room4);
   seats.list.forEach((s,i)=>{s.off=i>=room4;const k=i===0?0:(i%2?1:-1)*Math.ceil(i/2);s.x=Math.round(W/2+(k+((Math.min(seats.list.length,room4)%2)?0:-.5))*gap)});
   const me=seats.list[0], b=$("mySeat").style;b.left=(me.x-10)*room.S+"px";b.width=21*room.S+"px";b.top=8*room.S+"px";b.height=24*room.S+"px";
-  $("couchMore").hidden=!seats.extra;$("couchMore").textContent=`and ${seats.extra} more`;
+  $("couchMore").hidden=!seats.extra;$("couchMore").textContent="+"+seats.extra;$("couchMore").setAttribute("aria-label",`and ${seats.extra} more watching`);
 }
 function seatCheer(who){
   let s=seats.list.find(x=>x.w===who&&!x.off);if(!s){const o=seats.list.filter(x=>!x.me&&!x.off);s=o[Math.floor(Math.random()*o.length)]||seats.list[0]}
@@ -3477,7 +3498,7 @@ function showView(v){
   const was=view;view=v;document.body.dataset.view=v;
   VIEWS.forEach(k=>{if(k!=="tv")$("view-"+k).hidden=k!==v});
   document.querySelectorAll("#nav [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v?"page":"false"));
-  if(v==="tv"){if(was==="tv")scrollTo({top:0,behavior:"smooth"});room.last=0;return}
+  if(v==="tv"){if(was==="tv")scrollTo({top:0,behavior:"smooth"});else turned();room.last=0;return}
   document.body.classList.remove("chat-open");
   loadNetwork();
   if(v==="wall")wallOpen();if(v==="guide")guideOpen();if(v==="time")timeOpen();if(v==="tapes")vcrRender();
@@ -3807,7 +3828,7 @@ else{
   if(start<0)start=byId(store("voidcable.ch")||"");
   if(start<0)start=byId(DEFAULT_CH);
   if(!calm()){screenEl.classList.add("booting");setTimeout(()=>screenEl.classList.remove("booting"),1300)}
-  layoutTV();renderChips();seatLayout();requestAnimationFrame(roomFrame);
+  turned();layoutTV();renderChips();seatLayout();requestAnimationFrame(roomFrame);
   tune(start);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layoutTV();room.dirty=true;$("vfd").dataset.t="";setNow({title:$("title").textContent,sub:$("sub").textContent})});
   if(tapeHash)tapeFromLink(tapeHash[1]);

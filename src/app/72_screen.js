@@ -6,7 +6,7 @@ function showView(v){
   const was=view;view=v;document.body.dataset.view=v;
   VIEWS.forEach(k=>{if(k!=="tv")$("view-"+k).hidden=k!==v});
   document.querySelectorAll("#nav [data-go]").forEach(b=>b.setAttribute("aria-current",b.dataset.go===v?"page":"false"));
-  if(v==="tv"){if(was==="tv")scrollTo({top:0,behavior:"smooth"});room.last=0;return}
+  if(v==="tv"){if(was==="tv")scrollTo({top:0,behavior:"smooth"});else turned();room.last=0;return}
   document.body.classList.remove("chat-open");
   loadNetwork();
   if(v==="wall")wallOpen();if(v==="guide")guideOpen();if(v==="time")timeOpen();if(v==="tapes")vcrRender();

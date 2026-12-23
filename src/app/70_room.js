@@ -213,7 +213,7 @@ function seatLayout(){
   seats.extra=Math.max(0,seats.list.length-room4);
   seats.list.forEach((s,i)=>{s.off=i>=room4;const k=i===0?0:(i%2?1:-1)*Math.ceil(i/2);s.x=Math.round(W/2+(k+((Math.min(seats.list.length,room4)%2)?0:-.5))*gap)});
   const me=seats.list[0], b=$("mySeat").style;b.left=(me.x-10)*room.S+"px";b.width=21*room.S+"px";b.top=8*room.S+"px";b.height=24*room.S+"px";
-  $("couchMore").hidden=!seats.extra;$("couchMore").textContent=`and ${seats.extra} more`;
+  $("couchMore").hidden=!seats.extra;$("couchMore").textContent="+"+seats.extra;$("couchMore").setAttribute("aria-label",`and ${seats.extra} more watching`);
 }
 function seatCheer(who){
   let s=seats.list.find(x=>x.w===who&&!x.off);if(!s){const o=seats.list.filter(x=>!x.me&&!x.off);s=o[Math.floor(Math.random()*o.length)]||seats.list[0]}

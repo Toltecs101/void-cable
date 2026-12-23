@@ -9,7 +9,7 @@ else{
   if(start<0)start=byId(store("voidcable.ch")||"");
   if(start<0)start=byId(DEFAULT_CH);
   if(!calm()){screenEl.classList.add("booting");setTimeout(()=>screenEl.classList.remove("booting"),1300)}
-  layoutTV();renderChips();seatLayout();requestAnimationFrame(roomFrame);
+  turned();layoutTV();renderChips();seatLayout();requestAnimationFrame(roomFrame);
   tune(start);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layoutTV();room.dirty=true;$("vfd").dataset.t="";setNow({title:$("title").textContent,sub:$("sub").textContent})});
   if(tapeHash)tapeFromLink(tapeHash[1]);
