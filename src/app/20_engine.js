@@ -5,7 +5,7 @@ let snowOn=true;
   if(snowOn&&!document.hidden){const d=simg.data;for(let p=0;p<d.length;p+=4){const v=Math.random()*255|0;d[p]=d[p+1]=d[p+2]=v;d[p+3]=255}sctx.putImageData(simg,0,0)}
   requestAnimationFrame(drawSnow);
 })();
-function setSnow(on){snowOn=on;snow.hidden=!on}
+function setSnow(on){snowOn=on;snow.hidden=!on;if(!on)ghostHide()} // a clear picture always clears the tuning ghost too
 /* While a channel is loading, show a "ONE MOMENT PLEASE" card instead of a bare message. Hard failures stay as plain text over static. */
 const WAIT_MAP={"ADJUSTING THE ANTENNA…":"TUNING","TUNING IN…":"TUNING","BUFFERING…":"BUFFERING","RE-TUNING…":"RE-TUNING","WEAK SIGNAL · STILL TRYING…":"WEAK SIGNAL · STILL TRYING"};
 const waitState={since:0,base:""};
@@ -457,7 +457,7 @@ async function wxTune(ch,tk){
 }
 function wxNowLine(){
   if(wx.loc)setNow({title:`Local forecast for ${wx.loc.name}`, sub:"Smooth jazz all day. Local on the 8s at :08, :18, :28 and so on.", link:"https://open-meteo.com", via:"Weather data by Open-Meteo.com"});
-  else setNow({title:"Weather Across America", sub:"Big-city forecasts and smooth jazz. Tap SET MY CITY for your own forecast.", link:"https://open-meteo.com", via:"Weather data by Open-Meteo.com"});
+  else setNow({title:"Weather Across America", sub:"Big-city forecasts and smooth jazz. Tap Set my city for your own forecast.", link:"https://open-meteo.com", via:"Weather data by Open-Meteo.com"});
 }
 function wxRender(){
   const d=wx.data;if(!d)return;
