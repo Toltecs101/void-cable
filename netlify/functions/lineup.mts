@@ -16,7 +16,7 @@ const reply = (body: unknown, cdnSeconds: number) =>
     headers: {
       "cache-control": "public, max-age=300",
       "netlify-cdn-cache-control": `public, durable, max-age=${cdnSeconds}, stale-while-revalidate=${cdnSeconds * 24}`,
-      "netlify-vary": "query=c",
+      "netlify-vary": "query=c|k",
     },
   });
 

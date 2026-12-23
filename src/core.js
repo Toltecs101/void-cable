@@ -318,7 +318,7 @@ const SHOW_SKIP = /(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b
 const NON_EN_FILE = /(dual[ -]?audio|\bjpn\b|\bjap\b|español|espanol|latino|castellano|doblaje|dublado|deutsch|français|francais|italiano|vostfr|\bvose\b|subtitulad|legendado|subbed|\bsub(titled)?\b|\braw\b|japanese)/i;
 /* catches foreign-language uploads that aren't tagged with a language: counts common Spanish/Portuguese words in the title and notes */
 const FOREIGN_WORDS=/\b(el|los|las|del|una|unos|con|para|por|como|pero|más|también|dibujos|animados|capítulo|episodio|temporada|película|doblada|doblado|português|desenho|episódio|não|você|então)\b/gi;
-const looksForeign = t => ((String(t).match(FOREIGN_WORDS)||[]).length>=3) || /[ñ¿¡ãõ]/i.test(String(t));
+const looksForeign = t => /[\u0400-\u04ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(String(t)) || ((String(t).match(FOREIGN_WORDS)||[]).length>=3) || /[ñ¿¡ãõ]/i.test(String(t));
 const EPOCH = Date.UTC(2026,0,1);
 const ITEMS_PER_CHANNEL = 12;
 const MAX_MBPS = 12; // only skip files far too heavy for any home connection
@@ -341,11 +341,11 @@ const PRIME_INLINE = {
 /* ---- the TIME dial: every year from 1955 to 2009 is its own synced channel ----
    They sit at the end of CHANNELS with hidden:true, so CH up/down, the guide and the wall skip them. */
 const YEAR_FROM=1955, YEAR_TO=2009;
-const YEAR_SKIP=/(koreanet|newsdesk|tagesschau|\bkbs\b|\bsbs\b|council|commission|board of|sermon|church|psikoyorum|arrepent|doblaje|super rtl|opening (&|and) closing|opening\b.*\bvhs|closing to|fbi warning|\blogo\b|nsfw|18\+|\bnude|playboy|birthday|wedding|graduation|recital|home (video|movie)|slicer|teletext|full movie)/i;
+const YEAR_SKIP=/(koreanet|newsdesk|tagesschau|\bkbs\b|\bsbs\b|council|commission|board of|sermon|church|psikoyorum|arrepent|doblaje|super rtl|opening (&|and) closing|opening\b.*\bvhs|closing to|fbi warning|\blogo\b|nsfw|18\+|\bnude|playboy|democracy now|knight rider s\d|blu-ray|gameplay|longplay|birthday|wedding|graduation|recital|home (video|movie)|slicer|teletext|full movie)/i;
 function yearChannel(y){
   const early=y<1978;
-  return {id:"y"+y, num:"'"+String(y).slice(2), name:String(y), type:"archive", hidden:true, year:y, icon:"📅", shows:true, limit:18,
-    minDur:early?420:720, maxDur:21600, maxYear:y+1, sort:"downloads desc", rows:early?70:90, exclude:YEAR_SKIP,
+  return {id:"y"+y, num:"'"+String(y).slice(2), name:String(y), type:"archive", hidden:true, year:y, icon:"📅", shows:true, limit:36,
+    minDur:early?420:720, maxDur:21600, maxYear:y+1, sort:"downloads desc", rows:early?90:110, exclude:YEAR_SKIP,
     blurb:`Television from ${y}, taped off the air and never thrown out.`,
     q:early
       ?`year:[${y} TO ${y}] AND collection:(classic_tv OR prelinger OR animationandcartoons OR newsandpublicaffairs OR television OR vhsvault OR universal_newsreels) AND mediatype:movies`
@@ -361,7 +361,7 @@ function etDate(t=Date.now()){   // Eastern calendar day, so the lineup turns ov
 function thisNight(ch,md=etDate().md){
   const days=[];for(let y=1950;y<=2009;y++)days.push(`${y}-${md}`);
   const month=["January","February","March","April","May","June","July","August","September","October","November","December"][+md.slice(0,2)-1], day=+md.slice(3);
-  return {...ch, key:ch.id+"-"+md, minDur:240, maxDur:21600, maxYear:2009, sort:"downloads desc", rows:220, limit:26, exclude:YEAR_SKIP,
+  return {...ch, key:ch.id+"-"+md, minDur:240, maxDur:21600, maxYear:2009, sort:"downloads desc", rows:300, limit:80, exclude:YEAR_SKIP,
     q:`(date:(${days.join(" OR ")}) AND (collection:(vhsvault OR classic_tv OR vhskids OR wrestling OR television OR classic_tv_1970s OR classic_tv_1980s OR universal_newsreels OR prelinger) OR title:(WOC OR commercials OR broadcast OR newscast OR news OR episode OR "${month} ${day}" OR wrestling OR WWF OR NWA OR special OR christmas OR "price is right" OR game OR show))) AND mediatype:movies`};
 }
 /* what to actually build for a channel right now, and the key its lineup is stored under */
@@ -369,7 +369,7 @@ const lineupDef = ch => ch.daily?thisNight(ch):ch;
 const lineupKey = ch => ch.daily?ch.id+"-"+etDate().md:ch.id;
 
 /* ================= building a schedule ================= */
-const LINEUP_VER="v15";
+const LINEUP_VER="v16";
 function partLabel(base,i){
   const m=base.split("/").pop().match(/\b(part|pt|ep(?:isode)?|tape|disc|hour|reel|vol(?:ume)?)[\s._#-]*(\d{1,3})\b/i);
   if(!m)return `Part ${i+1}`;
@@ -433,7 +433,7 @@ async function buildArchive(ch){
   if(ch.q){try{found=(await archiveSearch(ch.q,ch.rows||300,ch.sort)).filter(d=>!fixed.some(f=>f.identifier===d.identifier))}catch(e){if(!fixed.length)throw e}}
   if(!fixed.length&&!found.length) throw new Error("no tapes");
   const pick=shuffleSeeded(fixed.concat(shuffleSeeded(found,seedOf(ch.id))).slice(0,ch.limit||ITEMS_PER_CHANNEL),seedOf(ch.id+"/order"));
-  const metas=await pool(pick,8,d=>getJSON("https://archive.org/metadata/"+encodeURIComponent(d.identifier)).catch(()=>null));
+  const metas=await pool(pick,12,d=>getJSON("https://archive.org/metadata/"+encodeURIComponent(d.identifier)).catch(()=>null));
   const segs=[];
   pick.forEach((d,i)=>{
     const m=metas[i];
