@@ -1,5 +1,6 @@
 /* start: remote link > a lent tape > link (#channel) > last channel you watched > AFTER HOURS */
 const DEFAULT_CH="after-hours";
+const cameBack=!!store("voidcable.ch");
 applyLook();
 const remoteHash=location.hash.match(/^#remote-(\d{5})$/), tapeHash=location.hash.match(/^#tape=([\w-]+)$/);
 if(remoteHash){enterRemote(remoteHash[1])}
@@ -12,7 +13,11 @@ else{
   tune(start);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layoutTV();room.dirty=true;$("vfd").dataset.t="";setNow({title:$("title").textContent,sub:$("sub").textContent})});
   if(tapeHash)tapeFromLink(tapeHash[1]);
-  else if(store("voidcable.new")!==WHATS_NEW)setTimeout(()=>{openNew();store("voidcable.new",WHATS_NEW)},2600);
+  else{
+    /* somebody who has been here before gets the tour once; a first visit just gets television */
+    if(cameBack&&store("voidcable.new")!==WHATS_NEW)setTimeout(openNew,2600);
+    store("voidcable.new",WHATS_NEW);
+  }
   if(store("voidcable.dialhint")!=="1")setTimeout(()=>{$("dragHint").hidden=false;setTimeout(()=>{$("dragHint").hidden=true},9000)},9000);
   if(seats.hint)$("lookHint").hidden=false;
   setTimeout(loadNetwork,3500);
