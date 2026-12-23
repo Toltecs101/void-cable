@@ -3,7 +3,7 @@
 const q=new URLSearchParams(location.search),ids=(q.get("ids")||"").split(",").filter(Boolean),n=+(q.get("n")||4);
 (async()=>{let i=0,ok=0,rows=[];const t0=Date.now();
 const w=async()=>{while(i<ids.length){const id=ids[i++];let line=id+": ";const t=Date.now();
- try{const r=await fetch("/api/lineup?c="+id+"&k="+(q.get("x")||"v19"));const j=await r.json();if(!r.ok)throw r.status+" "+(j.error||"");
+ try{const r=await fetch("/api/lineup?c="+id+"&k="+(q.get("x")||"v20"));const j=await r.json();if(!r.ok)throw r.status+" "+(j.error||"");
   const s=j.segs,h=s.reduce((a,x)=>a+x.d,0)/3600,items=new Set(s.map(x=>x.i)).size,st=s.filter(x=>x.s).length;ok++;
   line+=`${s.length}seg/${items}it ${h.toFixed(0)}h st${Math.round(st/s.length*100)}% ${((Date.now()-t)/1000).toFixed(0)}s`;
   if(q.get("t"))line+=" | "+s.map(x=>x.t.replace(/, (part|episode|tape|disc|hour|reel|volume) \d+$/,"").slice(0,+q.get("t"))+(q.get("dt")?" ["+(x.a||x.y)+"]":"")).filter((x,k,a)=>a.indexOf(x)===k).slice(0,+(q.get("k")||8)).join(" ; ");

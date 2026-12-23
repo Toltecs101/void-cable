@@ -59,7 +59,7 @@ const CHANNELS = [
    playlist:"UUgPClNr5VSYC3syrDUIlzLw", slot:600},
   {id:"night-glow", num:"101", name:"NIGHT GLOW", type:"youtube", icon:"🌴", blurb:"George Clanton, straight off his official channel. Turn it up.",
    playlist:"UU6C01HYjoHZFNElj8WDjMWw", slot:300},
-  {id:"cable-access", num:"11", name:"CABLE ACCESS", type:"archive", maxYear:2005, exclude:/(council|board of|commission|fincomm|committee|trustees|selectm[ae]n|town meeting|planning|bronxtalk|school board)/i, icon:"📼", blurb:"2 AM public access. Someone is doing… something.",
+  {id:"cable-access", num:"11", name:"CABLE ACCESS", type:"archive", maxYear:2005, exclude:/(public hearing|council|board of|commission|fincomm|committee|trustees|selectm[ae]n|town meeting|planning|bronxtalk|school board)/i, icon:"📼", blurb:"2 AM public access. Someone is doing… something.",
    q:'(title:("public access") OR subject:("public access") OR title:("cable access") OR title:("community access") OR title:("access television")) AND ('+YRS(1975,2004)+' OR '+TAPE_Q+') AND mediatype:movies'},
   {id:"creature-feature", num:"202", name:"CREATURE FEATURE", type:"archive", icon:"🧛", blurb:"A horror host, a monster movie, and the wisecracks.",
    q:'(subject:("horror host") OR title:("Commander USA") OR title:("Joe Bob") OR title:("Svengoolie") OR title:("Elvira") OR title:("Creature Feature")) AND mediatype:movies'},
@@ -73,7 +73,7 @@ const CHANNELS = [
    q:'(title:("Friday Night Videos") OR title:("120 Minutes") OR title:("Headbangers Ball") OR title:("Night Flight")) AND mediatype:movies'},
   {id:"commercial-break", num:"77", name:"COMMERCIAL BREAK", type:"archive", icon:"💰", blurb:"Nothing but ads and station IDs.",
    q:'(title:("commercials") AND (vhs OR 1980s OR 1990s OR "commercial break")) AND mediatype:movies'},
-  {id:"homeroom", num:"95", name:"HOMEROOM", type:"archive", maxYear:1985, icon:"✏️", blurb:"Mid-century classroom films. Sit up straight.",
+  {id:"homeroom", num:"95", name:"HOMEROOM", type:"archive", exclude:/(puberty|menstru|\bsex)/i, maxYear:1985, icon:"✏️", blurb:"Mid-century classroom films. Sit up straight.",
    q:'collection:(prelinger) AND (subject:(education) OR subject:(etiquette) OR subject:(social guidance))'},
   {id:"smooth-fm", num:"88.1", name:"SMOOTH FM", type:"radio", icon:"🎷", blurb:"Live smooth jazz from around the world.", tag:"smooth jazz"},
   {id:"retro-fm", num:"98.7", name:"RETRO FM", type:"radio", icon:"📻", blurb:"Live 80s stations, still on the air.", tag:"80s"},
@@ -112,11 +112,11 @@ const CHANNELS = [
    q:'(title:("Price Is Right") OR title:("Press Your Luck") OR title:("Supermarket Sweep") OR title:("Match Game") OR title:("Family Feud") OR title:("Card Sharks") OR title:("Joker\'s Wild") OR title:("Wheel of Fortune") OR title:("Body Language") OR title:("Hollywood Squares")) AND mediatype:movies',
    match:/(price is right|press your luck|supermarket sweep|match game|family feud|card sharks|joker'?s wild|wheel of fortune|body language|hollywood squares)/i,
    exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|\bsnl\b|tiktok|bloopers?|board game|pc game|video game|gameplay|playthrough|let'?s play|\bps[1-5]\b|xbox|\bwii\b|nintendo|\bds\b|mobile|\bapp\b|ubisoft|home game|\b20(0[6-9]|[12]\d)\b)/i},
-  {id:"drive-in", num:"71", name:"DRIVE-IN", icon:"🚗", type:"archive", maxYear:1979, minDur:10, maxDur:900, blurb:"Visit the snack bar. Ten minutes till showtime.",
+  {id:"drive-in", num:"71", name:"DRIVE-IN", icon:"🚗", type:"archive", strict:true, limit:24, maxYear:1979, minDur:10, maxDur:900, blurb:"Visit the snack bar. Ten minutes till showtime.",
    q:'(title:("drive-in") OR title:("drive in") OR title:(intermission) OR title:(snipe) OR title:("let\'s all go to the lobby") OR subject:("drive-in") OR subject:(intermission)) AND mediatype:movies',
    match:/(drive-? ?in|intermission|snipe|lobby|refreshment|concession|snack bar|countdown|trailer)/i,
    exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|restaurant|food truck|\bvlog\b|music video|church|sermon|\b(19[89]\d|20\d\d)\b)/i},
-  {id:"sign-off", num:"100", name:"STATION SIGN-OFF", icon:"🌙", type:"archive", maxYear:2005, maxDur:600, blurb:"The broadcast day is over. Goodnight.",
+  {id:"sign-off", num:"100", name:"STATION SIGN-OFF", icon:"🌙", type:"archive", limit:24, maxYear:2005, maxDur:600, blurb:"The broadcast day is over. Goodnight.",
    q:'(title:("sign off") OR title:("sign-off") OR title:(signoff) OR title:("test pattern") OR title:("Indian head") OR title:("test card") OR title:("station closedown") OR (title:("national anthem") AND (title:(tv) OR title:(station) OR title:(broadcast) OR title:(sign)))) AND mediatype:movies',
    match:/(sign[- ]?off|test pattern|indian head|test card|national anthem|closedown|end of (the )?broadcast day)/i,
    exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|youtube|my channel|analog horror|fake|fictional|fictitious|recreat|mock|minecraft|roblox|\bgta\b|cover|remix|sung by|super bowl|olympics|game)/i},
@@ -128,14 +128,14 @@ const CHANNELS = [
    // horror hosts live on CREATURE FEATURE (202); this one is Halloween specials and spooky commercials only
    q:'(title:(halloween) AND (title:(special) OR title:(commercials) OR title:(commercial) OR title:(broadcast) OR title:(bumpers) OR title:(promos) OR title:(vhs))) AND mediatype:movies',
    match:/(halloween|great pumpkin|spooky|haunted|trick or treat)/i,
-   exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|horror host|elvira|svengoolie|joe bob|commander usa|creature feature|michael myers|carpenter|halloween (ii|iii|4|5|h20|kills|ends|resurrection)|costume ideas|makeup|tutorial|haul|decor|\b20(0[6-9]|[12]\d)\b)/i},
+   exclude:/(kurumii|two italian|framingham|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|horror host|elvira|svengoolie|joe bob|commander usa|creature feature|michael myers|carpenter|halloween (ii|iii|4|5|h20|kills|ends|resurrection)|costume ideas|makeup|tutorial|haul|decor|\b20(0[6-9]|[12]\d)\b)/i},
   {id:"parade", num:"111", name:"THANKSGIVING PARADE", icon:"🦃", type:"archive", maxYear:2005, season:{from:"11-20", to:"11-30"}, blurb:"Giant balloons, lip-synced floats, then the turkey.",
    q:'(title:("Thanksgiving Day Parade") OR title:("Macy\'s Thanksgiving") OR title:("Macys Thanksgiving") OR (title:(thanksgiving) AND (title:(parade) OR title:(special) OR title:(commercials) OR title:(broadcast)))) AND mediatype:movies',
    match:/(thanksgiving|parade|turkey)/i,
    exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|football|\bnfl\b|recipe|cooking|\bvlog\b|travel|\b20(0[6-9]|[12]\d)\b)/i},
   {id:"nature-hour", num:"38", name:"NATURE HOUR", icon:"🦁", type:"archive", maxYear:1999, blurb:"Lions, whales and a narrator who's seen it all.",
    q:'(title:("wild kingdom") OR title:("national geographic") OR title:(wildlife) OR subject:(wildlife) OR (subject:(nature) AND subject:(documentary)) OR (title:(nature) AND title:(documentary))) AND '+YRS(1955,1999)+' AND mediatype:movies'},
-  {id:"bird-up", num:"58", name:"BIRD UP", icon:"🐦", type:"archive", maxYear:2030, blurb:"A talk show falling apart on purpose. Nobody is safe.",
+  {id:"bird-up", num:"58", name:"BIRD UP", icon:"🐦", type:"archive", match:/eric andr/i, maxYear:2030, blurb:"A talk show falling apart on purpose. Nobody is safe.",
    q:'(title:("eric andre") OR subject:("eric andre") OR title:("eric andré")) AND mediatype:movies'},
   {id:"swim-action-05", num:"57", name:"SATURDAY ACTION '05", icon:"🗡️", type:"archive", maxYear:2008, breaks:"toonami", blurb:"Adult Swim's anime action block, mid-2000s. FMA, FLCL, Champloo, Inuyasha.", limit:18,
    ids:["rinse-repeat-adult-swim-saturday-ac-tn-2006-full-episodes-with-commercials","adult-swim-saturday-ac-tn-2006-full-episodes-with-commercials","toonami-adult-swim-july-1-2006",
@@ -159,15 +159,15 @@ const CHANNELS = [
    q:'(collection:(silent_films) OR subject:("silent film")) AND mediatype:movies'},
   {id:"kung-fu", num:"36", name:"KUNG FU THEATER", icon:"🥋", type:"archive", maxYear:1985, blurb:"Dubbed punches, Saturday afternoon.",
    q:'(subject:("kung fu") OR subject:("martial arts") OR title:("kung fu")) AND collection:(feature_films) AND mediatype:movies'},
-  {id:"monday-night", num:"66", name:"MONDAY NIGHT WAR", icon:"🤼", type:"archive", blurb:"Steel chairs, mean promos, real VHS.",
+  {id:"monday-night", num:"66", name:"MONDAY NIGHT WAR", icon:"🤼", type:"archive", maxYear:2002, exclude:/(\bpromo\b|rise and fall|gameplay)/i, blurb:"Steel chairs, mean promos, real VHS.",
    q:'(title:(WCW) OR title:("WWF") OR title:(Nitro) OR title:("Monday Night Raw") OR title:("Saturday Night\'s Main Event")) AND mediatype:movies'},
   {id:"sweat-tape", num:"33", name:"SWEAT TAPE", icon:"🤸", type:"archive", maxYear:1999, exclude:/(senam|goyang|kreasi|talak|coach b|training class|session \d)/i, blurb:"Leg warmers on. Feel the burn.",
    q:'(title:(aerobics) OR title:(aerobic) OR (title:(workout) AND (title:(vhs) OR title:(1980s) OR title:(1990s) OR title:(80s)))) AND mediatype:movies'},
-  {id:"but-wait", num:"99", name:"BUT WAIT, THERE'S MORE", icon:"📞", type:"archive", blurb:"Operators are standing by.",
+  {id:"but-wait", num:"99", name:"BUT WAIT, THERE'S MORE", icon:"📞", type:"archive", exclude:/(political)/i, blurb:"Operators are standing by.",
    q:'(title:(infomercial) OR subject:(infomercial)) AND mediatype:movies'},
-  {id:"game-den", num:"64", name:"GAME DEN", icon:"🎮", type:"archive", blurb:"Console hype, tip lines and game ads.",
+  {id:"game-den", num:"64", name:"GAME DEN", icon:"🎮", type:"archive", limit:24, maxYear:2004, blurb:"Console hype, tip lines and game ads.",
    q:'(((title:("video game") OR title:(nintendo) OR title:(sega) OR title:(playstation)) AND (title:(commercial) OR title:(commercials) OR title:(ad) OR title:(ads))) OR title:("Nick Arcade") OR title:(GamePro)) AND mediatype:movies'},
-  {id:"coming-attractions", num:"70", name:"COMING ATTRACTIONS", icon:"🍿", type:"archive", maxDur:600, minDur:30, blurb:"Only the trailers. In a world…",
+  {id:"coming-attractions", num:"70", name:"COMING ATTRACTIONS", icon:"🍿", type:"archive", limit:30, maxDur:600, minDur:30, blurb:"Only the trailers. In a world…",
    q:'(title:(trailer) AND (subject:(trailer) OR collection:(movie_trailers) OR title:(theatrical))) AND mediatype:movies'},
   {id:"session", num:"43", name:"SESSION", icon:"🛹", type:"archive", blurb:"Skate videos dubbed off a friend's VHS.",
    q:'(title:("skate video") OR title:(skateboarding) OR subject:(skateboarding)) AND mediatype:movies'},
@@ -236,7 +236,7 @@ const CHANNELS = [
    q:'collection:(computerchronicles OR netcafe) AND mediatype:movies', exclude:/(arabic|spanish|french|german|japanese|portuguese|chinese)/i},
   {id:"kitchen-tv", num:"39", name:"KITCHEN TV", type:"archive", shows:true, limit:18, maxYear:2003, icon:"👨‍🍳", blurb:"Butter, wine and a wobbly soufflé. Julia Child, the Frugal Gourmet, Yan Can Cook.",
    q:'(title:("French Chef") OR title:("Julia Child") OR title:("Yan Can Cook") OR title:("Frugal Gourmet") OR title:("Galloping Gourmet") OR title:("Great Chefs") OR title:("Justin Wilson") OR title:("cooking show")) AND mediatype:movies',
-   match:/(french chef|julia child|yan can cook|frugal gourmet|galloping gourmet|great chefs|justin wilson|cooking show)/i, exclude:/(it'?s that cooking|exhibit|festival|interview)/i},
+   match:/(french chef|julia child|yan can cook|frugal gourmet|galloping gourmet|great chefs|justin wilson|cooking show)/i, exclude:/(\bsml\b|pee pee|it'?s that cooking|exhibit|festival|interview)/i},
   {id:"orientation-day", num:"96", name:"ORIENTATION DAY", type:"archive", shows:true, limit:18, minDur:300, maxYear:2001, icon:"📋", blurb:"Welcome to the team. Please watch this tape before your first shift.",
    q:'(title:("training video") OR title:("employee training") OR title:("orientation video") OR title:("training tape") OR subject:("training video")) AND (collection:(vhsvault) OR year:[1960 TO 1999] OR title:(VHS) OR title:(1980s) OR title:(1990s)) AND mediatype:movies',
    match:/(training|orientation|employee)/i, exclude:/(\bdog\b|puppy|potty|fitness|workout|military|army|navy|air force|pilot|flight|football|basketball|baseball|soccer|martial|karate|weapon|firearm|pistol|rifle|sermon|church|\b20[012]\d\b)/i},
@@ -370,7 +370,7 @@ const lineupDef = ch => ch.daily?thisNight(ch):ch;
 const lineupKey = ch => ch.daily?ch.id+"-"+etDate().md:ch.id;
 
 /* ================= building a schedule ================= */
-const LINEUP_VER="v19";
+const LINEUP_VER="v20";
 function partLabel(base,i){
   const m=base.split("/").pop().match(/\b(part|pt|ep(?:isode)?|tape|disc|hour|reel|vol(?:ume)?)[\s._#-]*(\d{1,3})\b/i);
   if(!m)return `Part ${i+1}`;
@@ -381,7 +381,7 @@ const DESC_JUNK=/(download|video player|does ?n[o']t (work|play)|upload|please|d
 const YEAR_RE=/\b(19[0-9]\d|20[0-3]\d)\b/g;
 const titleOf=d=>unent(String((Array.isArray(d.title)?d.title[0]:d.title)||""));
 const TAPEISH=/(vhs|\bwoc\b|w\/o\/c|commercials|broadcast|\bairings?\b|\baired\b|taped|\btape\b|recording|recorded|off[- ]air|betamax|\bblock\b)/i;
-const JUNK_TITLE=/(!\w+ +!\w+|\bzoom\b|virtual (aerobics|class|meeting|tour|event)|affidavit|hunter biden|secret galaxy|fan ?made|titles recreation|split screen credits|city pop|\bi fixed\b|skate ?park|covid|webinar|roblox|minecraft|fortnite|\bgmod\b|\bytp\b|youtube poop|\bxxx\b|\bporn|funny or die)/i;
+const JUNK_TITLE=/(!\w+ +!\w+|\bzoom\b|virtual (aerobics|class|meeting|tour|event)|affidavit|hunter biden|secret galaxy|fan ?made|titles recreation|split screen credits|city pop|\bi fixed\b|skate ?park|covid|webinar|roblox|minecraft|fortnite|\bgmod\b|\bytp\b|youtube poop|\bxxx\b|\bporn|funny or die|\[\d\d \d\d 2\d\]|hustle|g4tv\.com-video|appjudgment|big city greens|longplay)/i;
 /* what can be ruled out from the search result alone, before asking archive.org for the item */
 function titleOK(d,ch){
   const t=titleOf(d), max=ch.maxYear||2009, yrs=(t.match(YEAR_RE)||[]).map(Number);
@@ -390,7 +390,7 @@ function titleOK(d,ch){
   if(yrs.length)return Math.min(...yrs)<=max;
   /* no year in the title, not a tape, and dated well after the channel's era: a modern upload */
   const dated=+String(d.date||d.year||"").slice(0,4);
-  return max<=1985||max>2015||!(dated>max+3)||TAPEISH.test(t);
+  return (max<=1985&&!ch.strict)||max>2015||!(dated>max+3)||TAPEISH.test(t);
 }
 const SMALL=/^(the|and|of|on|for|to|in|a|an|at|my|by|or|vs|is|it|day|new|old|big|man|boy|men|one|two|top|end|red|war|all|out|not|you|we|no|go|up|so|get|has|who|how|why|was|are)$/i;
 function cleanTitle(t){
