@@ -24,3 +24,5 @@ else{
   setTimeout(pollReacts,1500);
   recLamp();remotePing();chatInit();
 }
+/* a channel link followed while the page is already open */
+addEventListener("hashchange",()=>{const i=byId(location.hash.slice(1));if(i>=0&&i!==cur&&!remoteHash)tune(i)});

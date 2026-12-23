@@ -309,8 +309,9 @@ function ytSlot(ch,t=Date.now()){
 }
 async function ytPlaySlot(){
   const ch=yt.ch, s=ytSlot(ch), tk=token;
-  yt.slotK=s.k;yt.filler=0;$("slate").hidden=true;
+  yt.slotK=s.k;yt.filler=0;yt.retried=false;clearTimeout(yt.stall);$("slate").hidden=true;
   if(ch.series){
+    setNow({title:s.title, sub:ch.blurb});
     let ids;try{ids=await ytList(s.list)}catch(e){if(tk===token)ytSlate();return}
     if(tk!==token||yt.slotK!==s.k)return;
     yt.cur=ids[s.idx%ids.length];
@@ -338,6 +339,13 @@ function ytFiller(){
   yt.player.loadVideoById({videoId:yt.cur,startSeconds:0});ytSound();
 }
 function ytSound(){try{if(soundOn){yt.player.unMute();yt.player.setVolume(100)}else yt.player.mute()}catch(e){}}
+/* YouTube sometimes loads a video and never starts it: ask again once, then say so */
+function ytStalled(){
+  if(mode!=="youtube")return;
+  if(yt.retried){showMsg("YOUTUBE IS SLOW TODAY");return}
+  yt.retried=true;const ch=yt.ch;
+  try{yt.player.loadVideoById({videoId:yt.cur,startSeconds:yt.filler?0:Math.floor(ytSlot(ch).at)});ytSound()}catch(e){}
+}
 function ytState(e){
   if(mode!=="youtube")return;
   if(e.data===1){
@@ -352,7 +360,8 @@ function ytState(e){
     setNow({title, sub:yt.filler?`Filler until the next program at ${fmtClock(next)}`:`Next program at ${fmtClock(next)}`, link:"https://www.youtube.com/watch?v="+yt.cur, via:"via YouTube"});
     renderGuide();
   }
-  if(e.data===3)showMsg("TRACKING…");
+  clearTimeout(yt.stall);
+  if(e.data===3){showMsg("TRACKING…");yt.stall=setTimeout(ytStalled,15000)}
   if(e.data===0)ytFiller();
 }
 

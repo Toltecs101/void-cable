@@ -370,7 +370,7 @@ const lineupDef = ch => ch.daily?thisNight(ch):ch;
 const lineupKey = ch => ch.daily?ch.id+"-"+etDate().md:ch.id;
 
 /* ================= building a schedule ================= */
-const LINEUP_VER="v21";
+const LINEUP_VER="v22";
 function partLabel(base,i){
   const m=base.split("/").pop().match(/\b(part|pt|ep(?:isode)?|tape|disc|hour|reel|vol(?:ume)?)[\s._#-]*(\d{1,3})\b/i);
   if(!m)return `Part ${i+1}`;
@@ -492,7 +492,7 @@ function tapeSegs(ch,d,m){
       if(yrs&&Math.min(...yrs.map(Number))>(ch.maxYear||2009))return segs;
     }
     if(!d.all&&!titleOK(d,ch))return segs;
-    if(ADULT.test(titleOf(d)+" "+[].concat(md.subject||[]).join(" ")+" "+notes))return segs;
+    if(!d.all&&ADULT.test(titleOf(d)+" "+[].concat(md.subject||[]).join(" ")+" "+notes))return segs;
     /* the year on the label: the one in the title if there is one, and never the year somebody uploaded it */
     const max=ch.maxYear||2009, own=(titleOf(d).match(YEAR_RE)||[]).map(Number).find(y=>y<=max);
     const year=own||(+d.year&&+d.year<=max?String(d.year):""), date=+String(d.date||"").slice(0,4)<=max?String(d.date||"").slice(0,10):"";
