@@ -42,7 +42,7 @@ const CHANNELS = [
    ids:["CCF-2000","blank-vhs-cn-2000s"],
    q:'title:("Cartoon Network") AND (year:[2000 TO 2009] OR title:(2000 OR 2001 OR 2002 OR 2003 OR 2004 OR 2005 OR 2006 OR 2007 OR 2008 OR 2009)) AND mediatype:movies',
    exclude:/(adult swim|\[as\]|commercial)/i},
-  {id:"slime-time", num:"31", name:"SLIME TIME", type:"archive", maxYear:2004, minDur:600, limit:18, exclude:/(\blogo\b|csupo|promo break|ad break|commercial for|nick ?jr|credits)/i, icon:"🟢", blurb:"Nick in the 90s. Get slimed.",
+  {id:"slime-time", num:"31", name:"SLIME TIME", type:"archive", maxYear:2004, minDur:600, limit:18, exclude:/(recreation|kirby|\blogo\b|csupo|promo break|ad break|commercial for|nick ?jr|credits)/i, icon:"🟢", blurb:"Nick in the 90s. Get slimed.",
    q:'(title:(Nickelodeon) OR title:(Nicktoons) OR title:("Nick in the Afternoon")) AND '+TAPE_Q+' AND mediatype:movies'},
   {id:"anime-04", num:"56", name:"ANIME NIGHT", type:"archive", breaks:"toonami", icon:"🌸", blurb:"English dubs off Toonami and Adult Swim. Stay up late.",
    // Only tapes recorded off US Toonami / Adult Swim broadcasts, so every episode is the English dub. No open search here.
@@ -59,8 +59,8 @@ const CHANNELS = [
    playlist:"UUgPClNr5VSYC3syrDUIlzLw", slot:600},
   {id:"night-glow", num:"101", name:"NIGHT GLOW", type:"youtube", icon:"🌴", blurb:"George Clanton, straight off his official channel. Turn it up.",
    playlist:"UU6C01HYjoHZFNElj8WDjMWw", slot:300},
-  {id:"cable-access", num:"11", name:"CABLE ACCESS", type:"archive", maxYear:2005, exclude:/(council|board of|commission|fincomm|committee|trustees|selectm[ae]n|town meeting|planning|hearing|bronxtalk|school board)/i, icon:"📼", blurb:"2 AM public access. Someone is doing… something.",
-   q:'(title:("public access") OR subject:("public access")) AND mediatype:movies'},
+  {id:"cable-access", num:"11", name:"CABLE ACCESS", type:"archive", maxYear:2005, exclude:/(council|board of|commission|fincomm|committee|trustees|selectm[ae]n|town meeting|planning|bronxtalk|school board)/i, icon:"📼", blurb:"2 AM public access. Someone is doing… something.",
+   q:'(title:("public access") OR subject:("public access") OR title:("cable access") OR title:("community access") OR title:("access television")) AND ('+YRS(1975,2004)+' OR '+TAPE_Q+') AND mediatype:movies'},
   {id:"creature-feature", num:"202", name:"CREATURE FEATURE", type:"archive", icon:"🧛", blurb:"A horror host, a monster movie, and the wisecracks.",
    q:'(subject:("horror host") OR title:("Commander USA") OR title:("Joe Bob") OR title:("Svengoolie") OR title:("Elvira") OR title:("Creature Feature")) AND mediatype:movies'},
   {id:"weather", num:"8", name:"WEATHER ON THE 8s", type:"weather", icon:"⛅", blurb:"The local forecast and smooth jazz, forever.",
@@ -82,7 +82,7 @@ const CHANNELS = [
   {id:"boombox", num:"21", name:"BOOMBOX", icon:"🎤", type:"archive", maxYear:2002, blurb:"Rap City, Yo! MTV Raps, and the VCR on record.",
    q:'(title:("Rap City") OR title:("Yo! MTV Raps") OR title:("Yo MTV Raps") OR title:("Video Soul") OR title:("Video Music Box") OR (title:("The Box") AND (title:(music) OR title:(video) OR title:(videos) OR title:(channel)))) AND mediatype:movies',
    match:/(rap city|yo!? ?mtv raps|video soul|video music box|the box)/i,
-   exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tribute|tiktok|lyrics|karaoke|type beat|instrumental|box set|out of the box|jack in the box|xbox)/i},
+   exclude:/(shut the box|blue ridge|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tribute|tiktok|lyrics|karaoke|type beat|instrumental|box set|out of the box|jack in the box|xbox)/i},
   {id:"must-see", num:"6", name:"MUST SEE TV", icon:"🛋️", type:"archive", maxYear:2000, blurb:"Thursday night, 1996. Don't touch the remote.",
    q:'(title:("must see tv") OR title:("NBC Thursday") OR title:(TGIF) OR ((title:(NBC) OR title:(ABC) OR title:(CBS) OR title:(FOX)) AND (title:("with commercials") OR title:("original broadcast") OR title:("original airing") OR title:(primetime) OR title:("prime time")) AND (year:[1988 TO 2000] OR title:(1988 OR 1989 OR 1990 OR 1991 OR 1992 OR 1993 OR 1994 OR 1995 OR 1996 OR 1997 OR 1998 OR 1999 OR 2000 OR 1990s)))) AND mediatype:movies',
    match:/(must see|thursday|tgif|with commercials|original (broadcast|airing)|prime ?time|broadcast|airing)/i,
@@ -98,7 +98,7 @@ const CHANNELS = [
   {id:"morphin-hour", num:"26", name:"MORPHIN HOUR", icon:"⚡", type:"archive", maxYear:2005, blurb:"It's morphin time. Five teens, one giant robot.",
    q:'(title:("Power Rangers") OR title:("Mighty Morphin") OR title:(Ultraman) OR title:("VR Troopers") OR title:(Beetleborgs) OR title:("Super Sentai") OR title:("Masked Rider") OR title:("Big Bad Beetleborgs")) AND mediatype:movies',
    match:/(power rangers|morphin|ultraman|vr troopers|beetleborgs|super sentai|masked rider)/i,
-   exclude:/(epis[oó]dio|\bcap \d|trocando|completo|movie all|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|fan film|remaster(ed)? by|upscal|parody|cosplay|toy|figure|legacy wars|battle for the grid|gameplay|playthrough|let'?s play|\bmmd\b|japanese|\bjp\b|eng(lish)? ?subs?\b|\b20(0[6-9]|[12]\d)\b)/i},
+   exclude:/(critiqu|epis[oó]dio|\bcap \d|trocando|completo|movie all|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|fan film|remaster(ed)? by|upscal|parody|cosplay|toy|figure|legacy wars|battle for the grid|gameplay|playthrough|let'?s play|\bmmd\b|japanese|\bjp\b|eng(lish)? ?subs?\b|\b20(0[6-9]|[12]\d)\b)/i},
   {id:"shop-at-home", num:"98", name:"SHOP AT HOME", icon:"💎", type:"archive", maxYear:2005, blurb:"Cubic zirconia. Call now, only 400 left.",
    q:'(title:(QVC) OR title:(HSN) OR title:("Home Shopping Network") OR title:("Home Shopping Club") OR title:("shopping channel") OR title:("Shop at Home") OR title:(ValueVision)) AND mediatype:movies',
    match:/(qvc|\bhsn\b|home shopping|shopping channel|shop at home|valuevision)/i,
@@ -147,11 +147,11 @@ const CHANNELS = [
    series:[{list:"PLAEQD0ULngi5c9XxQCtE8zGh157RJWH39",name:"The Joy of Painting, season 26",n:13,from:1},{list:"PLAEQD0ULngi6J8P64GAMRZSzucIru0rMG",name:"The Joy of Painting, season 27",n:12,from:1},
      {list:"PLAEQD0ULngi6tej39ptiDqix2wd-W6glj",name:"The Joy of Painting, season 28",n:13,from:1},{list:"PLAEQD0ULngi6c0D5_ELtW5p_NLShDktAN",name:"The Joy of Painting, season 29",n:12,from:1},
      {list:"PLAEQD0ULngi7EkzzzLDl33ibKHMDdUFc0",name:"The Joy of Painting, season 30",n:12,from:1},{list:"PLAEQD0ULngi5PAjhOL-GfvbcQDn2Hujoj",name:"The Joy of Painting, season 31",n:12,from:1}]},
-  {id:"satellite", num:"13", name:"SATELLITE OF LOVE", icon:"🤖", type:"archive", maxYear:2004, exclude:/rifftrax/i, blurb:"Terrible movies. Three wisecracking silhouettes.",
+  {id:"satellite", num:"13", name:"SATELLITE OF LOVE", icon:"🤖", type:"archive", maxYear:2004, match:/(mst ?3k|mystery science)/i, exclude:/(rifftrax|pop culture bunker|best of riffs)/i, blurb:"Terrible movies. Three wisecracking silhouettes.",
    q:'(title:("Mystery Science Theater") OR title:(MST3K) OR subject:(MST3K)) AND mediatype:movies'},
   {id:"rerun-city", num:"3", name:"RERUN CITY", icon:"🛋️", type:"archive", maxYear:1979, minDur:900, blurb:"Black-and-white sitcoms and westerns. Laugh track included.",
    q:'collection:(classic_tv) AND mediatype:movies'},
-  {id:"midnight-noir", num:"40", name:"MIDNIGHT NOIR", icon:"🕵️", type:"archive", maxYear:1965, blurb:"Rain, cigarette smoke and a dame in trouble.",
+  {id:"midnight-noir", num:"40", name:"MIDNIGHT NOIR", icon:"🕵️", type:"archive", exclude:/(\bvos?e?\b|crimen|asesino| - (el|la|los|las|un|una) |espa[nñ]ol)/i, maxYear:1965, blurb:"Rain, cigarette smoke and a dame in trouble.",
    q:'collection:(film_noir OR Film_Noir) AND mediatype:movies', minDur:2400},
   {id:"static-zone", num:"47", name:"THE STATIC ZONE", icon:"👽", type:"archive", maxYear:1975, blurb:"Flying saucers on strings and 1950s panic.",
    q:'collection:(SciFi_Horror) AND mediatype:movies'},
@@ -161,7 +161,7 @@ const CHANNELS = [
    q:'(subject:("kung fu") OR subject:("martial arts") OR title:("kung fu")) AND collection:(feature_films) AND mediatype:movies'},
   {id:"monday-night", num:"66", name:"MONDAY NIGHT WAR", icon:"🤼", type:"archive", blurb:"Steel chairs, mean promos, real VHS.",
    q:'(title:(WCW) OR title:("WWF") OR title:(Nitro) OR title:("Monday Night Raw") OR title:("Saturday Night\'s Main Event")) AND mediatype:movies'},
-  {id:"sweat-tape", num:"33", name:"SWEAT TAPE", icon:"🤸", type:"archive", maxYear:1999, exclude:/(talak|coach b|training class|session \d)/i, blurb:"Leg warmers on. Feel the burn.",
+  {id:"sweat-tape", num:"33", name:"SWEAT TAPE", icon:"🤸", type:"archive", maxYear:1999, exclude:/(senam|goyang|kreasi|talak|coach b|training class|session \d)/i, blurb:"Leg warmers on. Feel the burn.",
    q:'(title:(aerobics) OR title:(aerobic) OR (title:(workout) AND (title:(vhs) OR title:(1980s) OR title:(1990s) OR title:(80s)))) AND mediatype:movies'},
   {id:"but-wait", num:"99", name:"BUT WAIT, THERE'S MORE", icon:"📞", type:"archive", blurb:"Operators are standing by.",
    q:'(title:(infomercial) OR subject:(infomercial)) AND mediatype:movies'},
@@ -217,10 +217,10 @@ const CHANNELS = [
    match:/(unsolved mysteries|rescue 911|most wanted)/i, exclude:/(friends watch|fb market|animated|fan theor|revisiting|youtube|red web|greatest|\bgame\b|soundtrack)/i},
   {id:"daytime", num:"44", name:"DAYTIME", type:"archive", shows:true, limit:30, minDur:900, maxDur:10800, maxYear:2003, icon:"💬", blurb:"Home sick from school. Donahue, Geraldo, Sally, Ricki Lake.",
    q:'(title:(Donahue) OR title:("Sally Jessy") OR title:(Geraldo) OR title:("Jerry Springer") OR title:("Ricki Lake") OR title:("Jenny Jones") OR title:("Maury Povich") OR title:("Montel Williams") OR title:("Oprah Winfrey Show")) AND mediatype:movies',
-   match:/(donahue|sally jessy|geraldo|springer|ricki lake|jenny jones|maury|montel|oprah)/i, exclude:/(too hot for tv|uncensored|opera\b|amedure|holocaust|\bnazi|klan\b|burzynski|antineoplaston|autism|vaccin|nancy donahue|book lover|sex scandal)/i},
+   match:/(donahue|sally jessy|geraldo|springer|ricki lake|jenny jones|maury|montel|oprah)/i, exclude:/(david cole|mark web|too hot for tv|uncensored|opera\b|amedure|holocaust|\bnazi|klan\b|burzynski|antineoplaston|autism|vaccin|nancy donahue|book lover|sex scandal)/i},
   {id:"two-drink", num:"22", name:"TWO DRINK MINIMUM", type:"archive", shows:true, limit:18, maxYear:2005, icon:"🎙️", blurb:"A brick wall, a microphone and a stool. Stand-up off cable.",
    q:'(title:("Evening at the Improv") OR title:("Comic Strip Live") OR title:("Def Comedy Jam") OR title:("Comedy Central Presents") OR title:("One Night Stand") OR title:("Young Comedians") OR title:("Half Hour Comedy Hour") OR title:(ComicView) OR title:("Stand-Up Spotlight") OR title:("HBO Comedy") OR (collection:(vhsvault) AND (title:("stand up") OR title:("stand-up") OR title:(standup) OR subject:("stand-up comedy") OR subject:("stand up comedy")))) AND mediatype:movies',
-   match:/(stand[- ]?up|improv|comic strip live|def comedy|comedy central presents|one night stand|young comedians|comedy hour|comic ?view|hbo comedy)/i, exclude:/(manga|\bdub\b|las vegas|open mic|lesson)/i},
+   match:/(stand[- ]?up|improv|comic strip live|def comedy|comedy central presents|one night stand|young comedians|comedy hour|comic ?view|hbo comedy)/i, exclude:/(\becw\b|\bwwe\b|veggie|manga|\bdub\b|las vegas|open mic|lesson)/i},
   {id:"sketch-pad", num:"60", name:"SKETCH PAD", type:"archive", shows:true, limit:20, minDur:900, maxYear:2003, icon:"🎭", blurb:"Sketch comedy off the air. Saturday Night Live, Kids in the Hall, In Living Color, Mr. Show.",
    q:'(title:("Second City Television") OR title:("SCTV Network") OR title:("Kids in the Hall") OR title:("Mr. Show") OR title:(MADtv) OR title:("Upright Citizens Brigade") OR title:("Ben Stiller Show") OR ((title:("Saturday Night Live") OR title:("In Living Color")) AND '+TAPE_Q+')) AND mediatype:movies',
    match:/(second city|sctv|kids in the hall|in living color|mr\.? show|madtv|upright citizens|ben stiller show|saturday night live|snl)/i, exclude:/(baseball|negro|documentary|interview|re-?edited|hijab|kiamat)/i},
@@ -236,7 +236,7 @@ const CHANNELS = [
    q:'collection:(computerchronicles OR netcafe) AND mediatype:movies', exclude:/(arabic|spanish|french|german|japanese|portuguese|chinese)/i},
   {id:"kitchen-tv", num:"39", name:"KITCHEN TV", type:"archive", shows:true, limit:18, maxYear:2003, icon:"👨‍🍳", blurb:"Butter, wine and a wobbly soufflé. Julia Child, the Frugal Gourmet, Yan Can Cook.",
    q:'(title:("French Chef") OR title:("Julia Child") OR title:("Yan Can Cook") OR title:("Frugal Gourmet") OR title:("Galloping Gourmet") OR title:("Great Chefs") OR title:("Justin Wilson") OR title:("cooking show")) AND mediatype:movies',
-   match:/(french chef|julia child|yan can cook|frugal gourmet|galloping gourmet|great chefs|justin wilson|cooking show)/i, exclude:/(exhibit|festival|interview)/i},
+   match:/(french chef|julia child|yan can cook|frugal gourmet|galloping gourmet|great chefs|justin wilson|cooking show)/i, exclude:/(it'?s that cooking|exhibit|festival|interview)/i},
   {id:"orientation-day", num:"96", name:"ORIENTATION DAY", type:"archive", shows:true, limit:18, minDur:300, maxYear:2001, icon:"📋", blurb:"Welcome to the team. Please watch this tape before your first shift.",
    q:'(title:("training video") OR title:("employee training") OR title:("orientation video") OR title:("training tape") OR subject:("training video")) AND (collection:(vhsvault) OR year:[1960 TO 1999] OR title:(VHS) OR title:(1980s) OR title:(1990s)) AND mediatype:movies',
    match:/(training|orientation|employee)/i, exclude:/(\bdog\b|puppy|potty|fitness|workout|military|army|navy|air force|pilot|flight|football|basketball|baseball|soccer|martial|karate|weapon|firearm|pistol|rifle|sermon|church|\b20[012]\d\b)/i},
@@ -370,7 +370,7 @@ const lineupDef = ch => ch.daily?thisNight(ch):ch;
 const lineupKey = ch => ch.daily?ch.id+"-"+etDate().md:ch.id;
 
 /* ================= building a schedule ================= */
-const LINEUP_VER="v18";
+const LINEUP_VER="v19";
 function partLabel(base,i){
   const m=base.split("/").pop().match(/\b(part|pt|ep(?:isode)?|tape|disc|hour|reel|vol(?:ume)?)[\s._#-]*(\d{1,3})\b/i);
   if(!m)return `Part ${i+1}`;
