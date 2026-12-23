@@ -1192,7 +1192,7 @@ function partLabel(base,i){
   const w=m[1].toLowerCase(), word=/^ep/.test(w)?"Episode":/^pt|^part/.test(w)?"Part":/^vol/.test(w)?"Volume":w[0].toUpperCase()+w.slice(1);
   return `${word} ${+m[2]}`;
 }
-const DESC_JUNK=/(download|description (to come|coming)|video player|does ?n[o']t (work|play)|upload|please|donat|subscribe|thank|if you (like|enjoy)|my (channel|collection)|patreon|youtube|follow|credit|ripped|digiti[sz]ed|transferred|captured|converted|found on a blank|blank vhs|enjoy|comment|let me know|copyright|fair use|no copyright|all rights|reserved|for archiv|preserv)/i;
+const DESC_JUNK=/(download|sorry (for|about)|fansub|\bebay\b|got me in|bear with me|description (to come|coming)|video player|does ?n[o']t (work|play)|upload|please|donat|subscribe|thank|if you (like|enjoy)|my (channel|collection)|patreon|youtube|follow|credit|ripped|digiti[sz]ed|transferred|captured|converted|found on a blank|blank vhs|enjoy|comment|let me know|copyright|fair use|no copyright|all rights|reserved|for archiv|preserv)/i;
 const YEAR_RE=/\b(19[0-9]\d|20[0-3]\d)\b/g;
 const titleOf=d=>unent(String((Array.isArray(d.title)?d.title[0]:d.title)||""));
 const TAPEISH=/(vhs|\bwoc\b|w\/o\/c|commercials|broadcast|\bairings?\b|\baired\b|taped|\btape\b|recording|recorded|off[- ]air|betamax|\bblock\b)/i;
@@ -1212,8 +1212,8 @@ const SMALL=/^(the|and|of|on|for|to|in|a|an|at|my|by|or|vs|is|it|day|new|old|big
 function cleanTitle(t){
   let s=t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]/gu," ").replace(/_/g," ").replace(/\s*[¦|]\s*/g,", ")
     .replace(/^\s*rinse repeat\s*-\s*/i,"").replace(/^\s*yt ?5s\.? ?com\s*/i,"").replace(/^\s*\[ ?(\d{3,4}x ?\d{3,4}|anime ?rg) ?\]\s*/i,"").replace(/^cc(\d{3,4}) (\w+)$/i,"Computer Chronicles, show $1")
-    .replace(/[(\[]\s*(woc|w\/o\/c|(high|poor|low|good) quality|incomplete|vhs ?rip|with commercials|4k[^)\]]*)\s*[)\]]/gi," ").replace(/\b(WOC|W\/O\/C)\b/g," ")
-    .replace(/[\s,-]*\bfull episodes?\b([ ,]*(with|w\/) ?(comm|inter|ads)\w*.*)?$/i,"").replace(/\. ?(3gp|mp4|avi|mkv|mpe?g|mov|wmv)$/i,"")
+    .replace(/[(\[]\s*(w\.?\/?o\.?\/?c\.?|(high|poor|low|good) quality|incomplete|vhs ?rip|with commercials|4k[^)\]]*)\s*[)\]]/gi," ").replace(/\b(WOC|W\/O\/C)\b/g," ")
+    .replace(/[\s,-]*\bfull (episodes?|movie)\b([ ,]*(with|w\/) ?(comm|inter|ads)\w*.*)?$/i,"").replace(/\. ?(3gp|mp4|avi|mkv|mpe?g|mov|wmv)$/i,"")
     .replace(/([(\[]) +/g,"$1").replace(/ +([)\],;:])/g,"$1").replace(/[(\[]\s*[)\]]/g," ").replace(/\s+/g," ").replace(/(, ?){2,}/g,", ").replace(/^[ ,:·–-]+|[ ,:·–-]+$/g,"");
   s=s.replace(/^([^\[\]]*)\] /,"$1: ").replace(/^(.{3,60}), (The|A|An)$/,"$2 $1").replace(/''/g,'"');
   if(s.length>12&&s===s.toUpperCase()&&/[A-Z]{5}/.test(s))s=s.replace(/[A-Z']+/g,(w,i)=>w.length<4&&!SMALL.test(w)?w:SMALL.test(w)&&i&&w.length<4?w.toLowerCase():w[0]+w.slice(1).toLowerCase());
@@ -1341,7 +1341,7 @@ function tapeSegs(ch,d,m){
 }
 /* the short form that's stored and sent, and back again */
 const slim=x=>({t:x.title,y:x.year,a:x.date||undefined,d:Math.round(x.dur*100)/100,m:x.mbps||undefined,n:x.notes||undefined,i:x.item,f:x.file,h:x.th||undefined,s:x.tt||undefined,u:x.item?undefined:x.src,l:x.item?undefined:x.link,v:x.item?undefined:x.via});
-const fat=x=>hydrate({title:x.t,year:x.y||"",date:x.a||"",dur:x.d,mbps:x.m||0,notes:x.n||"",item:x.i,file:x.f,th:x.h||"",tt:x.s||"",src:x.u,link:x.l,via:x.v});
+const fat=x=>hydrate({title:cleanTitle(x.t),year:x.y||"",date:x.a||"",dur:x.d,mbps:x.m||0,notes:cleanDesc(x.n),item:x.i,file:x.f,th:x.h||"",tt:x.s||"",src:x.u,link:x.l,via:x.v});
 function hydrate(x){
   if(x.item){x.src="https://archive.org/download/"+encodeURIComponent(x.item)+"/"+encPath(x.file);x.link="https://archive.org/details/"+x.item;x.via="via archive.org"}
   return x;
