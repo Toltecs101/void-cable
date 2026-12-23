@@ -370,18 +370,19 @@ const lineupDef = ch => ch.daily?thisNight(ch):ch;
 const lineupKey = ch => ch.daily?ch.id+"-"+etDate().md:ch.id;
 
 /* ================= building a schedule ================= */
-const LINEUP_VER="v20";
+const LINEUP_VER="v21";
 function partLabel(base,i){
   const m=base.split("/").pop().match(/\b(part|pt|ep(?:isode)?|tape|disc|hour|reel|vol(?:ume)?)[\s._#-]*(\d{1,3})\b/i);
   if(!m)return `Part ${i+1}`;
   const w=m[1].toLowerCase(), word=/^ep/.test(w)?"Episode":/^pt|^part/.test(w)?"Part":/^vol/.test(w)?"Volume":w[0].toUpperCase()+w.slice(1);
   return `${word} ${+m[2]}`;
 }
-const DESC_JUNK=/(download|video player|does ?n[o']t (work|play)|upload|please|donat|subscribe|thank|if you (like|enjoy)|my (channel|collection)|patreon|youtube|follow|credit|ripped|digiti[sz]ed|transferred|captured|converted|found on a blank|blank vhs|enjoy|comment|let me know|copyright|fair use|no copyright|all rights|reserved|for archiv|preserv)/i;
+const DESC_JUNK=/(download|description (to come|coming)|video player|does ?n[o']t (work|play)|upload|please|donat|subscribe|thank|if you (like|enjoy)|my (channel|collection)|patreon|youtube|follow|credit|ripped|digiti[sz]ed|transferred|captured|converted|found on a blank|blank vhs|enjoy|comment|let me know|copyright|fair use|no copyright|all rights|reserved|for archiv|preserv)/i;
 const YEAR_RE=/\b(19[0-9]\d|20[0-3]\d)\b/g;
 const titleOf=d=>unent(String((Array.isArray(d.title)?d.title[0]:d.title)||""));
 const TAPEISH=/(vhs|\bwoc\b|w\/o\/c|commercials|broadcast|\bairings?\b|\baired\b|taped|\btape\b|recording|recorded|off[- ]air|betamax|\bblock\b)/i;
-const JUNK_TITLE=/(!\w+ +!\w+|\bzoom\b|virtual (aerobics|class|meeting|tour|event)|affidavit|hunter biden|secret galaxy|fan ?made|titles recreation|split screen credits|city pop|\bi fixed\b|skate ?park|covid|webinar|roblox|minecraft|fortnite|\bgmod\b|\bytp\b|youtube poop|\bxxx\b|\bporn|funny or die|\[\d\d \d\d 2\d\]|hustle|g4tv\.com-video|appjudgment|big city greens|longplay)/i;
+const JUNK_TITLE=/(!\w+ +!\w+|\bzoom\b|virtual (aerobics|class|meeting|tour|event)|affidavit|hunter biden|secret galaxy|fan ?made|titles recreation|split screen credits|city pop|\bi fixed\b|skate ?park|covid|webinar|roblox|minecraft|fortnite|\bgmod\b|\bytp\b|youtube poop|\bxxx\b|\bporn|funny or die|\[\d\d \d\d 2\d\]|hustle|g4tv\.com-video|appjudgment|big city greens|longplay|adults? (footage|films?|videos?|content|movies?|only|entertainment)|explicit|erotic|topless|\bnud(e|es|ity|ist|ists)\b|playboy|penthouse|softcore|stripper|striptease|sex (tape|scene|symbol)|\bfetish|\bgore\b|snuff|beheading|execution|autopsy|faces of death)/i;
+const ADULT=/(adults? (footage|films?|videos?|movies?|entertainment)|\bxxx\b|\bporn|\berotic|softcore|hardcore sex|\bnudity|full frontal|sexploitation|\bplayboy|\bpenthouse|\bhustler|spice channel|skinemax|faces of death)/i;
 /* what can be ruled out from the search result alone, before asking archive.org for the item */
 function titleOK(d,ch){
   const t=titleOf(d), max=ch.maxYear||2009, yrs=(t.match(YEAR_RE)||[]).map(Number);
@@ -491,6 +492,7 @@ function tapeSegs(ch,d,m){
       if(yrs&&Math.min(...yrs.map(Number))>(ch.maxYear||2009))return segs;
     }
     if(!d.all&&!titleOK(d,ch))return segs;
+    if(ADULT.test(titleOf(d)+" "+[].concat(md.subject||[]).join(" ")+" "+notes))return segs;
     /* the year on the label: the one in the title if there is one, and never the year somebody uploaded it */
     const max=ch.maxYear||2009, own=(titleOf(d).match(YEAR_RE)||[]).map(Number).find(y=>y<=max);
     const year=own||(+d.year&&+d.year<=max?String(d.year):""), date=+String(d.date||"").slice(0,4)<=max?String(d.date||"").slice(0,10):"";
