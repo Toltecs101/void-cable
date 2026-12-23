@@ -33,7 +33,7 @@ function rawLineup(def){                             // a channel's tapes, no ad
   const id=def.id, key=lineupKey(def);
   if(!rawCache[key])rawCache[key]=(async()=>{
     if(!lineupNet.down){
-      try{const j=await getJSON("/api/lineup?c="+encodeURIComponent(id)+"&k="+encodeURIComponent(key),50000);lineupNet.fails=0;if(j.segs&&j.segs.length)return j.segs.map(fat)}
+      try{const j=await getJSON("/api/lineup?c="+encodeURIComponent(id)+"&k="+encodeURIComponent(LINEUP_VER+"/"+key),50000);lineupNet.fails=0;if(j.segs&&j.segs.length)return j.segs.map(fat)}
       catch(e){if(++lineupNet.fails>=4)lineupNet.down=true}
     }
     const lk=`voidcable.sched.${LINEUP_VER}.${key}`;
@@ -61,7 +61,7 @@ function loadNetwork(){
   return net.busy=(async()=>{
     if(!lineupNet.down){
       try{
-        const j=await getJSON("/api/lineup",40000);
+        const j=await getJSON("/api/lineup?k="+LINEUP_VER,40000);
         for(const [id,segs] of Object.entries(j.channels||{})){const d=LINEUPS.get(id);if(d&&segs.length&&!rawCache[lineupKey(d)])rawCache[lineupKey(d)]=Promise.resolve(segs.map(fat))}
       }catch(e){}
     }

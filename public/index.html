@@ -957,7 +957,7 @@ const CHANNELS = [
   {id:"rerun-city", num:"3", name:"RERUN CITY", icon:"🛋️", type:"archive", maxYear:1979, minDur:900, blurb:"Black-and-white sitcoms and westerns. Laugh track included.",
    q:'collection:(classic_tv) AND mediatype:movies'},
   {id:"midnight-noir", num:"40", name:"MIDNIGHT NOIR", icon:"🕵️", type:"archive", maxYear:1965, blurb:"Rain, cigarette smoke and a dame in trouble.",
-   q:'collection:(film_noir) AND mediatype:movies'},
+   q:'collection:(film_noir OR Film_Noir) AND mediatype:movies', minDur:2400},
   {id:"static-zone", num:"47", name:"THE STATIC ZONE", icon:"👽", type:"archive", maxYear:1975, blurb:"Flying saucers on strings and 1950s panic.",
    q:'collection:(SciFi_Horror) AND mediatype:movies'},
   {id:"silent-hour", num:"19", name:"SILENT HOUR", icon:"🎩", type:"archive", maxYear:1935, blurb:"No talking. Just piano and pratfalls.",
@@ -999,7 +999,7 @@ const CHANNELS = [
    match:/(disney afternoon|rescue rangers|ducktales|duck tales|talespin|darkwing|goof troop|animaniacs|tiny toon|batman)/i},
   {id:"cartoon-express", num:"42", name:"CARTOON EXPRESS", type:"archive", shows:true, limit:24, minDur:900, maxYear:2004, icon:"👻", blurb:"Yogi, Scooby, the Flintstones and the Jetsons, taped off Boomerang and the USA Cartoon Express.",
    q:'(title:("Hanna-Barbera") OR title:("Hanna Barbera") OR title:(Boomerang) OR title:("Cartoon Express") OR title:("Yogi Bear") OR title:(Flintstones) OR title:(Jetsons) OR title:("Scooby-Doo") OR title:("Scooby Doo") OR title:("Huckleberry Hound") OR title:("Top Cat") OR title:("Wacky Races")) AND '+TAPE_Q+' AND mediatype:movies',
-   match:/(hanna|boomerang|cartoon express|yogi|flintstones|jetsons|scooby|huckleberry|top cat|wacky races)/i, exclude:/(unleashed|pokemon|movie|live action)/i},
+   match:/(hanna|boomerang|cartoon express|yogi|flintstones|jetsons|scooby|huckleberry|top cat|wacky races)/i, exclude:/(unleashed|pokemon|movie|live action|dragon ?ball|\bdbz?k?\b|tcm salutes)/i},
   {id:"robot-hour", num:"51", name:"ROBOT HOUR", type:"archive", shows:true, limit:20, minDur:900, maxYear:1996, icon:"🤖", blurb:"Half-hour toy commercials we loved anyway. Voltron, Transformers, He-Man, G.I. Joe.",
    q:'(title:(Voltron) OR title:(Robotech) OR title:(Transformers) OR title:("G.I. Joe") OR title:("He-Man") OR title:(ThunderCats) OR title:("M.A.S.K.") OR title:(GoBots) OR title:(SilverHawks) OR title:("Inspector Gadget")) AND '+TAPE_Q+' AND mediatype:movies',
    match:/(voltron|robotech|transformers|g\.?i\.? ?joe|he-?man|thundercats|m\.?a\.?s\.?k|gobots|silverhawks|inspector gadget)/i, exclude:/(\btoys?\b|figure\b|movie|animated episode|generation 2)/i},
@@ -1019,10 +1019,10 @@ const CHANNELS = [
    match:/(star trek|babylon 5|space:? ?1999|battlestar|buck rogers|doctor who|seaquest|outer limits)/i, exclude:/(convention|panel|interview|motion picture)/i},
   {id:"unsolved", num:"45", name:"UNSOLVED", type:"archive", shows:true, limit:20, minDur:900, maxYear:2002, icon:"🔍", blurb:"That theme music. Unsolved Mysteries, Rescue 911 and America's Most Wanted.",
    q:'(title:("Unsolved Mysteries") OR title:("Rescue 911") OR title:("America\'s Most Wanted")) AND ('+TAPE_Q+' OR title:(episode) OR title:(season) OR title:(Stack) OR title:(Shatner) OR title:(NBC) OR title:(CBS) OR title:(FOX) OR title:(Lifetime)) AND mediatype:movies',
-   match:/(unsolved mysteries|rescue 911|most wanted)/i, exclude:/(animated|fan theor|revisiting|youtube|red web|greatest|\bgame\b|soundtrack)/i},
+   match:/(unsolved mysteries|rescue 911|most wanted)/i, exclude:/(friends watch|fb market|animated|fan theor|revisiting|youtube|red web|greatest|\bgame\b|soundtrack)/i},
   {id:"daytime", num:"44", name:"DAYTIME", type:"archive", shows:true, limit:30, minDur:900, maxDur:10800, maxYear:2003, icon:"💬", blurb:"Home sick from school. Donahue, Geraldo, Sally, Ricki Lake.",
    q:'(title:(Donahue) OR title:("Sally Jessy") OR title:(Geraldo) OR title:("Jerry Springer") OR title:("Ricki Lake") OR title:("Jenny Jones") OR title:("Maury Povich") OR title:("Montel Williams") OR title:("Oprah Winfrey Show")) AND mediatype:movies',
-   match:/(donahue|sally jessy|geraldo|springer|ricki lake|jenny jones|maury|montel|oprah)/i, exclude:/(too hot for tv|uncensored|opera\b|amedure)/i},
+   match:/(donahue|sally jessy|geraldo|springer|ricki lake|jenny jones|maury|montel|oprah)/i, exclude:/(too hot for tv|uncensored|opera\b|amedure|holocaust|\bnazi|klan\b|burzynski|antineoplaston|autism|vaccin|nancy donahue|book lover|sex scandal)/i},
   {id:"two-drink", num:"22", name:"TWO DRINK MINIMUM", type:"archive", shows:true, limit:18, maxYear:2005, icon:"🎙️", blurb:"A brick wall, a microphone and a stool. Stand-up off cable.",
    q:'(title:("Evening at the Improv") OR title:("Comic Strip Live") OR title:("Def Comedy Jam") OR title:("Comedy Central Presents") OR title:("One Night Stand") OR title:("Young Comedians") OR title:("Half Hour Comedy Hour") OR title:(ComicView) OR title:("Stand-Up Spotlight") OR title:("HBO Comedy") OR (collection:(vhsvault) AND (title:("stand up") OR title:("stand-up") OR title:(standup) OR subject:("stand-up comedy") OR subject:("stand up comedy")))) AND mediatype:movies',
    match:/(stand[- ]?up|improv|comic strip live|def comedy|comedy central presents|one night stand|young comedians|comedy hour|comic ?view|hbo comedy)/i, exclude:/(manga|\bdub\b|las vegas|open mic|lesson)/i},
@@ -1175,7 +1175,7 @@ const lineupDef = ch => ch.daily?thisNight(ch):ch;
 const lineupKey = ch => ch.daily?ch.id+"-"+etDate().md:ch.id;
 
 /* ================= building a schedule ================= */
-const LINEUP_VER="v17";
+const LINEUP_VER="v18";
 function partLabel(base,i){
   const m=base.split("/").pop().match(/\b(part|pt|ep(?:isode)?|tape|disc|hour|reel|vol(?:ume)?)[\s._#-]*(\d{1,3})\b/i);
   if(!m)return `Part ${i+1}`;
@@ -1421,7 +1421,7 @@ function rawLineup(def){                             // a channel's tapes, no ad
   const id=def.id, key=lineupKey(def);
   if(!rawCache[key])rawCache[key]=(async()=>{
     if(!lineupNet.down){
-      try{const j=await getJSON("/api/lineup?c="+encodeURIComponent(id)+"&k="+encodeURIComponent(key),50000);lineupNet.fails=0;if(j.segs&&j.segs.length)return j.segs.map(fat)}
+      try{const j=await getJSON("/api/lineup?c="+encodeURIComponent(id)+"&k="+encodeURIComponent(LINEUP_VER+"/"+key),50000);lineupNet.fails=0;if(j.segs&&j.segs.length)return j.segs.map(fat)}
       catch(e){if(++lineupNet.fails>=4)lineupNet.down=true}
     }
     const lk=`voidcable.sched.${LINEUP_VER}.${key}`;
@@ -1449,7 +1449,7 @@ function loadNetwork(){
   return net.busy=(async()=>{
     if(!lineupNet.down){
       try{
-        const j=await getJSON("/api/lineup",40000);
+        const j=await getJSON("/api/lineup?k="+LINEUP_VER,40000);
         for(const [id,segs] of Object.entries(j.channels||{})){const d=LINEUPS.get(id);if(d&&segs.length&&!rawCache[lineupKey(d)])rawCache[lineupKey(d)]=Promise.resolve(segs.map(fat))}
       }catch(e){}
     }
