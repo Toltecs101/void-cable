@@ -522,3 +522,45 @@ body.remotemode .app,body.remotemode #nav,body.remotemode .view{display:none}
 /* the silhouettes in front of the picture belong to full screen only */
 .screen:not(:fullscreen) #fscouch{display:none}
 body.tvmode .screen #fscouch:not([hidden]){display:block}
+
+/* ================= full picture on iPhone (Safari there can't do real full screen) =================
+   Nothing but the picture: the deck, the couch and the room step out of the way. Held upright, the picture lies on its side so it
+   fills the phone; turn the phone and it's a TV. */
+body.tvmode #deck,body.tvmode #couchwrap,body.tvmode #room,body.tvmode .sign,body.tvmode #side{visibility:hidden!important}
+body.tvmode .deck *,body.tvmode .couchwrap *{visibility:hidden!important}
+body.tvmode .screen{touch-action:none}
+@media (orientation:portrait) and (max-width:600px){
+  body.tvmode .screen{inset:auto;left:50%;top:50%;width:100vh;width:100dvh;height:100vw;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}
+  body.tvmode .fsbar{padding:calc(12px + env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) 30px calc(16px + env(safe-area-inset-top,0px))}
+}
+
+/* ================= playing on a TV ================= */
+#tvBtn.on{color:var(--rec)}
+.castcard{position:absolute;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:2cqw;padding:6%;text-align:center;background:#0b0a0e center/cover no-repeat;color:#fff}
+.castcard::before{content:"";position:absolute;inset:0;background:rgba(9,8,12,.72)}
+.castcard>*{position:relative}
+.castcard small{font:400 5cqw/1 var(--mono);color:#7dff8a}
+.castcard b{font:400 8.5cqw/1 var(--display);max-width:88cqw;overflow-wrap:anywhere}
+.tvhow{display:grid;gap:10px;margin-top:6px;padding-top:16px;border-top:3px solid var(--line)}
+.tvhow h3{margin:0;font:700 18px/1.2 var(--read)}.tvhow p{margin:0;color:var(--dim)}.tvhow p b{color:var(--ink);overflow-wrap:anywhere}
+.tvcard{position:absolute;inset:0;z-index:20;display:grid;place-content:center;grid-template-columns:auto auto;gap:5cqw;align-items:center;padding:4%;background:rgba(9,8,12,.88);color:#fff;font:500 2.5cqw/1.25 var(--read)}
+.tvcard h2{margin:0 0 1.6cqw;font:700 4.2cqw/1.05 var(--read)}
+.tvcard ol{margin:0;padding-left:1.3em;display:grid;gap:1cqw}
+.tvcard .code{display:block;margin:2cqw 0;font:700 8cqw/1 "DSEG7",var(--data);letter-spacing:.06em;color:var(--rec);text-shadow:0 0 1.4cqw rgba(255,74,60,.6)}
+.tvcard .btn{font-size:2.4cqw;min-height:0;padding:1.3cqw 2.4cqw}
+.tvcard .qr{padding:1.2cqw}
+.fscode{margin-right:auto;align-self:center;font:500 18px/1 var(--read);color:#fff;text-shadow:1px 1px 0 #000}
+.fsbar.fade .fscode{opacity:0}
+body.onTV .fsbar.fade{visibility:hidden}
+body.onTV .fsbar .btn:focus,body.onTV .soundbtn:focus{background:var(--amber);color:#17161b;outline:0}
+body.onTV .tvcard .btn:focus{filter:brightness(1.15);outline:0}
+body.onTV .fsbar [data-act=exit]{display:none}
+body.onTV .toast{font-size:clamp(18px,2cqw,34px);bottom:8%}
+@media (max-aspect-ratio:1/1){.tvcard{grid-template-columns:auto;gap:3cqw;font-size:4cqw}.tvcard h2{font-size:7cqw}.tvcard .code{font-size:13cqw}.tvcard .btn{font-size:4.4cqw}}
+
+/* the next show gets one line, like the card between programs */
+#nextlist .row{align-items:baseline}#nextlist .row span{font-weight:700;font-size:20px}
+.night.soon{grid-template-columns:auto minmax(0,1fr) auto;padding-left:12px;min-height:46px}
+body.tvmode .osd{top:15%;font-size:8cqw}
+.screen:fullscreen .osd{top:15%;font-size:8cqw}
+.rowbtn:disabled{opacity:.5}

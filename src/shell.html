@@ -73,7 +73,16 @@
         <div class="rwpill" id="rwPill" hidden><span>Rewound</span><button class="btn" id="rwPillLive" type="button">Go live</button></div>
         <button class="soundbtn" id="sound" type="button">Tap for sound</button>
         <div class="draghint" id="dragHint" hidden aria-hidden="true"><i></i>Drag the picture to turn the dial</div>
+        <div class="castcard" id="castCard" hidden><small id="castWhere">Playing on your TV</small><b id="castTitle"></b><button class="btn" id="castStop" type="button">Change or stop</button></div>
+        <div class="tvcard" id="tvCard" hidden>
+          <div><h2>Use your phone as the remote</h2>
+            <ol><li>Open <b id="tvHost"></b> on your phone</li><li>Tap the TV button</li><li>Type this code</li></ol>
+            <b class="code" id="tvCode"></b>
+            <button class="btn hot" id="tvStart" type="button">Watch with sound</button></div>
+          <div class="qr" id="tvQR"></div>
+        </div>
         <div class="fsbar" id="fsbar">
+          <span class="fscode" id="fsCode" hidden></span>
           <button class="btn" type="button" data-act="down">CH ▼</button>
           <button class="btn" type="button" data-act="up">CH ▲</button>
           <button class="btn" type="button" data-act="sound" id="fsSound">Sound</button>
@@ -96,6 +105,7 @@
         <button class="key" id="snd" type="button" aria-label="Sound"><svg class="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 9l2 2 2-2 2 2-2 2 2 2-2 2-2-2-2 2-2-2 2-2-2-2z"/></svg><svg class="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 9h2v6h-2zM18 6h2v12h-2z"/></svg></button>
         <button class="key" id="lastBtn" type="button" title="Back to the channel you were just on">Last</button>
         <button class="key" id="chatBtn" type="button" hidden>Chat</button>
+        <button class="key" id="tvBtn" type="button" aria-label="Play on a TV"><svg viewBox="0 0 24 24"><path d="M2 4h20v15h-7v-3h4V7H5v3H2zM2 12h3v2h2v2h2v2h1v3H7v-2H5v-2H2zM2 18h2v3H2z"/></svg></button>
         <button class="key" id="fs" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button>
         <button class="key" id="moreBtn" type="button">More</button>
       </div>
@@ -198,7 +208,6 @@
   <div id="sheetBody"></div>
   <div id="morePanel" hidden>
     <button class="rowbtn" id="remoteBtn" type="button" hidden>Use a phone as the remote</button>
-    <button class="rowbtn" id="airplay" type="button" hidden>AirPlay to a TV</button>
     <button class="rowbtn" id="pip" type="button" hidden>Picture in picture</button>
     <button class="rowbtn" id="scanBtn" type="button">Scan the channels</button>
     <button class="rowbtn" id="sleepBtn" type="button">Sleep timer</button>
@@ -267,6 +276,7 @@
       <button class="newfeat" type="button" data-f="tv"><b>A dial you can turn</b><span>Drag the picture sideways. The next channel comes up through the static.</span></button>
       <button class="newfeat" type="button" data-f="time"><b>Tune a year</b><span>1955 to 2009 are each their own channel. Channel 15 plays tapes from today's date.</span></button>
       <button class="newfeat" type="button" data-f="tapes"><b>A VCR that works while you sleep</b><span>Press Rec, close the app, watch it tomorrow. You can lend tapes to friends.</span></button>
+      <button class="newfeat" type="button" data-f="cast"><b>Put it on the TV</b><span>AirPlay or Chromecast from the TV button, or open it in your TV's browser and use your phone as the remote.</span></button>
       <h3>New channels</h3>
       <div id="newList"></div>
     </div>

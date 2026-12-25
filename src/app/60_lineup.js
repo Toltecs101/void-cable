@@ -168,7 +168,7 @@ $("crtSeg").addEventListener("click",e=>{const b=e.target.closest("[data-crt]");
 $("skinSeg").addEventListener("click",e=>{const b=e.target.closest("[data-skin]");if(!b)return;look.skin=b.dataset.skin;store("voidcable.skin",look.skin);applyLook()});
 const rxSeg=()=>document.querySelectorAll("#reactSeg .btn").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.rx==="1")!==hideReacts)));rxSeg();
 $("reactSeg").addEventListener("click",e=>{const b=e.target.closest("[data-rx]");if(!b)return;hideReacts=b.dataset.rx==="0";store("voidcable.hideReacts",hideReacts?"1":"0");rxSeg()});
-document.querySelector(".newlist").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;$("newModal").hidden=true;showView(b.dataset.f);if(b.dataset.f==="tv"){$("dragHint").hidden=false;setTimeout(()=>{$("dragHint").hidden=true},6000)}});
+document.querySelector(".newlist").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;$("newModal").hidden=true;if(b.dataset.f==="cast"){tvSheet();return}showView(b.dataset.f);if(b.dataset.f==="tv"){$("dragHint").hidden=false;setTimeout(()=>{$("dragHint").hidden=true},6000)}});
 $("sfxSeg").addEventListener("click",e=>{const b=e.target.closest("[data-sfx]");if(!b)return;sfx.on=b.dataset.sfx==="1";store("voidcable.sfx",sfx.on?"1":"0");if(sfx.on&&soundOn)sfxInit();applyLook()});
 $("menuBtn").onclick=()=>{sheetClose();$("menuModal").hidden=false;pollLoad()};
 $("menuClose").onclick=()=>{$("menuModal").hidden=true};

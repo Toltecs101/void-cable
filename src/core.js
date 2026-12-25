@@ -419,7 +419,7 @@ const unent=t=>t.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,(m,e)=>{if(e[0]==="#"){cons
 function cleanDesc(h){
   if(!h)return "";
   const t=unent(String([].concat(h).join(" ")).replace(/<(br|\/p|\/div|\/li)\s*\/?>/gi," · ").replace(/<[^>]+>/g,""));
-  const parts=t.replace(/https?:\/\/\S+/g,"").split(/\s*·\s*|\s*[\r\n]+\s*|(?<=[.!?])\s+(?=[A-Z])/)
+  const parts=t.replace(/https?:\/\/\S+/g,"").replace(/([.!?])\s+(?=[A-Z])/g,"$1\n").split(/\s*·\s*|\s*[\r\n]+\s*/)
     .map(x=>x.replace(/\s+/g," ").trim()).filter(x=>x&&x.length>1&&!DESC_JUNK.test(x));
   return parts.join(" · ").replace(/^this tape contains:?\s*·?\s*/i,"On this tape: ").replace(/this tape contains:?\s*·?\s*/ig,"On this tape: ").slice(0,260);
 }

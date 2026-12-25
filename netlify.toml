@@ -3,3 +3,9 @@
 
 [functions]
   directory = "netlify/functions"
+
+# the page a TV opens in its own web browser
+[[redirects]]
+  from = "/tv"
+  to = "/index.html"
+  status = 200

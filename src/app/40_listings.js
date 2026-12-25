@@ -16,7 +16,9 @@ function cellsFor(c,t0,t1){
     const sc=guideSched[c.id];if(!sc)return null;
     const out=[];const w=whereNow(sc,t0);let i=w.i,st=t0-w.offset*1000,guard=0;
     while(st<t1&&guard++<500){const seg=sc.segs[i],en=st+seg.dur*1000;
-      if(seg.isBreak&&out.length)out[out.length-1].e=en;else out.push({s:st,e:en,title:seg.isBreak?"Commercial break":seg.title,year:seg.year});
+      const last=out[out.length-1], name=seg.title;
+      /* short parts of one show in a row are one listing, not six slivers */
+      if(last&&(seg.isBreak||(last.title===name&&(seg.dur<1200||last.e-last.s<1200e3)&&en-last.s<5400e3)))last.e=en;else out.push({s:st,e:en,title:seg.isBreak?"Commercial break":seg.title,year:seg.year});
       st=en;i=(i+1)%sc.segs.length}
     return out;
   }
@@ -81,14 +83,15 @@ function findRun(){
   const words=q.split(/\s+/), out=[];
   for(const c of DIAL){
     const sc=guideSched[c.id];if(!sc||c.type==="prime")continue;const seen=new Set();
-    sc.segs.forEach((s,i)=>{if(s.isBreak||s.bad)return;const t=(s.title+" "+c.name+" "+(s.year||"")).toLowerCase(), n=(s.notes||"").toLowerCase();
-      const inT=words.every(w=>t.includes(w));if(!inT&&!words.every(w=>t.includes(w)||n.includes(w)))return;if(seen.has(s.title))return;seen.add(s.title);
+    sc.segs.forEach((s,i)=>{if(s.isBreak||s.bad)return;const t=(s.title+" "+(s.tape||"")+" "+c.name+" "+(s.year||"")).toLowerCase(), n=(s.notes||"").toLowerCase();
+      const inT=words.every(w=>t.includes(w));if(!inT&&!words.every(w=>t.includes(w)||n.includes(w)))return;if(seen.has(s.tape||s.title))return;seen.add(s.tape||s.title);
       out.push({c,s,i,at:nextAir(sc,i),rank:inT?0:1})});
   }
   out.sort((a,b)=>a.rank-b.rank||a.at-b.at);guideUI.hits=out.slice(0,60);
   const tn=Date.now(), when=t=>{if(!t)return "On now";const m=(t-tn)/60000;if(m<60)return `In ${Math.max(1,Math.round(m))} min`;const d=new Date(t);if(m<1440)return `${d.toDateString()===new Date().toDateString()?"Today":"Tomorrow"}, ${fmtClock(d)}`;return `${d.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"})}, ${fmtClock(d)}`};
-  $("hits").innerHTML=(net.at?"":`<p class="empty">Still loading some channels.</p>`)+(guideUI.hits.length?guideUI.hits.map((h,k)=>{const tt=h.s.times||(h.s.times=unpackTimes(h.s.tt)), u=h.at?(tt.length?stillURL(h.s,tt[Math.floor(tt.length*.3)]):""):liveStill(h.c);
-    const note=h.rank&&h.s.notes?(()=>{const n=h.s.notes,p=n.toLowerCase().indexOf(words[0]);return "…"+n.slice(Math.max(0,p-24),p+60)+"…"})():"";
+  $("hits").innerHTML=(net.at?"":`<p class="empty">Still loading some channels.</p>`)+(guideUI.hits.length?guideUI.hits.map((h,k)=>{const u=h.at?"":liveStill(h.c);   // only what's on now gets a picture
+   
+    const note=!h.rank&&h.s.tape&&h.s.tape!==h.s.title?h.s.tape:h.rank&&h.s.notes?(()=>{const n=h.s.notes,p=n.toLowerCase().indexOf(words[0]);return "…"+n.slice(Math.max(0,p-24),p+60)+"…"})():"";
     return `<button class="hit" type="button" data-h="${k}">${u?`<img alt="" loading="lazy" src="${esc(u)}">`:`<span class="nopic">${logoImg(h.c)}</span>`}<span><b>${esc(h.s.title)}</b><small>${esc(h.c.num)} ${esc(h.c.name)}${note?`<br>${esc(note)}`:""}</small></span><time${h.at?"":' class="on"'}>${when(h.at)}</time></button>`}).join("")
     :`<p class="empty">Nothing matches "${esc(q)}". Try a show, a year or a network.</p>`);
 }

@@ -94,6 +94,7 @@ function ghostFrame(ts){
   const s=calm()?.8:Math.min(.8,.15+age/520*.65)-(Math.sin(ts/260)>.96?.25:0);
   paintStation(ghost.ch,ghost.img,Math.max(0,s),ts,false);
 }
+const tilted=matchMedia("(orientation:portrait) and (max-width:600px)");
 let hissG=null;
 function hiss(v){
   if(!sfx.on||!soundOn||!sfx.ctx)return;
@@ -105,8 +106,9 @@ screenEl.addEventListener("pointerdown",e=>{
   ghost.p={x:e.clientX,y:e.clientY,id:e.pointerId,at:Math.max(0,DIAL.indexOf(CHANNELS[cur])),w:screenEl.clientWidth};
 });
 screenEl.addEventListener("pointermove",e=>{
-  const p=ghost.p;if(!p||p.id!==e.pointerId)return;const dx=e.clientX-p.x;
-  if(!ghost.drag){if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(e.clientY-p.y)*1.3)return;ghost.drag={pos:p.at,near:null};ghost.out=0;try{screenEl.setPointerCapture(p.id)}catch(err){}ghostRun();loadNetwork();$("dragHint").hidden=true;store("voidcable.dialhint","1")}
+  const p=ghost.p;if(!p||p.id!==e.pointerId)return;
+  const tilt=tilted.matches&&document.body.classList.contains("tvmode"), dx=tilt?e.clientY-p.y:e.clientX-p.x, dy=tilt?e.clientX-p.x:e.clientY-p.y;   // the picture is on its side: so is the drag
+  if(!ghost.drag){if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.3)return;ghost.drag={pos:p.at,near:null};ghost.out=0;try{screenEl.setPointerCapture(p.id)}catch(err){}ghostRun();loadNetwork();$("dragHint").hidden=true;store("voidcable.dialhint","1")}
   const np=p.at-dx/(p.w*.3);ghost.drag.dir=np>=ghost.drag.pos?1:-1;ghost.drag.pos=np;
 });
 function dialDrop(e){

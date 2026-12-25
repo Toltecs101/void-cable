@@ -34,7 +34,7 @@ async function nightCard(){
   $("nightDate").textContent=d.toLocaleDateString([], {month:"long",day:"numeric",timeZone:"America/New_York"});
   try{guideSched[c.id]=await getSchedule(c)}catch(e){$("nightList").innerHTML=`<p class="empty">Couldn't reach the archive. Try again in a minute.</p>`;return}
   const sc=guideSched[c.id], w=whereNow(sc);
-  $("nightList").innerHTML=Array.from({length:Math.min(6,sc.segs.length)},(_,k)=>{const i=(w.i+k)%sc.segs.length,s=sc.segs[i],tt=unpackTimes(s.tt),u=k?(tt.length?stillURL(s,tt[Math.floor(tt.length/3)]):""):liveStill(c), at=nextAir(sc,i);
-    return `<div class="night">${u?`<img alt="" loading="lazy" src="${esc(u)}">`:`<span class="nopic">${logoImg(c)}</span>`}<b>${esc(String(s.date||s.year).slice(0,4))}</b><span>${esc(s.title)}</span><time>${at?fmtClock(new Date(at)):"On now"}</time></div>`}).join("");
+  $("nightList").innerHTML=Array.from({length:Math.min(6,sc.segs.length)},(_,k)=>{const i=(w.i+k)%sc.segs.length,s=sc.segs[i],u=k?"":liveStill(c), at=nextAir(sc,i);   // only what's on now gets a picture
+    return `<div class="night${k?" soon":""}">${k?"":u?`<img alt="" loading="lazy" src="${esc(u)}">`:`<span class="nopic">${logoImg(c)}</span>`}<b>${esc(String(s.date||s.year).slice(0,4))}</b><span>${esc(k?s.first||s.title:s.title)}</span><time>${at?fmtClock(new Date(at)):"On now"}</time></div>`}).join("");
 }
 $("nightGo").onclick=()=>{showView("tv");tune(byId("this-night"))};

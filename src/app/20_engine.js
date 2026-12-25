@@ -39,7 +39,7 @@ function setNow({title, sub="", link, via, remain=""}){
 }
 function stopAll(){
   mode=null;
-  vid.pause();vid.removeAttribute("src");vid.load();
+  vid.pause();if(!cast.on){vid.removeAttribute("src");vid.load()}
   aud.pause();aud.removeAttribute("src");aud.load();
   $("ytbox").hidden=true;if(yt.player&&yt.player.stopVideo){try{yt.player.stopVideo()}catch(e){}}
   $("radioview").hidden=true;$("wxview").hidden=true;$("pvview").hidden=true;$("slate").hidden=true;pvStop();
@@ -50,7 +50,6 @@ function contextButtons(type){
   $("wxLoc").hidden=type!=="weather";
   const tv=type==="archive"||type==="nasa"||type==="prime";
   $("pip").hidden=!(pipSupported()&&tv);
-  $("airplay").hidden=!(airplayAvailable&&tv);
   $("nextPanel").hidden=!tv;
   $("barwrap").hidden=!tv&&type!=="tape";$("recBtn").disabled=!(type==="archive"||type==="nasa"||type==="prime");
 }
@@ -149,8 +148,8 @@ function playIndex(tk,i,offset,slot=null){
   clearInterval(holdTimer);holding=false;segPlayed=false;stalls=[];lastAdv=Date.now();lastT=-1;stuckTries=0;userPaused=false;
   now={i,offset,seg:sched.segs[i],t0:Date.now(),slot};const s=now.seg;
   const nextShow=sched.segs.slice(now.i+1).concat(sched.segs).find(x=>!x.isBreak);
-  setNow({title:s.isBreak?"Commercial Break":s.title, sub:s.isBreak?(nextShow?`Up next: ${nextShow.title}`:""):(s.year?String(s.year):""),
-    link:s.link, via:s.via, remain:fmtLeft(s.dur-now.offset)});
+  setNow({title:s.isBreak?"Commercial Break":s.title, sub:s.isBreak?(nextShow?`Up next: ${nextShow.first||nextShow.title}`:""):(s.year?String(s.year):""),
+    link:s.link, via:s.tape&&!s.isBreak&&s.tape!==s.title?`From the tape "${s.tape}" on archive.org`:s.via, remain:fmtLeft(s.dur-now.offset)});
   $("desc").textContent=s.isBreak?"We'll be right back after these messages.":(s.notes||descBase);
   renderNext();stripRender();
   vid.muted=!soundOn;
@@ -305,13 +304,13 @@ function ytSlot(ch,t=Date.now()){
   const s=(t-EPOCH)/1000, k=Math.floor(s/ch.slot), at=s-k*ch.slot;
   if(!ch.series)return {k,at};
   const total=ch.series.reduce((a,x)=>a+x.n,0);let e=((k%total)+total)%total;
-  for(const x of ch.series){if(e<x.n)return {k,at,list:x.list,idx:e,title:`${x.name}, episode ${x.from+e}`};e-=x.n}
+  for(const x of ch.series){if(e<x.n)return {k,at,list:x.list,idx:e,title:x.name.replace(/, season \d+$/,""),ep:(x.name.match(/, (season \d+)$/)||["",""])[1].replace(/^s/,"S").concat(/, season/.test(x.name)?", episode ":"Episode ")+(x.from+e)};e-=x.n}
 }
 async function ytPlaySlot(){
   const ch=yt.ch, s=ytSlot(ch), tk=token;
   yt.slotK=s.k;yt.filler=0;yt.retried=false;clearTimeout(yt.stall);$("slate").hidden=true;
   if(ch.series){
-    setNow({title:s.title, sub:ch.blurb});
+    setNow({title:s.title, sub:s.ep});
     let ids;try{ids=await ytList(s.list)}catch(e){if(tk===token)ytSlate();return}
     if(tk!==token||yt.slotK!==s.k)return;
     yt.cur=ids[s.idx%ids.length];
@@ -329,7 +328,7 @@ function ytSlate(){
   try{yt.player.stopVideo()}catch(e){}
   setSnow(false);hideMsg();ghostHide();
   slateShow({ch,small:"Next episode",big:nx.title,end});
-  setNow({title:nx.title, sub:`Starts at ${fmtClock(new Date(end))}`});
+  setNow({title:nx.title, sub:`${nx.ep}. Starts at ${fmtClock(new Date(end))}`});
 }
 function ytFiller(){
   if(yt.ch.series)return ytSlate();
@@ -353,7 +352,7 @@ function ytState(e){
     const d=yt.player.getVideoData()||{}, next=new Date(EPOCH+(yt.slotK+1)*yt.ch.slot*1000);
     if(yt.ch.series){
       const s=ytSlot(yt.ch), real=String(d.title||"").replace(/\s*[|(\[].*$/,"").trim();
-      setNow({title:s.title, sub:[real,`Next episode at ${fmtClock(next)}`].filter(Boolean).join(". "), link:"https://www.youtube.com/watch?v="+yt.cur, via:"Official upload on YouTube"});
+      setNow({title:s.title, sub:[s.ep,real,`Next episode at ${fmtClock(next)}`].filter(Boolean).join(". "), link:"https://www.youtube.com/watch?v="+yt.cur, via:"Official upload on YouTube"});
       renderGuide();return;
     }
     const title=d.title||"Adult Swim";ytTitles[yt.ch.id]=title;

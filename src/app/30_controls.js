@@ -20,14 +20,14 @@ async function enterFS(){
   if(req){try{await req.call(screenEl)}catch(e){}await sleep(350)}
   if(fsElement()){try{await screen.orientation.lock("landscape")}catch(e){}}
   else document.body.classList.add("tvmode"); // iPhone: fill the window instead of handing the video to iOS
-  pokeFsBar();$("fscouch").hidden=store("voidcable.fscouch")==="0";
+  pokeFsBar();$("fscouch").hidden=store("voidcable.fscouch")!=="1";
   setTimeout(()=>{if(mode==="video")resyncVideo()},400);
 }
 /* turning a phone sideways while the TV is up fills the screen; turning it back puts you in the room again */
 const sideways=matchMedia("(orientation:landscape) and (max-height:500px)");
 function turned(){
   const on=document.body.classList.contains("tvmode");
-  if(sideways.matches&&view==="tv"&&!on&&!fsElement()&&$("sheet").hidden){document.body.classList.add("tvmode","turned");pokeFsBar();$("fscouch").hidden=store("voidcable.fscouch")==="0"}
+  if(sideways.matches&&view==="tv"&&!on&&!fsElement()&&$("sheet").hidden){document.body.classList.add("tvmode","turned");pokeFsBar();$("fscouch").hidden=store("voidcable.fscouch")!=="1"}
   else if(!sideways.matches&&document.body.classList.contains("turned"))document.body.classList.remove("tvmode","turned");
 }
 sideways.addEventListener?.("change",()=>setTimeout(turned,120));
@@ -138,12 +138,11 @@ setInterval(pollReacts,3500);
 /* ================= guide, up next, clock ================= */
 function renderNext(){
   if(mode!=="video"||!now)return;
-  /* during a rewind, list what's coming up on the live feed, not after the rewound tape */
+  /* just the next show's name and when it starts, the way a TV would say it. (During a rewind, what's next on the live feed.) */
   const live=(typeof rewinding!=="undefined"&&rewinding&&sched)?whereNow(sched):{i:now.i,seg:now.seg,offset:now.offset||0};
-  const out=[];let k=live.i, start=Date.now()+(live.seg.dur-(live.offset||0))*1000, guard=0;
-  while(out.length<4&&guard++<sched.segs.length*2){k=(k+1)%sched.segs.length;const s=sched.segs[k];
-    if(!s.isBreak)out.push(`<div class="row"><time>${fmtClock(new Date(start))}</time><span>${esc(s.title)}</span></div>`);start+=s.dur*1000}
-  $("nextlist").innerHTML=out.join("");
+  const n=sched.segs.length;let k=live.i, start=Date.now()+(live.seg.dur-(live.offset||0))*1000, s=null;
+  for(let g=0;g<n&&!s;g++){k=(k+1)%n;const x=sched.segs[k];if(x.isBreak||x.bad)start+=x.dur*1000;else s=x}
+  $("nextlist").innerHTML=s?`<div class="row"><time>${fmtClock(new Date(start))}</time><span>${esc(s.first||s.title)}</span></div>`:"";
 }
 const KIND={archive:"TV",nasa:"TV",youtube:"WEB",radio:"FM",weather:"WX",prime:"TV",guide:"TV"};
 function guideNow(c){

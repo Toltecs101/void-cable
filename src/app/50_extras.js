@@ -1,10 +1,3 @@
-/* ================= AirPlay ================= */
-let airplayAvailable=false;
-if(window.WebKitPlaybackTargetAvailabilityEvent){
-  vid.addEventListener("webkitplaybacktargetavailabilitychanged",e=>{airplayAvailable=e.availability==="available";contextButtons(CHANNELS[cur].type)});
-}
-$("airplay").onclick=()=>{try{vid.webkitShowPlaybackTargetPicker()}catch(e){toast("AirPlay isn't available on this device.")}};
-
 /* === rewind === */
 /* REWIND / WHAT YOU MISSED: schedules are deterministic, so we know what aired earlier on this channel.
    Tapping one plays it privately from its start; LIVE (or the tape ending) snaps back to the shared live point.
@@ -234,7 +227,7 @@ vid.addEventListener("timeupdate",()=>{
   if(left>60||left<9||vid.paused||!$("wait").hidden)return;
   const nx=gfxNextShow();if(!nx)return;
   gfx.l3For=now;
-  $("gfxL3Title").textContent=nx.seg.title;
+  $("gfxL3Title").textContent=nx.seg.first||nx.seg.title;
   $("gfxL3Time").textContent="STARTS "+fmtClock(new Date(Date.now()+(left+nx.gap)*1000)).toUpperCase();
   $("gfxL3").classList.add("on");clearTimeout(gfx.l3T);gfx.l3T=setTimeout(gfxL3Hide,7000);
 });
@@ -280,23 +273,24 @@ async function remotePing(){
 function loadQR(){return window.QRCode?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
 async function openPair(){
   if(!rmt.code){rmt.code=String(10000+Math.floor(Math.random()*90000));hostRemote()}
-  const link=location.origin+location.pathname+"#remote-"+rmt.code;
+  const link=location.origin+"/#remote-"+rmt.code;
   $("pairCode").textContent=rmt.code;$("pairLink").textContent=link.replace(/^https?:\/\//,"");
   $("pairModal").hidden=false;
   try{await loadQR();$("qr").hidden=false;$("qr").innerHTML="";new QRCode($("qr"),{text:link,width:180,height:180,colorDark:"#17161b",colorLight:"#ffffff"})}catch(e){$("qr").hidden=true}
 }
-function hostRemote(){clearInterval(rmt.timer);rmt.since=0;rmt.primed=false;rmt.timer=setInterval(pollRemote,1200);pushRemoteState()}
+/* checks for button presses every second or so while somebody's using the remote, and slows right down when nobody is */
+function hostRemote(){clearTimeout(rmt.timer);rmt.since=0;rmt.primed=false;rmt.last=Date.now();pushRemoteState();pollRemote()}
 async function pollRemote(){
-  if(!rmt.code||document.hidden)return;
-  try{
-    const r=await fetch(`/api/remote?code=${rmt.code}&since=${rmt.since}`);if(!r.ok)return;
-    const j=await r.json();rmt.since=j.now||rmt.since;
-    if(!rmt.primed){rmt.primed=true;return}
-    for(const c of j.cmds||[])runRemote(c);
+  clearTimeout(rmt.timer);if(!rmt.code)return;
+  if(!document.hidden)try{
+    const r=await fetch(`/api/remote?code=${rmt.code}&since=${rmt.since}`);
+    if(r.ok){const j=await r.json();rmt.since=j.now||rmt.since;
+      if(!rmt.primed)rmt.primed=true;else for(const c of j.cmds||[]){rmt.last=Date.now();runRemote(c)}}
   }catch(e){}
+  const idle=Date.now()-rmt.last;rmt.timer=setTimeout(pollRemote,idle<180000?1200:idle<1800000?2500:6000);
 }
 function runRemote(c){
-  $("pairModal").hidden=true;
+  $("pairModal").hidden=true;tvPaired();
   const acts={up:()=>chStep(1),down:()=>chStep(-1),sound:()=>setSound(!soundOn),
     full:()=>{if(document.body.classList.toggle("tvmode"))pokeFsBar()},
     tune:()=>{const i=byId(String(c.arg));if(i>=0)tune(i)},
@@ -320,7 +314,7 @@ function enterRemote(code){
     if(navigator.vibrate)navigator.vibrate(10);
   });
   $("rLeave").onclick=()=>{history.replaceState(null,"",location.pathname);location.reload()};
-  const poll=async()=>{try{const r=await fetch(`/api/remote?code=${code}&since=${Date.now()}`);const j=await r.json();const st=j.state;
+  const poll=async()=>{if(document.hidden)return;try{const r=await fetch(`/api/remote?code=${code}&since=${Date.now()}`);const j=await r.json();const st=j.state;
     if(st){$("rCh").textContent=`Channel ${st.num}, ${st.name}`;$("rTitle").textContent=st.title||"";$("rSound").textContent=st.sound?"Mute":"Sound"}}catch(e){}};
   poll();setInterval(poll,2500);
 }

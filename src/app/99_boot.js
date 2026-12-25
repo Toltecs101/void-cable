@@ -13,16 +13,17 @@ else{
   tune(start);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{layoutTV();room.dirty=true;$("vfd").dataset.t="";setNow({title:$("title").textContent,sub:$("sub").textContent})});
   if(tapeHash)tapeFromLink(tapeHash[1]);
-  else{
+  else if(!onTV){
     /* somebody who has been here before gets the tour once; a first visit just gets television */
     if(cameBack&&store("voidcable.new")!==WHATS_NEW)setTimeout(openNew,2600);
     store("voidcable.new",WHATS_NEW);
   }
-  if(store("voidcable.dialhint")!=="1")setTimeout(()=>{$("dragHint").hidden=false;setTimeout(()=>{$("dragHint").hidden=true},9000)},9000);
-  if(seats.hint)$("lookHint").hidden=false;
+  if(!onTV&&store("voidcable.dialhint")!=="1")setTimeout(()=>{$("dragHint").hidden=false;setTimeout(()=>{$("dragHint").hidden=true},9000)},9000);
+  if(seats.hint&&!onTV)$("lookHint").hidden=false;
   setTimeout(loadNetwork,3500);
   setTimeout(pollReacts,1500);
   recLamp();remotePing();chatInit();
+  if(onTV)tvBoot();
 }
 /* a channel link followed while the page is already open */
 addEventListener("hashchange",()=>{const i=byId(location.hash.slice(1));if(i>=0&&i!==cur&&!remoteHash)tune(i)});

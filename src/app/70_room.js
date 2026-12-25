@@ -149,7 +149,8 @@ function roomTree(R,E,x,y,rnd){
 /* the tiny copy of the picture that lights everything. Blended over the last one, so cuts glow over instead of strobing. */
 function sampleLight(ts){
   const T=room.T.getContext("2d"), Z=room.T0.getContext("2d");let ok=false;
-  if(!snowOn&&(mode==="video"||mode==="tape")&&vid.readyState>=2&&vid.videoWidth){try{Z.drawImage(vid,0,0,32,24);ok=true}catch(e){}}
+  if(cast.on){const im=stillImg(liveStill(CHANNELS[cur]));if(imgOK(im)){try{Z.drawImage(im,0,0,32,24);ok=true}catch(e){}}}
+  else if(!snowOn&&(mode==="video"||mode==="tape")&&vid.readyState>=2&&vid.videoWidth){try{Z.drawImage(vid,0,0,32,24);ok=true}catch(e){}}
   if(!ok){
     if(snowOn){for(let i=0;i<24;i++){const v=70+Math.random()*90|0;Z.fillStyle=`rgb(${v},${v},${v+12})`;Z.fillRect(i%6*6,(i/6|0)*6,6,6)}}
     else if(mode){const h=mode==="guide"?235:mode==="weather"?222:room.hue||210;for(let i=0;i<12;i++){const n=Math.sin(ts/900+i*2.1)+Math.sin(ts/370+i*5.3);Z.fillStyle=`hsl(${h+n*14} 62% ${46+n*9}%)`;Z.fillRect(i%4*8,(i/4|0)*8,8,8)}}
@@ -240,7 +241,7 @@ function head(g,x,y,look,t,up){
   if(st===11){R(-6,-24,4,4,"#2a2630");R(3,-24,4,4,"#2a2630");R(-5,-23,2,2,"#e88aa8");R(4,-23,2,2,"#e88aa8")}
 }
 function drawCouch(ts,full){
-  const cv=full?$("fscouch"):$("couch");if(full){if(cv.hidden)return;const r=screenEl.getBoundingClientRect(), k=Math.max(3,Math.round(r.height/150));cv.width=Math.ceil(r.width/k);cv.height=36;cv.style.height=36*k+"px"}
+  const cv=full?$("fscouch"):$("couch");if(full){if(cv.hidden)return;const w=screenEl.clientWidth, h=screenEl.clientHeight, k=Math.max(3,Math.round(h/150));cv.width=Math.ceil(w/k);cv.height=36;cv.style.height=36*k+"px"}
   const W=cv.width,H=cv.height;if(W<20)return;
   if(seats.A.width!==W||seats.A.height!==H){seats.A=mk(W,H);seats.R=mk(W,H)}
   const A=seats.A.getContext("2d"), R=seats.R.getContext("2d"), P=THEMES[room.theme], top=full?H-3:31, px=(a,b,w,h,c)=>{A.fillStyle=c;A.fillRect(a,b,w,h)};

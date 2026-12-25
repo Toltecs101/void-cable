@@ -49,7 +49,7 @@ function getSchedule(ch){
   const key=lineupKey(ch);
   if(!schedCache[key])schedCache[key]=(async()=>{
     const poolP=ch.breaks?rawLineup(BREAK_POOLS[ch.breaks]).then(s=>({segs:s})).catch(()=>null):null;
-    const s=finish((await rawLineup(ch)).map(x=>({...x})));
+    const s=finish((await rawLineup(ch)).map(x=>{const n=showName(x.title,ch,x.item);return {...x,tape:x.title,title:n.name,first:n.first}}));
     return ch.breaks?withBreaks(s,ch,await poolP):s;
   })().catch(e=>{delete schedCache[key];throw e});
   return schedCache[key];
