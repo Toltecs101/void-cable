@@ -126,7 +126,7 @@ function stripRender(){
   if(mode!=="video"||!sched||!now||now.seg.isBreak||now.slot){stripClear();return}
   const w=rewinding?{i:now.i,seg:now.seg,offset:now.seg.dur}:whereNow(sched), seg=now.seg, live=w.i===now.i&&!rewinding?w.offset:seg.dur;
   if(!seg.th||live<90){stripClear();return}
-  const t=seg.times||(seg.times=unpackTimes(seg.tt)), seen=t.filter(x=>x<=live), n=Math.min(9,seen.length);if(n<2){stripClear();return}
+  const t=stillTimes(seg), seen=t.filter(x=>x<=live), n=Math.min(9,seen.length);if(n<2){stripClear();return}
   const pick=Array.from({length:n},(_,k)=>seen[Math.round(k*(seen.length-1)/(n-1))]), key=[now.i,token,pick.join()].join("/");if(key===strip.key)return;strip.key=key;
   $("strip").innerHTML=pick.map((s,k)=>`<button type="button" data-at="${s}" aria-label="Go back to ${fmtHMS(s)}"><img alt="" loading="lazy" src="${stillURL(seg,s)}"><span>${k===n-1&&!rewinding?"Live":fmtHMS(s)}</span></button>`).join("");
   $("strip").hidden=false;$("strip").scrollLeft=1e5;

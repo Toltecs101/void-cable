@@ -531,14 +531,21 @@ function hydrate(x){
   if(x.item){x.src="https://archive.org/download/"+encodeURIComponent(x.item)+"/"+encPath(x.file);x.link="https://archive.org/details/"+x.item;x.via="via archive.org"}
   return x;
 }
+/* most items name a still by the second it was taken; some just count 1, 2, 3 and space them evenly over the tape */
+function stillTimes(seg){
+  if(seg.times)return seg.times;
+  const a=unpackTimes(seg.tt), n=a.length, even=n>3&&a[0]<=1&&a[n-1]<=n+1&&seg.dur>n*4;
+  seg.gap=even?seg.dur/a[n-1]:0;
+  return seg.times=even?a.map(k=>Math.max(0,Math.round((k-.5)*seg.gap))):a;
+}
 /* the still nearest to a moment in a tape (a bit before it, never after, so it can't spoil anything) */
 function stillFor(seg,at){
   if(!seg||!seg.th)return "";
-  const a=seg.times||(seg.times=unpackTimes(seg.tt));if(!a.length)return "";
+  const a=stillTimes(seg);if(!a.length)return "";
   let lo=0,hi=a.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(a[m]<=at)lo=m;else hi=m-1}
   return stillURL(seg,a[lo]);
 }
-const stillURL=(seg,sec)=>"https://archive.org/download/"+encodeURIComponent(seg.item)+"/"+encodeURIComponent(seg.item)+".thumbs/"+encodeURIComponent(seg.th)+"_"+String(sec).padStart(6,"0")+".jpg";
+const stillURL=(seg,sec)=>"https://archive.org/download/"+encodeURIComponent(seg.item)+"/"+encodeURIComponent(seg.item)+".thumbs/"+encodeURIComponent(seg.th)+"_"+String(seg.gap?Math.round(sec/seg.gap+.5):sec).padStart(6,"0")+".jpg";
 
 function nasaDuration(meta){
   let best=0,fallback=0;
@@ -586,4 +593,4 @@ const buildLineup = ch => { const d=lineupDef(ch); return d.type==="nasa"?buildN
 const LINEUPS=new Map([...CHANNELS.filter(c=>c.type==="archive"||c.type==="nasa"),...Object.values(BREAK_POOLS),...Object.values(PRIME_INLINE)].map(c=>[c.id,c]));
 
 export {mulberry,seedOf,shuffleSeeded,parseLen,encPath,https,CHANNELS,BREAK_POOLS,PRIME_INLINE,YEAR_FROM,YEAR_TO,etDate,lineupDef,lineupKey,LINEUP_VER,LINEUPS,
-  cleanDesc,finish,reindex,tidyBreaks,withBreaks,buildLineup,slim,fat,stillFor,stillURL,unpackTimes,packTimes,getJSON};
+  cleanDesc,finish,reindex,tidyBreaks,withBreaks,buildLineup,slim,fat,stillFor,stillURL,stillTimes,unpackTimes,packTimes,getJSON};
