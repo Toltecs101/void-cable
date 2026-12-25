@@ -305,6 +305,7 @@ function pushRemoteState(){
 }
 function enterRemote(code){
   document.body.classList.add("remotemode");$("remoteUI").hidden=false;$("rCode").textContent="Code "+code;
+  fetch("/api/remote",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code,cmd:"hi"})}).catch(()=>{});   // tells the TV a phone is here
   $("rReact").innerHTML=EMOTES.map((e,i)=>`<button class="btn" type="button" data-cmd="react" data-arg="${i}" aria-label="React ${e}">${e}</button>`).join("");
   $("rList").innerHTML=DIAL.map(c=>`<button class="btn" type="button" data-cmd="tune" data-arg="${esc(c.id)}"><b>${esc(c.num)}</b>${esc(c.name)}</button>`).join("");
   $("remoteUI").addEventListener("click",ev=>{
