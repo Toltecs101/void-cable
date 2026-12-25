@@ -112,10 +112,10 @@ const CHANNELS = [
    q:'(title:("Price Is Right") OR title:("Press Your Luck") OR title:("Supermarket Sweep") OR title:("Match Game") OR title:("Family Feud") OR title:("Card Sharks") OR title:("Joker\'s Wild") OR title:("Wheel of Fortune") OR title:("Body Language") OR title:("Hollywood Squares")) AND mediatype:movies',
    match:/(price is right|press your luck|supermarket sweep|match game|family feud|card sharks|joker'?s wild|wheel of fortune|body language|hollywood squares)/i,
    exclude:/(review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|\bsnl\b|tiktok|bloopers?|board game|pc game|video game|gameplay|playthrough|let'?s play|\bps[1-5]\b|xbox|\bwii\b|nintendo|\bds\b|mobile|\bapp\b|ubisoft|home game|\b20(0[6-9]|[12]\d)\b)/i},
-  {id:"drive-in", num:"71", name:"DRIVE-IN", icon:"🚗", type:"archive", strict:true, limit:24, maxYear:1979, minDur:10, maxDur:900, blurb:"Visit the snack bar. Ten minutes till showtime.",
+  {id:"drive-in", rev:2, num:"71", name:"DRIVE-IN", icon:"🚗", type:"archive", strict:true, limit:24, maxYear:1979, minDur:10, maxDur:900, blurb:"Visit the snack bar. Ten minutes till showtime.",
    q:'(title:("drive-in") OR title:("drive in") OR title:(intermission) OR title:(snipe) OR title:("let\'s all go to the lobby") OR subject:("drive-in") OR subject:(intermission)) AND mediatype:movies',
    match:/(drive-? ?in (movie|theat|intermission|snack|ads?\b|spots?|trailer|clock|countdown|promo)|intermission|snipe|lobby|refreshment|concession|snack bar|countdown|trailer)/i,
-   exclude:/(indoor|bowser|flooding|knights|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|restaurant|food truck|\bvlog\b|music video|church|sermon|\b(19[89]\d|20\d\d)\b)/i},
+   exclude:/(halo|quad|freestyle|cs ?source|counter-?strike|montage|\bkills?\b|xbox|playstation|call of duty|game night|no ?scope|archive-snipe|boudoir|pinup|\btoy\b|indoor|bowser|flooding|knights|review|reaction|reacts?\b|unboxing|podcast|commentary|\bai\b|ai[- ]generated|twitch|livestream|live stream|fan ?edit|remaster(ed)? by|upscal|parody|tiktok|restaurant|food truck|\bvlog\b|music video|church|sermon|\b(19[89]\d|20\d\d)\b)/i},
   {id:"sign-off", num:"100", name:"STATION SIGN-OFF", icon:"🌙", type:"archive", limit:24, maxYear:2005, maxDur:600, blurb:"The broadcast day is over. Goodnight.",
    q:'(title:("sign off") OR title:("sign-off") OR title:(signoff) OR title:("test pattern") OR title:("Indian head") OR title:("test card") OR title:("station closedown") OR (title:("national anthem") AND (title:(tv) OR title:(station) OR title:(broadcast) OR title:(sign)))) AND mediatype:movies',
    match:/(sign[- ]?off|test pattern|indian head|test card|national anthem|closedown|end of (the )?broadcast day)/i,
@@ -367,7 +367,7 @@ function thisNight(ch,md=etDate().md){
 }
 /* what to actually build for a channel right now, and the key its lineup is stored under */
 const lineupDef = ch => ch.daily?thisNight(ch):ch;
-const lineupKey = ch => ch.daily?ch.id+"-"+etDate().md:ch.id;
+const lineupKey = ch => (ch.daily?ch.id+"-"+etDate().md:ch.id)+(ch.rev?"~"+ch.rev:"");   // rev: rebuild one channel without touching the rest
 
 /* ================= building a schedule ================= */
 const LINEUP_VER="v23";
