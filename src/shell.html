@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>VOID CABLE</title>
+<meta name="description" content="Ninety channels of old tapes, all on one clock. See every channel at once, tune any year from 1955 to 2009, and set a VCR that records with your phone off.">
+<meta name="theme-color" content="#16151a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VOID CABLE">
+<link rel="preconnect" href="https://archive.org">
+<link rel="preload" href="/fonts/saira-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body data-crt="soft" data-skin="night" data-view="tv">
+<div class="app">
+<main>
+  <section class="stage" id="stage" aria-label="Television">
+    <canvas id="room" aria-hidden="true"></canvas>
+    <header class="sign">
+      <a class="logo" href="#" id="logoLink" aria-label="VOID CABLE, back to the TV"><b>VOID</b><span>CABLE</span></a>
+      <div class="clock"><span id="boxtime">--:--</span><small id="boxwatch" hidden></small></div>
+    </header>
+    <div class="tvset" id="tvset">
+      <div class="screen" id="screen">
+        <canvas id="amb" width="16" height="12" aria-hidden="true"></canvas>
+        <video id="vid" playsinline webkit-playsinline muted autoplay preload="auto" autopictureinpicture x-webkit-airplay="allow"></video>
+        <div id="ytbox" hidden><div id="ytmount"></div></div>
+        <div class="radioview" id="radioview" hidden>
+          <div class="rv-dial">FM <b id="rvFreq">88.1</b></div>
+          <img id="rvLogo" alt="" hidden>
+          <div class="rv-name" id="rvName">Tuning…</div>
+          <div class="rv-where" id="rvWhere"></div>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="wxview" id="wxview" hidden>
+          <div class="wx-top"><div><div class="city" id="wxCity">Weather Across America</div><div class="ttl" id="wxTitle">Current Conditions</div></div></div>
+          <div class="wx-body" id="wxBody"></div>
+          <div class="wx-foot"><span id="wxTime">--:--</span><span id="wxMusic">♪ smooth jazz</span></div>
+        </div>
+        <div class="pvview" id="pvview" hidden>
+          <div class="pv-top">
+            <div class="pv-clock"><em>VOID GUIDE</em><b id="pvTime">--:--</b><span id="pvDate"></span></div>
+            <div class="pv-promo"><img class="lg" id="pvLogo" alt="" width="16" height="16"><div><small id="pvPNum"></small><b id="pvPName"></b><span id="pvPText"></span></div></div>
+          </div>
+          <div class="pv-head" id="pvHead"></div>
+          <div class="pv-list"><div class="pv-rows" id="pvRows"></div></div>
+        </div>
+        <div class="tapcatch" aria-hidden="true"></div>
+        <canvas id="snow" width="160" height="120"></canvas>
+        <canvas id="ghost" width="320" height="240" hidden></canvas>
+        <div class="slate" id="slate" hidden><span id="slateLogo"></span><small id="slateSmall"></small><b id="slateBig"></b><span id="slateTime"></span><button class="btn" id="slateBtn" type="button" hidden></button></div>
+        <canvas id="fscouch" hidden aria-hidden="true"></canvas>
+        <div class="floats" id="floats" aria-hidden="true"></div>
+        <div class="osd" id="osd"></div>
+        <div class="msg" id="msg" hidden></div>
+        <div class="wait" id="wait" hidden><span class="ws" id="waitStatus">TUNING</span><button class="btn" id="retune" type="button" hidden>Retune</button></div>
+        <div class="crt" aria-hidden="true"></div>
+        <!-- === graphics === -->
+        <div class="gfx-bug off" id="gfxBug" aria-hidden="true"><i id="gfxBugIco"></i><span id="gfxBugName"></span></div>
+        <div class="gfx-l3" id="gfxL3" aria-hidden="true"><b>UP NEXT ▶</b><span><em id="gfxL3Title"></em><small id="gfxL3Time"></small></span></div>
+        <button class="gfx-bump out" id="gfxBump" type="button" hidden aria-label="Skip intro card"><span class="cn" id="gfxBumpCh"></span><span class="wm">VOID CABLE</span><span class="nw">NOW</span><span class="tt" id="gfxBumpTitle"></span><span class="yr" id="gfxBumpYear"></span><span class="sk">TAP TO SKIP</span></button>
+        <div class="gfx-clock" id="gfxClock" aria-hidden="true"><i></i><span id="gfxClockT">--:--</span></div>
+        <div class="gfx-flash" id="gfxFlash" aria-hidden="true"></div>
+        <div class="pwr" aria-hidden="true"></div>
+        <button class="sleepcover" id="sleepCover" type="button" hidden><b>Good night</b><span>The sleep timer turned the TV off. Tap to turn it back on.</span></button>
+        <div class="rwpill" id="rwPill" hidden><span>Rewound</span><button class="btn" id="rwPillLive" type="button">Go live</button></div>
+        <button class="soundbtn" id="sound" type="button">Tap for sound</button>
+        <div class="draghint" id="dragHint" hidden aria-hidden="true"><i></i>Drag the picture to turn the dial</div>
+        <div class="castcard" id="castCard" hidden><small id="castWhere">Playing on your TV</small><b id="castTitle"></b><button class="btn" id="castStop" type="button">Change or stop</button></div>
+        <div class="tvcard" id="tvCard" hidden>
+          <div><h2>Use your phone as the remote</h2>
+            <ol><li>Open <b id="tvHost"></b> on your phone</li><li>Tap the TV button</li><li>Type this code</li></ol>
+            <b class="code" id="tvCode"></b>
+            <button class="btn hot" id="tvStart" type="button">Watch with sound</button></div>
+          <div class="qr" id="tvQR"></div>
+        </div>
+        <div class="fsbar" id="fsbar">
+          <span class="fscode" id="fsCode" hidden></span>
+          <button class="btn" type="button" data-act="down">CH ▼</button>
+          <button class="btn" type="button" data-act="up">CH ▲</button>
+          <button class="btn" type="button" data-act="sound" id="fsSound">Sound</button>
+          <button class="btn" type="button" data-act="couch" id="fsCouchBtn">Couch</button>
+          <button class="btn" type="button" data-act="exit">Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck" id="deck">
+      <div class="deck-a">
+        <button class="chicon" id="chicon" type="button" aria-label="About this channel"></button>
+        <span class="led" id="barnum" data-ghost="88" aria-label="Channel number">54</span>
+        <div class="vfd" id="vfd" aria-hidden="true"></div>
+        <button class="key" id="down" type="button" aria-label="Channel down">▼</button>
+        <button class="key" id="up" type="button" aria-label="Channel up">▲</button>
+      </div>
+      <div class="deck-b live-row">
+        <button class="key rec" id="recBtn" type="button"><i></i>Rec</button>
+        <button class="key" id="snd" type="button" aria-label="Sound"><svg class="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 9l2 2 2-2 2 2-2 2 2 2-2 2-2-2-2 2-2-2 2-2-2-2z"/></svg><svg class="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15 9h2v6h-2zM18 6h2v12h-2z"/></svg></button>
+        <button class="key" id="lastBtn" type="button" title="Back to the channel you were just on">Last</button>
+        <button class="key" id="chatBtn" type="button" hidden>Chat</button>
+        <button class="key" id="tvBtn" type="button" aria-label="Play on a TV"><svg viewBox="0 0 24 24"><path d="M2 4h20v15h-7v-3h4V7H5v3H2zM2 12h3v2h2v2h2v2h1v3H7v-2H5v-2H2zM2 18h2v3H2z"/></svg></button>
+        <button class="key" id="fs" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button>
+        <button class="key" id="moreBtn" type="button">More</button>
+      </div>
+      <div class="deck-b tape-row">
+        <button class="key" id="tpRew" type="button" aria-label="Rewind 30 seconds">◀◀</button>
+        <button class="key" id="tpPlay" type="button" aria-label="Pause">❚❚</button>
+        <button class="key" id="tpFwd" type="button" aria-label="Forward 30 seconds">▶▶</button>
+        <span class="count" id="tpTime">0:00</span>
+        <button class="key" id="tpStop" type="button">Stop</button>
+      </div>
+    </div>
+
+    <div class="couchwrap" id="couchwrap">
+      <canvas id="couch" aria-hidden="true"></canvas>
+      <button class="myseat" id="mySeat" type="button" aria-label="Your seat. Change your look"></button>
+      <span class="couchmore" id="couchMore" hidden></span>
+      <button class="lookhint" id="lookHint" type="button" hidden>That's you. Tap to change your look</button>
+      <div class="react" id="reactBar" role="group" aria-label="React"></div>
+    </div>
+  </section>
+</main>
+
+<aside id="side">
+  <section class="now" aria-label="Now playing">
+    <div class="chlabel" id="chname"></div>
+    <h1 class="np-title" id="title">Tuning…</h1>
+    <div class="np-sub" id="sub"></div>
+    <div class="prog" id="barwrap"><span id="elapsed">0:00</span><div class="bar"><i id="prog"></i></div><span id="total">0:00</span></div>
+    <div class="strip" id="strip" hidden aria-label="Earlier in this tape"></div>
+    <div class="np-act"><button class="btn" id="rwBack" type="button" hidden>Back 30 seconds</button><button class="btn hot" id="rwLive" type="button" hidden>Go live</button><button class="btn" id="nextStation" type="button" hidden>Next station</button><button class="btn" id="wxLoc" type="button" hidden>Set my city</button></div>
+    <div class="np-desc clamp" id="desc"></div>
+    <button class="descmore" id="descMore" type="button" hidden>More</button>
+    <div class="np-meta"><span id="remain"></span><a id="src" href="https://archive.org" target="_blank" rel="noopener" hidden></a></div>
+  </section>
+  <section class="upnext" id="nextPanel" aria-label="Up next"><h2>Up next</h2><div id="nextlist"></div></section>
+  <section class="upnext" id="rwPanel" aria-label="Earlier today" hidden><h2>Earlier today</h2><div class="rwlist" id="rwList"></div></section>
+  <section class="chat" id="chatPanel" aria-label="Chat" hidden>
+    <div class="chat-head"><h2 id="chatCh">Chat</h2><span id="chatHere" hidden></span><button class="key" id="chatX" type="button" aria-label="Close chat">✕</button></div>
+      <div class="chat-list" id="chatList" aria-live="polite"><p class="chat-empty" id="chatEmpty">No messages on this channel yet. Say hi.</p></div>
+      <form class="chat-form" id="chatForm" hidden>
+        <input id="chatIn" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Say something…" aria-label="Chat message">
+        <button class="btn" type="submit">Send</button>
+      </form>
+      <form class="chat-form" id="chatNameForm" hidden>
+        <input id="chatName" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Pick a chat name" aria-label="Chat name">
+        <button class="btn" type="submit">Save</button>
+      </form>
+      <a class="btn chat-signin g" id="chatSignInG" href="/api/auth/login?p=google" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.5 5.8c4.4-4 6.8-10 6.8-17.3z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.4 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>
+        Sign in with Google</a>
+      <a class="btn chat-signin" id="chatSignIn" href="/api/auth/login?p=discord" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.3A18 18 0 0 0 15.6 4l-.6 1.2a16 16 0 0 0-6 0L8.4 4A18 18 0 0 0 4 5.3C1.4 9.2.7 13 1 16.8a18 18 0 0 0 5.4 2.7l1.2-1.8a11 11 0 0 1-1.8-.9l.4-.3a12.8 12.8 0 0 0 11.6 0l.4.3-1.8.9 1.2 1.8a18 18 0 0 0 5.4-2.7c.4-4.4-.7-8.2-3-11.5zM8.7 14.5c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>
+        Sign in with Discord to chat</a>
+      <p class="chat-note" id="chatNote">Anyone can read. To post, sign in and pick a chat name. Messages clear after 24 hours.</p>
+      <p class="chat-note" id="chatMe" hidden></p>
+  </section>
+  <footer>Tapes stream from the Internet Archive. <a href="https://archive.org/donate" target="_blank" rel="noopener">Donate to keep them online.</a> Also on here: NASA video, official YouTube uploads, Radio Browser, and weather from Open-Meteo.com. A VOIDMONKX broadcast.</footer>
+</aside>
+</div>
+
+<section class="view" id="view-wall" hidden aria-label="The wall">
+  <header class="vhead"><div><h2>The wall</h2><p>Every channel, on the frame it's showing this minute. Tap one to walk up to it.</p></div><button class="mini" type="button" aria-label="Back to the TV"><canvas width="96" height="72"></canvas><span></span></button></header>
+  <div class="chips" role="toolbar" aria-label="Filter channels"></div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section class="view" id="view-guide" hidden aria-label="Guide">
+  <header class="vhead"><input id="find" type="search" placeholder="Find any show, year or network" autocomplete="off" enterkeyhint="search" aria-label="Search every tape"><button class="mini" type="button" aria-label="Back to the TV"><canvas width="96" height="72"></canvas><span></span></button></header>
+  <div class="chips" id="guideChips" role="toolbar" aria-label="Filter channels"></div>
+  <div class="gridwrap" id="gridwrap"><div id="grid"></div></div>
+  <div class="hits" id="hits" hidden></div>
+</section>
+
+<section class="view" id="view-time" hidden aria-label="Time dial">
+  <header class="vhead"><div><h2>Tune a year</h2><p>Each one is its own channel, taped off the air back then.</p></div><button class="mini" type="button" aria-label="Back to the TV"><canvas width="96" height="72"></canvas><span></span></button></header>
+  <div class="yr">
+    <div class="yrset"><div class="tube"><img id="yrShot" alt="" hidden><i></i></div></div>
+    <div class="yrinfo"><div class="yrBig" id="yrBig">1994</div><b id="yrTitle"></b><p id="yrSub"></p><button class="btn hot" id="yrGo" type="button">Watch this year</button></div>
+    <div class="tuner"><button class="key" id="yrDown" type="button" aria-label="One year back">◀</button><div class="scalebox"><div class="scale" id="scale"></div><i class="needle"></i></div><button class="key" id="yrUp" type="button" aria-label="One year forward">▶</button></div>
+    <div class="decades" id="decades"></div>
+  </div>
+  <section class="nightbox"><div class="nhead"><h2>This night, <span id="nightDate"></span></h2><p>Tapes dated today, from other years. A new lineup every midnight.</p></div><div id="nightList"></div><button class="btn" id="nightGo" type="button">Watch channel 15, This Night</button></section>
+</section>
+
+<section class="view" id="view-tapes" hidden aria-label="Your tapes">
+  <header class="vhead"><div><h2>Your tapes</h2><p>Set the VCR and close the app. It records anyway.</p></div><button class="mini" type="button" aria-label="Back to the TV"><canvas width="96" height="72"></canvas><span></span></button></header>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<nav id="nav" aria-label="Main">
+  <button type="button" data-go="tv" aria-current="page"><svg viewBox="0 0 24 24"><path d="M7 2h2l3 4 3-4h2l-3 4h8v14H2V6h8zM4 8v10h12V8zm14 1h2v2h-2zm0 4h2v2h-2z"/></svg>TV</button>
+  <button type="button" data-go="wall"><svg viewBox="0 0 24 24"><path d="M2 3h6v5H2zm7 0h6v5H9zm7 0h6v5h-6zM2 9.500h6v5H2zm7 0h6v5H9zm7 0h6v5h-6zM2 16h6v5H2zm7 0h6v5H9zm7 0h6v5h-6z"/></svg>Wall</button>
+  <button type="button" data-go="guide"><svg viewBox="0 0 24 24"><path d="M2 4h5v4H2zm6 0h14v4H8zM2 10h5v4H2zm6 0h6v4H8zm7 0h7v4h-7zM2 16h5v4H2zm6 0h10v4H8zm11 0h3v4h-3z"/></svg>Guide</button>
+  <button type="button" data-go="time"><svg viewBox="0 0 24 24"><path d="M2 8h20v10H2zm2 2v6h2v-3h1v3h2v-3h1v3h4v-3h1v3h2v-3h1v3h2v-6zm7-6h2v9h-2z"/></svg>Years</button>
+  <button type="button" data-go="tapes"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm4 4v6h3V9zm9 0v6h3V9zm-5 0v6h4V9z"/></svg>Tapes</button>
+</nav>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="sheet-in">
+  <div class="sheet-head"><h2 id="sheetTitle"></h2><button class="key" id="sheetX" type="button" aria-label="Close">✕</button></div>
+  <div id="sheetBody"></div>
+  <div id="morePanel" hidden>
+    <button class="rowbtn" id="remoteBtn" type="button" hidden>Use a phone as the remote</button>
+    <button class="rowbtn" id="pip" type="button" hidden>Picture in picture</button>
+    <button class="rowbtn" id="scanBtn" type="button">Scan the channels</button>
+    <button class="rowbtn" id="sleepBtn" type="button">Sleep timer</button>
+    <button class="rowbtn" id="shareLink" type="button">Share this channel</button>
+    <button class="rowbtn" id="shareTonight" type="button">Share tonight's lineup as a picture</button>
+    <button class="rowbtn" id="installBtn" type="button" hidden>Install the app</button>
+    <button class="rowbtn" id="menuBtn" type="button">Picture, TV set and poll</button>
+    <button class="rowbtn" id="menuNew" type="button">What's new</button>
+  </div>
+</div></div>
+
+<div class="remind" id="remind" hidden role="status"><span id="remindText"></span><button class="btn hot" id="remindGo" type="button">Watch</button><button class="key" id="remindX" type="button" aria-label="Dismiss">✕</button></div>
+
+<div class="modal" id="pairModal" hidden role="dialog" aria-modal="true" aria-label="Phone remote">
+  <div class="modal-card">
+    <h2 class="h2">Phone remote</h2>
+    <p>Scan this with your phone camera. Your phone becomes the remote for this screen.</p>
+    <div class="qr" id="qr"></div>
+    <div class="paircode">Code <b id="pairCode">-----</b></div>
+    <div class="pairlink" id="pairLink"></div>
+    <div class="divider"></div>
+    <p>Using this device as the remote? Enter the code showing on your TV.</p>
+    <form class="joinform" id="joinForm"><input id="joinCode" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="12345" aria-label="Remote code"><button class="btn" type="submit">Connect</button></form>
+    <button class="btn" id="pairClose" type="button">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="cityModal" hidden role="dialog" aria-modal="true" aria-label="Set your city">
+  <div class="modal-card">
+    <h2 class="h2">Your weather</h2>
+    <p>Type a city to get its forecast on channel 8. It's saved only on this device and never shared with other viewers.</p>
+    <form class="joinform" id="cityForm"><input id="cityQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="City name" aria-label="City name"><button class="btn" type="submit">Search</button></form>
+    <div class="cityres" id="cityRes"></div>
+    <button class="btn" id="cityGeo" type="button">Use my location</button>
+    <button class="btn" id="cityTour" type="button">Show cities across America</button>
+    <button class="btn" id="cityClose" type="button">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="menuModal" hidden role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="modal-card">
+    <h2>Settings</h2>
+    <div class="menu-row"><span>Picture</span><div class="seg" id="crtSeg"><button class="btn" type="button" data-crt="off">Clean</button><button class="btn" type="button" data-crt="soft">CRT</button><button class="btn" type="button" data-crt="full">Old tube</button></div></div>
+    <div class="menu-row"><span>TV set</span><div class="seg" id="skinSeg"><button class="btn" type="button" data-skin="night">Black</button><button class="btn" type="button" data-skin="wood">Woodgrain</button><button class="btn" type="button" data-skin="cream">Cream</button></div></div>
+    <div class="menu-row"><span>Static when you change channels</span><div class="seg" id="sfxSeg"><button class="btn" type="button" data-sfx="1">On</button><button class="btn" type="button" data-sfx="0">Off</button></div></div>
+    <div class="menu-row"><span>Other people's reactions</span><div class="seg" id="reactSeg"><button class="btn" type="button" data-rx="1">Show</button><button class="btn" type="button" data-rx="0">Hide</button></div></div>
+    <div class="poll"><h3 id="pollQ">Viewer poll</h3><div class="poll" id="pollOpts"></div><p class="chat-note" id="pollNote"></p></div>
+    <button class="btn" id="menuClose" type="button">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-label="About this channel">
+  <div class="modal-card">
+    <div class="cc-head"><img class="lg" id="ccLogo" alt="" width="16" height="16"><div><div class="chlabel" id="ccNum"></div><h2 id="ccName"></h2><div class="cc-cat" id="ccCat"></div></div></div>
+    <p id="ccBlurb"></p>
+    <div class="cc-list" id="ccList"></div>
+    <div class="cc-actions"><button class="btn hot" id="ccTune" type="button">Tune in</button><button class="btn" id="ccFav" type="button">Add to favorites</button><button class="btn" id="ccShare" type="button">Share</button><button class="btn" id="ccClose" type="button">Close</button></div>
+  </div>
+</div>
+
+<div class="modal" id="newModal" hidden role="dialog" aria-modal="true" aria-label="What's new">
+  <div class="modal-card new-card">
+    <h2>New house, same tapes</h2>
+    <div class="newlist">
+      <button class="newfeat" type="button" data-f="wall"><b>The wall</b><span>All the channels at once, each on the frame it's showing right now.</span></button>
+      <button class="newfeat" type="button" data-f="tv"><b>A dial you can turn</b><span>Drag the picture sideways. The next channel comes up through the static.</span></button>
+      <button class="newfeat" type="button" data-f="time"><b>Tune a year</b><span>1955 to 2009 are each their own channel. Channel 15 plays tapes from today's date.</span></button>
+      <button class="newfeat" type="button" data-f="tapes"><b>A VCR that works while you sleep</b><span>Press Rec, close the app, watch it tomorrow. You can lend tapes to friends.</span></button>
+      <button class="newfeat" type="button" data-f="cast"><b>Put it on the TV</b><span>AirPlay or Chromecast from the TV button, or open it in your TV's browser and use your phone as the remote.</span></button>
+      <h3>New channels</h3>
+      <div id="newList"></div>
+    </div>
+    <div class="new-actions"><button class="btn hot" id="newGo" type="button">See the wall</button><button class="btn" id="newClose" type="button">Close</button></div>
+  </div>
+</div>
+
+<section class="remote-ui" id="remoteUI" hidden aria-label="VOID CABLE remote">
+  <div class="r-top pad"><span class="logo-t"><b>Void remote</b><small id="rCode">Paired</small></span><button class="btn orange" id="rLeave" type="button">Disconnect</button></div>
+  <div class="r-now pad"><div class="chlabel" id="rCh">Waiting for your TV…</div><div class="np-title" id="rTitle">Open VOID CABLE on your TV</div></div>
+  <div class="r-pad pad">
+    <button class="btn r-big" data-cmd="up" type="button">CH ▲</button>
+    <button class="btn r-big" data-cmd="down" type="button">CH ▼</button>
+    <button class="btn" data-cmd="sound" type="button" id="rSound">Sound</button>
+    <button class="btn" data-cmd="full" type="button">Full screen</button>
+  </div>
+  <div class="react pad" id="rReact"></div>
+  <div class="r-list pad" id="rList"></div>
+</section>
+
+
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
