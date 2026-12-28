@@ -925,9 +925,9 @@ const CHANNELS = [
    ids:[T("cartoon-netowkr-summer-2004",GRIM),T("cartoon-network-2003-and-2004-with-mucha-lucha-billy-and-mandy-woc-vhs",GRIM,/Premiere \(June 13/),
         T("4-14-billy-and-mandy-save-christmas","Billy & Mandy Save Christmas"),T("billy-and-mandys-big-boogey-adventure","Billy & Mandy's Big Boogey Adventure"),
         T("wrath-of-the-spider-queen","Billy & Mandy: Wrath of the Spider Queen"),T("underfist-halloween-bash-2008-ant","Underfist: Halloween Bash")]},
-  {id:"cartoon-fridays", num:"76", name:"CARTOON FRIDAYS", type:"archive", limit:12, breaks:"cn00s", icon:"🥤", blurb:"Friday nights on Cartoon Network, 2000 to 2006. New episodes, the hosts, and nobody making you go to bed.",
+  {id:"cartoon-fridays", rev:2, num:"76", name:"CARTOON FRIDAYS", type:"archive", limit:12, breaks:"cn00s", icon:"🥤", blurb:"Friday nights on Cartoon Network, 2000 to 2006. New episodes, the hosts, and nobody making you go to bed.",
    ids:[T("cartoon-cartoon-fridays-mayor-hosts-november-24-2000-full-broadcast-tape","Cartoon Cartoon Fridays"),T("cartoon-cartoon-fridays-2001-2002-full-episodes-with-commercials","Cartoon Cartoon Fridays"),
-        T("cartoon-cartoon-fridays-big-pick-2001-full-episodes-with-commercials","Cartoon Cartoon Fridays: The Big Pick"),T("cartoon-network-october-1-2004-woc_202509","Cartoon Network Fridays"),
+        T("cartoon-network-october-1-2004-woc_202509","Cartoon Network Fridays"),
         T("SmokesVHSTape1036","Ed, Edd n Eddy, Kids Next Door and more",/Disc 2/),T("cartoon-network-2003-and-2004-with-mucha-lucha-billy-and-mandy-woc-vhs","Mucha Lucha! and Billy & Mandy",/March 2004/),
         T("cartoon-network-fridays-spirited-grimm-juniper","Spirited Away, Billy & Mandy and Juniper Lee"),T("cartoonnetworksummer-2005kickoff","Summer 2005 Kickoff")]},
   {id:"one-saturday", num:"78", name:"ONE SATURDAY", type:"archive", limit:14, icon:"☀️", blurb:"Recess, Pepper Ann, Doug and The Weekenders off ABC, then Toon Disney and Disney Channel till dinner.",
@@ -1314,6 +1314,7 @@ function reindex(sc){let t=0;sc.starts=sc.segs.map(x=>{const a=t;t+=x.dur;return
 const ENT={amp:"&",lt:"<",gt:">",quot:'"',apos:"'",nbsp:" ",ndash:"-",mdash:"-",hellip:"…",rsquo:"’",lsquo:"‘",ldquo:"“",rdquo:"”",eacute:"é"};
 const unent=t=>t.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,(m,e)=>{if(e[0]==="#"){const n=e[1].toLowerCase()==="x"?parseInt(e.slice(2),16):parseInt(e.slice(1),10);try{return String.fromCodePoint(n)}catch(x){return ""}}return ENT[e.toLowerCase()]??m});
 function cleanDesc(h){
+  if(/bootleg television broadcast|^\s*rinse repeat\b/i.test(String(h||"")))return "";   // an uploader's note, not about the show
   if(!h)return "";
   const t=unent(String([].concat(h).join(" ")).replace(/<(br|\/p|\/div|\/li)\s*\/?>/gi," · ").replace(/<[^>]+>/g,""));
   const parts=t.replace(/https?:\/\/\S+/g,"").replace(/([.!?])\s+(?=[A-Z])/g,"$1\n").split(/\s*·\s*|\s*[\r\n]+\s*/)
@@ -1940,7 +1941,7 @@ vid.addEventListener("error",()=>{
 let lastT=-1, lastAdv=Date.now(), stuckTries=0, userPaused=false;
 vid.addEventListener("timeupdate",()=>{if(Math.abs(vid.currentTime-lastT)>0.05){lastT=vid.currentTime;lastAdv=Date.now();stuckTries=0}});
 setInterval(()=>{
-  if(mode!=="video"||!now||!sched||holding||userPaused||document.hidden||inPiP())return;
+  if(mode!=="video"||!now||!sched||holding||userPaused||(document.hidden&&!inPiP())||(inPiP()&&vid.paused&&segPlayed))return;   // paused from the small window is a choice, not a stall
   if(Date.now()-lastAdv<(segPlayed?20000:10000))return;
   lastAdv=Date.now();const seg=now.seg;
   if(stuckTries<1){

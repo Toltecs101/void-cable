@@ -239,7 +239,7 @@ vid.addEventListener("error",()=>{
 let lastT=-1, lastAdv=Date.now(), stuckTries=0, userPaused=false;
 vid.addEventListener("timeupdate",()=>{if(Math.abs(vid.currentTime-lastT)>0.05){lastT=vid.currentTime;lastAdv=Date.now();stuckTries=0}});
 setInterval(()=>{
-  if(mode!=="video"||!now||!sched||holding||userPaused||document.hidden||inPiP())return;
+  if(mode!=="video"||!now||!sched||holding||userPaused||(document.hidden&&!inPiP())||(inPiP()&&vid.paused&&segPlayed))return;   // paused from the small window is a choice, not a stall
   if(Date.now()-lastAdv<(segPlayed?20000:10000))return;
   lastAdv=Date.now();const seg=now.seg;
   if(stuckTries<1){
