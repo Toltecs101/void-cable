@@ -42,21 +42,21 @@ const CHANNELS = [
         "yt-5s.com-toonami-rising-sun-saturday-morning-cartoons-2000-full-episodes-with-commercials-480p"].map(id=>({id,all:true})),
    limit:32, q:'(title:(Toonami) OR subject:(Toonami)) AND (title:(WOC) OR title:(VHS) OR title:(broadcast) OR title:(airing) OR title:(recording)) AND mediatype:movies'},
   /* Hand-picked recordings off American TV, chosen from their descriptions and stills. A search here mostly turned up promo clips. */
-  {id:"cartoon-2000s", rev:2, num:"25", name:"CARTOON BLOCK '00s", type:"archive", limit:24, minDur:420, breaks:"cn00s", icon:"📺", blurb:"Cartoon Network after school, 2000 to 2007. Dexter, the Powerpuff Girls, Ed, Edd n Eddy, Courage and Foster's.",
+  {id:"cartoon-2000s", rev:3, num:"25", name:"CARTOON BLOCK '00s", type:"archive", limit:24, minDur:420, breaks:"cn00s", icon:"📺", blurb:"Cartoon Network after school, 2000 to 2007. Dexter, the Powerpuff Girls, Ed, Edd n Eddy, Courage and Foster's.",
    ids:[T("CN000611WOC",{VTS_01_1:"Blue Submarine No. 6",VTS_01_2:"Blue Submarine No. 6",VTS_01_3:"Scooby-Doo",VTS_01_4:"Johnny Bravo",VTS_01_5:"Johnny Bravo",VTS_02_1:"Ed, Edd n Eddy",
           VTS_02_2:"Dexter's Laboratory",VTS_02_3:"Looney Tunes",VTS_02_4:"Tom and Jerry",VTS_02_5:"The Flintstones",VTS_03_1:"The Flintstones",VTS_03_2:"Scooby-Doo",VTS_03_3:"Ed, Edd n Eddy"}),
         T("CN001402WOC",{"Vts 01 1-1":"","Vts 01 2-1":"Animaniacs","Vts 01 3-1":"Tiny Toon Adventures","Vts 01 4-1":"Batman: The Animated Series","Vts 02 1-1":"Scooby-Doo","Vts 02 2-1":""}),
         T("cartoon-network-2-19-2001-1",{"Cartoon Network 2 19 2001 (1)":"Scooby-Doo","Cartoon Network 2 19 2001 (2)":"Cow and Chicken","Cartoon Network 2 19 2001 (3)":"Dexter's Laboratory","Cartoon Network 2 19 2001 (4)":"Dragon Ball Z"}),
         T("cartoon-network-june-20-2000-woc",{VTS_04_4:"Freakazoid!",VTS_05_1:"Freakazoid!",VTS_05_2:"The Jetsons",VTS_05_3:"The Jetsons",VTS_05_4:"2 Stupid Dogs",VTS_06_1:"2 Stupid Dogs",
           VTS_06_2:"Gumby",VTS_06_3:"Gumby",VTS_06_4:"Tom and Jerry",VTS_07_1:"Tom and Jerry",VTS_07_2:""}),
-        T("cartoon-network-december-18-2006-woc"),T("CN1CNCity"),
+        T("cartoon-network-december-18-2006-woc",{VTS_01_3:"Teen Titans, Pokémon and more",VTS_01_4:"My Gym Partner's a Monkey, Tom and Jerry and more",VTS_01_5:"Foster's Home for Imaginary Friends"}),T("CN1CNCity","Kids Next Door, Johnny Bravo and more"),
         T("feb601","Cow and Chicken, Dexter's Laboratory and more"),T("Powerpuff_Girls_Cartoon_Network_WOC_2000-02","The Powerpuff Girls"),T("cn-jbvo-toonheads-2000","JBVO and ToonHeads"),
         T("13th-annual-fancy-anvil-awards-cartoon-network-2002","The 13th Annual Fancy Anvil Awards"),T("2001-10-31-cartoon-network","Night of the Living Doo"),
         T("cn-nov-19-2003-woc-recording","Ed, Edd n Eddy, Samurai Jack and more"),T("fosters-class-of-3000-camp-lazlo_202610","Foster's Home, Camp Lazlo and more"),
         T("courage-cow-and-chicken-the-emperors-new-school-x-2-een-e-the-proud-family-x-4-b","Courage, Cow and Chicken and more"),
         T("brandy-and-mr.-whiskers-american-dragon-fosters-x-3-ed-edd-n-eddy-atomic-betty-c","Foster's Home, Ed, Edd n Eddy and more"),
         T("brandy-and-mr.-whiskers-x-2-same-fosters-camp-lazlo-catscratch-danny-phantom-ed-","Foster's Home, Camp Lazlo and more"),
-        T("tape-1-superdog-jimmy-to-end-aug-05-deinterlaced","Krypto the Superdog, Jimmy Neutron and more"),T("cnnick","The Powerpuff Girls, Hey Arnold! and more"),T("blank-vhs-cn-2000s"),T("2023-06-26-02-56-16")]},
+        T("tape-1-superdog-jimmy-to-end-aug-05-deinterlaced","Krypto the Superdog, Jimmy Neutron and more"),T("cnnick","The Powerpuff Girls, Hey Arnold! and more"),T("blank-vhs-cn-2000s",{"BLANK VHS CN 2000s Part 1":"Aloha, Scooby-Doo! and Jirachi Wish Maker","BLANK VHS CN 2000s Part 2":"Billy & Mandy, Scooby-Doo and Digimon"}),T("2023-06-26-02-56-16","SpongeBob, Hey Arnold!, Powerpuff Girls and more")]},
   {id:"endsville", num:"75", name:"ENDSVILLE", type:"archive", limit:12, breaks:"cn00s", icon:"🪦", blurb:"Billy & Mandy, all day long. Off Cartoon Network from premiere night in 2003 to the last movie.",
    ids:[T("cartoon-netowkr-summer-2004",GRIM),T("cartoon-network-2003-and-2004-with-mucha-lucha-billy-and-mandy-woc-vhs",GRIM,/Premiere \(June 13/),
         T("4-14-billy-and-mandy-save-christmas","Billy & Mandy Save Christmas"),T("billy-and-mandys-big-boogey-adventure","Billy & Mandy's Big Boogey Adventure"),
@@ -71,12 +71,12 @@ const CHANNELS = [
         T("courage-cow-and-chicken-the-emperors-new-school-x-2-een-e-the-proud-family-x-4-b","The Proud Family, Kim Possible and more"),
         T("disneychanneljuly252002","The Parent Trap II and So Weird",/Disney Channel - July/),T("vts-01-1_20260901","Lilo & Stitch, Boy Meets World and more"),
         T("thebuzzonmaggieandbrandymr.whiskers","The Buzz on Maggie and Brandy & Mr. Whiskers"),T("lilostitchtank","Lilo & Stitch: The Series")]},
-  {id:"slime-time", rev:3, num:"31", name:"SLIME TIME", type:"archive", minDur:600, limit:24, icon:"🟢", blurb:"Nicktoons, 1993 to 2007. Hey Arnold!, Rocko, CatDog, Invader Zim and SpongeBob. Get slimed.",
+  {id:"slime-time", rev:4, num:"31", name:"SLIME TIME", type:"archive", minDur:600, limit:24, icon:"🟢", blurb:"Nicktoons, 1993 to 2007. Hey Arnold!, Rocko, CatDog, Invader Zim and SpongeBob. Get slimed.",
    ids:[T("vts-01-1_20261027","Hey Arnold!"),T("MP2Sep231939200Mpeg2video","Hey Arnold! and CatDog"),T("nicktoons-network-1","Rocko, Hey Arnold!, Invader Zim and more"),
         T("nick-october-5th-2001-totallytwistedtelly-spongebob-invader-zim-kablam","SpongeBob, Invader Zim and KaBlam!"),T("nickelodeon-march-1st-2002-woc","SpongeBob SquarePants"),T("spongebob-house-party","SpongeBob's House Party"),
         T("nick-june2000","SpongeBob SquarePants and CatDog",/nick-june18/),T("vts-01-1_20260323","Jimmy Neutron, SpongeBob and more"),T("nickelodeon-nicktoons-2001-woc","Nicktoons Wild Hair Day"),
         T("nickelodeon-1998-rugrats","Rugrats"),T("2026-01-04-17-43-44-1","Rugrats and The Wild Thornberrys"),T("vts-01-1_20260516_0606","SNICK"),T("kids-choice-catdogrugrats","Kids' Choice Awards 1998"),
-        T("nickelodeon-july-august96-complete","Muppet Babies, Beetlejuice and more"),T("nick050893"),T("1993-nickelodeon-nick-news-salute-your-shorts-rugrats-doug-ren-stimpy-are-you-af","Salute Your Shorts, Doug, Ren & Stimpy and more")]},
+        T("nickelodeon-july-august96-complete","Muppet Babies, Beetlejuice and more"),T("nick050893","Muppet Babies"),T("1993-nickelodeon-nick-news-salute-your-shorts-rugrats-doug-ren-stimpy-are-you-af","Salute Your Shorts, Doug, Ren & Stimpy and more")]},
   {id:"anime-04", num:"56", name:"ANIME NIGHT", type:"archive", breaks:"toonami", icon:"🌸", blurb:"English dubs off Toonami and Adult Swim. Stay up late.",
    // Only tapes recorded off US Toonami / Adult Swim broadcasts, so every episode is the English dub. No open search here.
    ids:[{id:"2004-adult-swim-witch-hunter-robin",all:true},{id:"inuyasha-on-adult-swim",all:true},"zzAdultSwimBroadcasts",
@@ -453,7 +453,7 @@ function cleanDesc(h){
   if(/bootleg television broadcast|^\s*rinse repeat\b/i.test(String(h||"")))return "";   // an uploader's note, not about the show
   if(!h)return "";
   const t=unent(String([].concat(h).join(" ")).replace(/<(br|\/p|\/div|\/li)\s*\/?>/gi," · ").replace(/<[^>]+>/g,""));
-  const parts=t.replace(/https?:\/\/\S+/g,"").replace(/([.!?])\s+(?=[A-Z])/g,"$1\n").split(/\s*·\s*|\s*[\r\n]+\s*/).filter(p=>!/^(source|sources|credits?|links?)\s*:?\s*$/i.test(p))
+  const parts=t.replace(/https?:\/\/\S+/g,"").replace(/([.!?])\s+(?=[A-Z])/g,"$1\n").split(/\s*·\s*|\s*[\r\n]+\s*/).filter(p=>!/^((source|sources|credits?|links?)\s*:?|\d{1,2}[.)])\s*$/i.test(p))
     .map(x=>x.replace(/\s+/g," ").trim()).filter(x=>x&&x.length>1&&!DESC_JUNK.test(x));
   return parts.join(" · ").replace(/^this tape contains:?\s*·?\s*/i,"On this tape: ").replace(/this tape contains:?\s*·?\s*/ig,"On this tape: ").slice(0,260);
 }
