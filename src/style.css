@@ -535,7 +535,7 @@ body.tvmode .screen{touch-action:none}
 }
 
 /* ================= playing on a TV ================= */
-#tvBtn.on{color:var(--rec)}
+#tvBtn.on,#pip.on{color:var(--rec)}
 .castcard{position:absolute;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:2cqw;padding:6%;text-align:center;background:#0b0a0e center/cover no-repeat;color:#fff}
 .castcard::before{content:"";position:absolute;inset:0;background:rgba(9,8,12,.72)}
 .castcard>*{position:relative}
@@ -554,7 +554,7 @@ body.tvmode .screen{touch-action:none}
 body.onTV .fsbar.fade{visibility:hidden}
 body.onTV .fsbar .btn:focus,body.onTV .soundbtn:focus{background:var(--amber);color:#17161b;outline:0}
 body.onTV .tvcard .btn:focus{filter:brightness(1.15);outline:0}
-body.onTV .fsbar [data-act=exit]{display:none}
+body.onTV .fsbar [data-act=exit],body.onTV .fsbar [data-act=pip]{display:none}
 body.onTV .toast{font-size:clamp(18px,2cqw,34px);bottom:8%}
 @media (max-aspect-ratio:1/1){.tvcard{grid-template-columns:auto;gap:3cqw;font-size:4cqw}.tvcard h2{font-size:7cqw}.tvcard .code{font-size:13cqw}.tvcard .btn{font-size:4.4cqw}}
 

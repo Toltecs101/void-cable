@@ -149,7 +149,7 @@ function roomTree(R,E,x,y,rnd){
 /* the tiny copy of the picture that lights everything. Blended over the last one, so cuts glow over instead of strobing. */
 function sampleLight(ts){
   const T=room.T.getContext("2d"), Z=room.T0.getContext("2d");let ok=false;
-  if(cast.on){const im=stillImg(liveStill(CHANNELS[cur]));if(imgOK(im)){try{Z.drawImage(im,0,0,32,24);ok=true}catch(e){}}}
+  if(cast.on||inPiP()){const im=stillImg(liveStill(CHANNELS[cur]));if(imgOK(im)){try{Z.drawImage(im,0,0,32,24);ok=true}catch(e){}}}
   else if(!snowOn&&(mode==="video"||mode==="tape")&&vid.readyState>=2&&vid.videoWidth){try{Z.drawImage(vid,0,0,32,24);ok=true}catch(e){}}
   if(!ok){
     if(snowOn){for(let i=0;i<24;i++){const v=70+Math.random()*90|0;Z.fillStyle=`rgb(${v},${v},${v+12})`;Z.fillRect(i%6*6,(i/6|0)*6,6,6)}}

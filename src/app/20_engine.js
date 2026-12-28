@@ -39,7 +39,7 @@ function setNow({title, sub="", link, via, remain=""}){
 }
 function stopAll(){
   mode=null;
-  vid.pause();if(!cast.on){vid.removeAttribute("src");vid.load()}
+  vid.pause();if(!cast.on&&!inPiP()){vid.removeAttribute("src");vid.load()}   // emptying the player would close the TV or the small window
   aud.pause();aud.removeAttribute("src");aud.load();
   $("ytbox").hidden=true;if(yt.player&&yt.player.stopVideo){try{yt.player.stopVideo()}catch(e){}}
   $("radioview").hidden=true;$("wxview").hidden=true;$("pvview").hidden=true;$("slate").hidden=true;pvStop();
@@ -49,7 +49,6 @@ function contextButtons(type){
   $("nextStation").hidden=type!=="radio";
   $("wxLoc").hidden=type!=="weather";
   const tv=type==="archive"||type==="nasa"||type==="prime";
-  $("pip").hidden=!(pipSupported()&&tv);
   $("nextPanel").hidden=!tv;
   $("barwrap").hidden=!tv&&type!=="tape";$("recBtn").disabled=!(type==="archive"||type==="nasa"||type==="prime");
 }
@@ -71,6 +70,7 @@ async function tune(idx,opt={}){
   stopAll();setSnow(true);$("wait").hidden=true;ghostShow(ch);showMsg("ADJUSTING THE ANTENNA…");
   roomFor(ch);stripClear();
   if(chatOn&&chatShown())chatOpen();
+  if(inPiP()&&!/^(archive|nasa|prime)$/.test(ch.type)){pipClose();vid.removeAttribute("src");vid.load()}   // nothing to show in the small window
   setNow({title:"Tuning…"});contextButtons(ch.type);renderGuide();renderViewers();heartbeat();
   try{
     if(ch.type==="archive"||ch.type==="nasa"){

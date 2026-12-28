@@ -40,19 +40,9 @@ let fsT;function pokeFsBar(){const b=$("fsbar");b.classList.remove("fade");clear
 screenEl.addEventListener("click",()=>{if(fsElement()||document.body.classList.contains("tvmode"))pokeFsBar()});
 $("fsbar").addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");if(!a)return;e.stopPropagation();pokeFsBar();
-  ({down:()=>chStep(-1),up:()=>chStep(1),sound:()=>setSound(!soundOn),couch:()=>{const c=$("fscouch");c.hidden=!c.hidden;store("voidcable.fscouch",c.hidden?"0":"1")},exit:exitFS})[a.dataset.act]();
+  ({down:()=>chStep(-1),up:()=>chStep(1),sound:()=>setSound(!soundOn),couch:()=>{const c=$("fscouch");c.hidden=!c.hidden;store("voidcable.fscouch",c.hidden?"0":"1")},pip:pipToggle,exit:exitFS})[a.dataset.act]();
 });
 $("fs").onclick=enterFS;
-function pipSupported(){return (document.pictureInPictureEnabled&&!!vid.requestPictureInPicture)||(typeof vid.webkitSupportsPresentationMode==="function"&&vid.webkitSupportsPresentationMode("picture-in-picture"))}
-$("pip").onclick=async()=>{
-  if(mode!=="video")return;
-  try{
-    if(document.pictureInPictureEnabled&&vid.requestPictureInPicture){
-      if(document.pictureInPictureElement)await document.exitPictureInPicture();else await vid.requestPictureInPicture();
-    }else vid.webkitSetPresentationMode(vid.webkitPresentationMode==="picture-in-picture"?"inline":"picture-in-picture");
-  }catch(e){toast("Start the tape playing, then try Picture in Picture again.")}
-};
-
 /* lock screen / control center */
 function updateMediaSession(title,artist){
   if(!("mediaSession" in navigator))return;

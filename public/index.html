@@ -552,7 +552,7 @@ body.tvmode .screen{touch-action:none}
 }
 
 /* ================= playing on a TV ================= */
-#tvBtn.on{color:var(--rec)}
+#tvBtn.on,#pip.on{color:var(--rec)}
 .castcard{position:absolute;inset:0;z-index:7;display:grid;place-content:center;justify-items:center;gap:2cqw;padding:6%;text-align:center;background:#0b0a0e center/cover no-repeat;color:#fff}
 .castcard::before{content:"";position:absolute;inset:0;background:rgba(9,8,12,.72)}
 .castcard>*{position:relative}
@@ -571,7 +571,7 @@ body.tvmode .screen{touch-action:none}
 body.onTV .fsbar.fade{visibility:hidden}
 body.onTV .fsbar .btn:focus,body.onTV .soundbtn:focus{background:var(--amber);color:#17161b;outline:0}
 body.onTV .tvcard .btn:focus{filter:brightness(1.15);outline:0}
-body.onTV .fsbar [data-act=exit]{display:none}
+body.onTV .fsbar [data-act=exit],body.onTV .fsbar [data-act=pip]{display:none}
 body.onTV .toast{font-size:clamp(18px,2cqw,34px);bottom:8%}
 @media (max-aspect-ratio:1/1){.tvcard{grid-template-columns:auto;gap:3cqw;font-size:4cqw}.tvcard h2{font-size:7cqw}.tvcard .code{font-size:13cqw}.tvcard .btn{font-size:4.4cqw}}
 
@@ -640,6 +640,7 @@ body.tvmode .osd{top:15%;font-size:8cqw}
         <button class="soundbtn" id="sound" type="button">Tap for sound</button>
         <div class="draghint" id="dragHint" hidden aria-hidden="true"><i></i>Drag the picture to turn the dial</div>
         <div class="castcard" id="castCard" hidden><small id="castWhere">Playing on your TV</small><b id="castTitle"></b><button class="btn" id="castStop" type="button">Change or stop</button></div>
+        <div class="castcard" id="pipCard" hidden><small>Playing in the small window</small><b id="pipTitle"></b><button class="btn" id="pipBack" type="button">Bring it back</button></div>
         <div class="tvcard" id="tvCard" hidden>
           <div><h2>Use your phone as the remote</h2>
             <ol><li>Open <b id="tvHost"></b> on your phone</li><li>Tap the TV button</li><li>Type this code</li></ol>
@@ -653,6 +654,7 @@ body.tvmode .osd{top:15%;font-size:8cqw}
           <button class="btn" type="button" data-act="up">CH ▲</button>
           <button class="btn" type="button" data-act="sound" id="fsSound">Sound</button>
           <button class="btn" type="button" data-act="couch" id="fsCouchBtn">Couch</button>
+          <button class="btn" type="button" data-act="pip" id="fsPip" hidden>Pop out</button>
           <button class="btn" type="button" data-act="exit">Exit</button>
         </div>
       </div>
@@ -672,6 +674,7 @@ body.tvmode .osd{top:15%;font-size:8cqw}
         <button class="key" id="lastBtn" type="button" title="Back to the channel you were just on">Last</button>
         <button class="key" id="chatBtn" type="button" hidden>Chat</button>
         <button class="key" id="tvBtn" type="button" aria-label="Play on a TV"><svg viewBox="0 0 24 24"><path d="M2 4h20v15h-7v-3h4V7H5v3H2zM2 12h3v2h2v2h2v2h1v3H7v-2H5v-2H2zM2 18h2v3H2z"/></svg></button>
+        <button class="key" id="pip" type="button" aria-label="Picture in picture" hidden><svg viewBox="0 0 24 24"><path d="M2 4h20v7h-3V7H5v10h5v3H2zM13 13h9v7h-9z"/></svg></button>
         <button class="key" id="fs" type="button" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg></button>
         <button class="key" id="moreBtn" type="button">More</button>
       </div>
@@ -774,7 +777,6 @@ body.tvmode .osd{top:15%;font-size:8cqw}
   <div id="sheetBody"></div>
   <div id="morePanel" hidden>
     <button class="rowbtn" id="remoteBtn" type="button" hidden>Use a phone as the remote</button>
-    <button class="rowbtn" id="pip" type="button" hidden>Picture in picture</button>
     <button class="rowbtn" id="scanBtn" type="button">Scan the channels</button>
     <button class="rowbtn" id="sleepBtn" type="button">Sleep timer</button>
     <button class="rowbtn" id="shareLink" type="button">Share this channel</button>
@@ -843,6 +845,7 @@ body.tvmode .osd{top:15%;font-size:8cqw}
       <button class="newfeat" type="button" data-f="time"><b>Tune a year</b><span>1955 to 2009 are each their own channel. Channel 15 plays tapes from today's date.</span></button>
       <button class="newfeat" type="button" data-f="tapes"><b>A VCR that works while you sleep</b><span>Press Rec, close the app, watch it tomorrow. You can lend tapes to friends.</span></button>
       <button class="newfeat" type="button" data-f="cast"><b>Put it on the TV</b><span>AirPlay or Chromecast from the TV button, or open it in your TV's browser and use your phone as the remote.</span></button>
+      <button class="newfeat" type="button" data-f="tv"><b>Pop the picture out</b><span>The small window stays up over your other apps, and still changes channels with the deck.</span></button>
       <h3>New channels</h3>
       <div id="newList"></div>
     </div>
@@ -1709,7 +1712,7 @@ function setNow({title, sub="", link, via, remain=""}){
 }
 function stopAll(){
   mode=null;
-  vid.pause();if(!cast.on){vid.removeAttribute("src");vid.load()}
+  vid.pause();if(!cast.on&&!inPiP()){vid.removeAttribute("src");vid.load()}   // emptying the player would close the TV or the small window
   aud.pause();aud.removeAttribute("src");aud.load();
   $("ytbox").hidden=true;if(yt.player&&yt.player.stopVideo){try{yt.player.stopVideo()}catch(e){}}
   $("radioview").hidden=true;$("wxview").hidden=true;$("pvview").hidden=true;$("slate").hidden=true;pvStop();
@@ -1719,7 +1722,6 @@ function contextButtons(type){
   $("nextStation").hidden=type!=="radio";
   $("wxLoc").hidden=type!=="weather";
   const tv=type==="archive"||type==="nasa"||type==="prime";
-  $("pip").hidden=!(pipSupported()&&tv);
   $("nextPanel").hidden=!tv;
   $("barwrap").hidden=!tv&&type!=="tape";$("recBtn").disabled=!(type==="archive"||type==="nasa"||type==="prime");
 }
@@ -1741,6 +1743,7 @@ async function tune(idx,opt={}){
   stopAll();setSnow(true);$("wait").hidden=true;ghostShow(ch);showMsg("ADJUSTING THE ANTENNA…");
   roomFor(ch);stripClear();
   if(chatOn&&chatShown())chatOpen();
+  if(inPiP()&&!/^(archive|nasa|prime)$/.test(ch.type)){pipClose();vid.removeAttribute("src");vid.load()}   // nothing to show in the small window
   setNow({title:"Tuning…"});contextButtons(ch.type);renderGuide();renderViewers();heartbeat();
   try{
     if(ch.type==="archive"||ch.type==="nasa"){
@@ -2276,19 +2279,9 @@ let fsT;function pokeFsBar(){const b=$("fsbar");b.classList.remove("fade");clear
 screenEl.addEventListener("click",()=>{if(fsElement()||document.body.classList.contains("tvmode"))pokeFsBar()});
 $("fsbar").addEventListener("click",e=>{
   const a=e.target.closest("[data-act]");if(!a)return;e.stopPropagation();pokeFsBar();
-  ({down:()=>chStep(-1),up:()=>chStep(1),sound:()=>setSound(!soundOn),couch:()=>{const c=$("fscouch");c.hidden=!c.hidden;store("voidcable.fscouch",c.hidden?"0":"1")},exit:exitFS})[a.dataset.act]();
+  ({down:()=>chStep(-1),up:()=>chStep(1),sound:()=>setSound(!soundOn),couch:()=>{const c=$("fscouch");c.hidden=!c.hidden;store("voidcable.fscouch",c.hidden?"0":"1")},pip:pipToggle,exit:exitFS})[a.dataset.act]();
 });
 $("fs").onclick=enterFS;
-function pipSupported(){return (document.pictureInPictureEnabled&&!!vid.requestPictureInPicture)||(typeof vid.webkitSupportsPresentationMode==="function"&&vid.webkitSupportsPresentationMode("picture-in-picture"))}
-$("pip").onclick=async()=>{
-  if(mode!=="video")return;
-  try{
-    if(document.pictureInPictureEnabled&&vid.requestPictureInPicture){
-      if(document.pictureInPictureElement)await document.exitPictureInPicture();else await vid.requestPictureInPicture();
-    }else vid.webkitSetPresentationMode(vid.webkitPresentationMode==="picture-in-picture"?"inline":"picture-in-picture");
-  }catch(e){toast("Start the tape playing, then try Picture in Picture again.")}
-};
-
 /* lock screen / control center */
 function updateMediaSession(title,artist){
   if(!("mediaSession" in navigator))return;
@@ -3115,6 +3108,33 @@ function tvPaired(){
   setTimeout(()=>{if(!soundOn)$("sound").focus()},600);
 }
 
+/* ================= PICTURE IN PICTURE =================
+   The picture pops out into a small window that stays up over other apps. The page is still the tuner: change the channel and the
+   small window changes with it. Tape channels and the VCR only: a YouTube player, the weather and the guide aren't one video. */
+const SAFARI_PIP=typeof vid.webkitSupportsPresentationMode==="function"&&typeof vid.webkitSetPresentationMode==="function"&&vid.webkitSupportsPresentationMode("picture-in-picture");
+const pipSupported=()=>SAFARI_PIP||!!(document.pictureInPictureEnabled&&vid.requestPictureInPicture);
+const canPop=()=>mode==="video"||mode==="tape";
+function pipClose(){
+  try{if(SAFARI_PIP)vid.webkitSetPresentationMode("inline");else if(document.pictureInPictureElement)document.exitPictureInPicture().catch(()=>{})}catch(e){}
+}
+async function pipToggle(){
+  if(inPiP()){pipClose();return}
+  if(cast.on){toast("It's on your TV right now.");return}
+  if(!canPop()){toast("This channel can't pop out. Tape channels can.");return}
+  if(vid.readyState<1){toast("Wait for the picture to come in, then try again.");return}
+  try{if(SAFARI_PIP)vid.webkitSetPresentationMode("picture-in-picture");else await vid.requestPictureInPicture()}
+  catch(e){toast("Wait for the picture to come in, then try again.")}
+}
+function pipCard(){
+  const on=inPiP();$("pip").classList.toggle("on",on);$("pip").setAttribute("aria-pressed",on);
+  $("pipCard").hidden=!(on&&canPop());if($("pipCard").hidden)return;
+  $("pipTitle").textContent=$("title").textContent;const u=mode==="video"?liveStill(CHANNELS[cur]):"";$("pipCard").style.backgroundImage=u?`url("${u}")`:"none";
+}
+for(const ev of ["enterpictureinpicture","leavepictureinpicture","webkitpresentationmodechanged"])vid.addEventListener(ev,()=>setTimeout(pipCard,0));
+new MutationObserver(pipCard).observe($("title"),{childList:true,characterData:true,subtree:true});
+$("pip").onclick=pipToggle;$("pipBack").onclick=e=>{e.stopPropagation();pipClose()};
+$("pip").hidden=!pipSupported();$("fsPip").hidden=!pipSupported();
+
 /* === lineup + look v2 === pixel logos, categories, channel cards, what's new, menu (picture / set / static), poll, CH 1 guide.
    Everything here is additive: it reads player state and calls tune(); the playback engine above is untouched. */
 const PICO={0:"#000000",1:"#1D2B53",2:"#7E2553",3:"#008751",4:"#AB5236",5:"#5F574F",6:"#C2C3C7",7:"#FFF1E8",8:"#FF004D",9:"#FFA300",a:"#FFEC27",b:"#00E436",c:"#29ADFF",d:"#83769C",e:"#FF77A8",f:"#FFCCAA"};
@@ -3591,7 +3611,7 @@ function roomTree(R,E,x,y,rnd){
 /* the tiny copy of the picture that lights everything. Blended over the last one, so cuts glow over instead of strobing. */
 function sampleLight(ts){
   const T=room.T.getContext("2d"), Z=room.T0.getContext("2d");let ok=false;
-  if(cast.on){const im=stillImg(liveStill(CHANNELS[cur]));if(imgOK(im)){try{Z.drawImage(im,0,0,32,24);ok=true}catch(e){}}}
+  if(cast.on||inPiP()){const im=stillImg(liveStill(CHANNELS[cur]));if(imgOK(im)){try{Z.drawImage(im,0,0,32,24);ok=true}catch(e){}}}
   else if(!snowOn&&(mode==="video"||mode==="tape")&&vid.readyState>=2&&vid.videoWidth){try{Z.drawImage(vid,0,0,32,24);ok=true}catch(e){}}
   if(!ok){
     if(snowOn){for(let i=0;i<24;i++){const v=70+Math.random()*90|0;Z.fillStyle=`rgb(${v},${v},${v+12})`;Z.fillRect(i%6*6,(i/6|0)*6,6,6)}}
