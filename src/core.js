@@ -59,13 +59,13 @@ const CHANNELS = [
         T("cartoon-network-october-1-2004-woc_202509","Cartoon Network Fridays"),
         T("SmokesVHSTape1036","Ed, Edd n Eddy, Kids Next Door and more",/Disc 2/),T("cartoon-network-2003-and-2004-with-mucha-lucha-billy-and-mandy-woc-vhs","Mucha Lucha! and Billy & Mandy",/March 2004/),
         T("cartoon-network-fridays-spirited-grimm-juniper","Spirited Away, Billy & Mandy and Juniper Lee"),T("cartoonnetworksummer-2005kickoff","Summer 2005 Kickoff")]},
-  {id:"one-saturday", num:"78", name:"ONE SATURDAY", type:"archive", limit:14, icon:"☀️", blurb:"Recess, Pepper Ann, Doug and The Weekenders off ABC, then Toon Disney and Disney Channel till dinner.",
+  {id:"one-saturday", rev:2, num:"78", name:"ONE SATURDAY", type:"archive", limit:14, icon:"☀️", blurb:"Recess, Pepper Ann, Doug and The Weekenders off ABC, then Toon Disney and Disney Channel till dinner.",
    ids:[T("vts011_20200326","Disney's One Saturday Morning"),T("vts-01-1_20261027_0909","The Weekenders and Recess"),T("2004-toon-disney-chip-n-dales-doug-pepper-ann","Rescue Rangers, Doug and Pepper Ann"),
-        T("old-cartoons-woc-vol.-269-toon-disney-2004-6-more-hours-h-264","Darkwing Duck, TaleSpin and more"),T("old-cartoons-woc-vol.-268-toon-disney-2004-6-hours-h-264","Toon Disney"),
+        T("courage-cow-and-chicken-the-emperors-new-school-x-2-een-e-the-proud-family-x-4-b","The Proud Family, Kim Possible and more"),
         T("disneychanneljuly252002","The Parent Trap II and So Weird",/Disney Channel - July/),T("vts-01-1_20260901","Lilo & Stitch, Boy Meets World and more"),
         T("thebuzzonmaggieandbrandymr.whiskers","The Buzz on Maggie and Brandy & Mr. Whiskers"),T("lilostitchtank","Lilo & Stitch: The Series")]},
-  {id:"slime-time", rev:2, num:"31", name:"SLIME TIME", type:"archive", minDur:600, limit:24, icon:"🟢", blurb:"Nicktoons, 1993 to 2007. Hey Arnold!, Rocko, CatDog, Invader Zim and SpongeBob. Get slimed.",
-   ids:[T("vts-01-1_20261027","Hey Arnold!"),T("MP2Sep231939200Mpeg2video","Hey Arnold! and CatDog"),T("nicktoons-network-1","Rocko, Hey Arnold!, Invader Zim and more"),T("tape-59-ren-stimpy","The Ren & Stimpy Show"),
+  {id:"slime-time", rev:3, num:"31", name:"SLIME TIME", type:"archive", minDur:600, limit:24, icon:"🟢", blurb:"Nicktoons, 1993 to 2007. Hey Arnold!, Rocko, CatDog, Invader Zim and SpongeBob. Get slimed.",
+   ids:[T("vts-01-1_20261027","Hey Arnold!"),T("MP2Sep231939200Mpeg2video","Hey Arnold! and CatDog"),T("nicktoons-network-1","Rocko, Hey Arnold!, Invader Zim and more"),
         T("nick-october-5th-2001-totallytwistedtelly-spongebob-invader-zim-kablam","SpongeBob, Invader Zim and KaBlam!"),T("nickelodeon-march-1st-2002-woc","SpongeBob SquarePants"),T("spongebob-house-party","SpongeBob's House Party"),
         T("nick-june2000","SpongeBob SquarePants and CatDog",/nick-june18/),T("vts-01-1_20260323","Jimmy Neutron, SpongeBob and more"),T("nickelodeon-nicktoons-2001-woc","Nicktoons Wild Hair Day"),
         T("nickelodeon-1998-rugrats","Rugrats"),T("2026-01-04-17-43-44-1","Rugrats and The Wild Thornberrys"),T("vts-01-1_20260516_0606","SNICK"),T("kids-choice-catdogrugrats","Kids' Choice Awards 1998"),
@@ -446,7 +446,7 @@ function cleanDesc(h){
   if(/bootleg television broadcast|^\s*rinse repeat\b/i.test(String(h||"")))return "";   // an uploader's note, not about the show
   if(!h)return "";
   const t=unent(String([].concat(h).join(" ")).replace(/<(br|\/p|\/div|\/li)\s*\/?>/gi," · ").replace(/<[^>]+>/g,""));
-  const parts=t.replace(/https?:\/\/\S+/g,"").replace(/([.!?])\s+(?=[A-Z])/g,"$1\n").split(/\s*·\s*|\s*[\r\n]+\s*/)
+  const parts=t.replace(/https?:\/\/\S+/g,"").replace(/([.!?])\s+(?=[A-Z])/g,"$1\n").split(/\s*·\s*|\s*[\r\n]+\s*/).filter(p=>!/^(source|sources|credits?|links?)\s*:?\s*$/i.test(p))
     .map(x=>x.replace(/\s+/g," ").trim()).filter(x=>x&&x.length>1&&!DESC_JUNK.test(x));
   return parts.join(" · ").replace(/^this tape contains:?\s*·?\s*/i,"On this tape: ").replace(/this tape contains:?\s*·?\s*/ig,"On this tape: ").slice(0,260);
 }
