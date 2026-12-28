@@ -79,6 +79,9 @@ const GLYPHS={tv:"...6....6.../....6..6..../.....66...../.5555555555./.5cccccc5a
   guitar:".........66./........66../.......4..../......4...../.....4....../..9994....../.999949...../.99909999.../.999999999../..99999999../...999999.../............",
   cards:"............/..7777....../..7667..777./..7676.77977/..7766.79997/..7676.79997/..7667.77977/..7777..7777/.......8888./........88../............/............",
   spinner:"............/.....66...../....6666..../..cc6666cc../.cccc66cccc./66cc9aa9cc66/66cc9aa9cc66/.cccc66cccc./..cc6666cc../....5555..../.....55...../......5.....",
+  stone:"....6666..../..66666666../.6666666666./.6655555566./.6666556666./.6666556666./.6655555566./.6666666666./.6666666666./.6666666666./3b66666666b3/333b3333b333",
+  soda:"........88../.......8..../.......7..../..77777777../..88888888../..87878787../..88888888../...888888.../...878787.../...888888.../...777777.../............",
+  sun:".....aa...../.a...aa...a./..a......a../....9999..../...999999.../aa.999999.aa/aa.999999.aa/...999999.../....9999..../..a......a../.a...aa...a./.....aa.....",
   calendar:"............/..6......6../.8888888888./.8888888888./.7777777777./.7577577577./.7777777777./.7577588577./.7777788777./.7577577577./.7777777777./............",
   trophy:"............/.aaaaaaaaaa./a.aaaaaaaa.a/a.aaaaaaaa.a/.aaaaaaaaaa./..aaaaaaaa../...aaaaaa.../....aaaa..../.....aa...../.....aa...../...aaaaaa.../............"};
 /* channel id -> glyph, or [glyph, "ab" pairs to recolor: a becomes b] */
@@ -97,7 +100,7 @@ const LOGO_OF={
   "i-want-my-tv":["note","ae"],"player-two":"gamepad","byte-size":"floppy","kitchen-tv":"chef","orientation-day":"clipboard","duck-and-cover":"trefoil",
   "stakeout":"badge","the-unknown":"eye","rocket-serials":"raygun","dead-of-night":"skull","high-noon":"cactus","pie-fight":"pie","vacation-reel":"reel",
   "saturday-anime":["dish","6c8e"],"midnight-run":["moon","ae7c"],"giant-robot":["robot","6e8a"],"moon-tapes":["vhs","6aae"],"monster-club":["bomb","5c6b"],"astro-age":["rocket","8c"],"coming-to-vhs":["popcorn","8c"],
-  "duel-academy":"cards","chaos-control":"diamond","let-it-rip":"spinner","this-night":"calendar"};
+  "duel-academy":"cards","chaos-control":"diamond","let-it-rip":"spinner","this-night":"calendar","endsville":"stone","cartoon-fridays":"soda","one-saturday":"sun"};
 const CAT_OF={
   "void-guide":"live","void-prime":"toons","after-hours":"toons","toon-time":"toons","kids-club":"toons","action-block":"anime","cartoon-2000s":"toons",
   "slime-time":"toons","anime-04":"anime","swim-uploads":"toons","night-glow":"music","cable-access":"weird","creature-feature":"movies",
@@ -113,10 +116,10 @@ const CAT_OF={
   "orientation-day":"weird","duck-and-cover":"learn","stakeout":"tv","the-unknown":"tv","rocket-serials":"movies","dead-of-night":"movies",
   "high-noon":"movies","pie-fight":"movies","vacation-reel":"weird",
   "saturday-anime":"anime","midnight-run":"anime","giant-robot":"anime","moon-tapes":"anime","monster-club":"anime","astro-age":"anime","coming-to-vhs":"anime","duel-academy":"anime",
-  "chaos-control":"anime","let-it-rip":"anime","this-night":"tv"};
+  "chaos-control":"anime","let-it-rip":"anime","this-night":"tv","endsville":"toons","cartoon-fridays":"toons","one-saturday":"toons"};
 const CATS=[["all","Everything"],["fav","Favorites"],["new","New"],["anime","Anime"],["toons","Cartoons"],["tv","Prime time"],["movies","Movies"],["music","Music"],["weird","Weird"],["learn","Learning"],["sports","Sports"],["live","Live"]];
 const CAT_LABEL=Object.fromEntries(CATS);
-const NEW_IDS=new Set(["saturday-anime","midnight-run","giant-robot","moon-tapes","monster-club","astro-age","coming-to-vhs","duel-academy","chaos-control","let-it-rip","this-night"]);
+const NEW_IDS=new Set(["endsville","cartoon-fridays","one-saturday","saturday-anime","midnight-run","giant-robot","moon-tapes","monster-club","astro-age","coming-to-vhs","duel-academy","chaos-control","let-it-rip","this-night"]);
 
 /* ---- pixel logos: drawn once per channel on a 16x16 canvas, shown scaled up with hard pixels ---- */
 const logoCache=new Map();

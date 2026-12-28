@@ -18,6 +18,8 @@ const https = u => String(u).replace(/^http:/,"https:").replace(/ /g,"%20");
    ids: hand-picked archive.org items ({id, all:true} takes the item as is, skipping the search filters)   */
 /* helpers for the searches below: TAPE_Q = "taped off TV" (a VHS Vault item, or a title that says so); YRS = any year in a range */
 const TAPE_Q='(collection:(vhsvault) OR title:("with commercials") OR title:(WOC) OR title:(broadcast) OR title:(airing) OR title:(VHS) OR title:(recording))';
+/* T(archive.org item, what to call it, which file to take): one hand-picked tape */
+const T=(id,show,only)=>({id,all:true,show,only}), GRIM="The Grim Adventures of Billy & Mandy";
 const YRS=(a,b)=>{const y=[];for(let i=a;i<=b;i++)y.push(i);return `(year:[${a} TO ${b}] OR title:(${y.join(" OR ")}))`};
 const CHANNELS = [
   {id:"void-prime", num:"7", name:"VOID PRIME", type:"prime", icon:"⭐", blurb:"Real TV hours, Eastern time. Cartoons at dawn, anime after midnight."},
@@ -38,12 +40,36 @@ const CHANNELS = [
         "toonami-1998-full-episodes-with-commercials","toonami-2005-full-episodes-with-commercials","toonami-dbz-transformation-vhs-capture","toonami-tape-3",
         "yt-5s.com-toonami-rising-sun-saturday-morning-cartoons-2000-full-episodes-with-commercials-480p"].map(id=>({id,all:true})),
    limit:32, q:'(title:(Toonami) OR subject:(Toonami)) AND (title:(WOC) OR title:(VHS) OR title:(broadcast) OR title:(airing) OR title:(recording)) AND mediatype:movies'},
-  {id:"cartoon-2000s", num:"25", name:"CARTOON BLOCK '00s", type:"archive", breaks:"cn00s", icon:"📺", blurb:"Cartoon Network after school, 2000s.",
-   ids:["CCF-2000","blank-vhs-cn-2000s"],
-   q:'title:("Cartoon Network") AND (year:[2000 TO 2009] OR title:(2000 OR 2001 OR 2002 OR 2003 OR 2004 OR 2005 OR 2006 OR 2007 OR 2008 OR 2009)) AND mediatype:movies',
-   exclude:/(adult swim|\[as\]|commercial)/i},
-  {id:"slime-time", num:"31", name:"SLIME TIME", type:"archive", maxYear:2004, minDur:600, limit:18, exclude:/(my little pony|recreation|kirby|\blogo\b|csupo|promo break|ad break|commercial for|nick ?jr|credits)/i, icon:"🟢", blurb:"Nick in the 90s. Get slimed.",
-   q:'(title:(Nickelodeon) OR title:(Nicktoons) OR title:("Nick in the Afternoon")) AND '+TAPE_Q+' AND mediatype:movies'},
+  /* Hand-picked recordings off American TV, chosen from their descriptions and stills. A search here mostly turned up promo clips. */
+  {id:"cartoon-2000s", rev:2, num:"25", name:"CARTOON BLOCK '00s", type:"archive", limit:24, minDur:420, breaks:"cn00s", icon:"📺", blurb:"Cartoon Network after school, 2000 to 2007. Dexter, the Powerpuff Girls, Ed, Edd n Eddy, Courage and Foster's.",
+   ids:[T("CN000611WOC"),T("CN001402WOC"),T("cartoon-network-2-19-2001-1"),T("cartoon-network-june-20-2000-woc"),T("cartoon-network-december-18-2006-woc"),T("CN1CNCity"),
+        T("feb601","Cow and Chicken, Dexter's Laboratory and more"),T("Powerpuff_Girls_Cartoon_Network_WOC_2000-02","The Powerpuff Girls"),T("cn-jbvo-toonheads-2000","JBVO and ToonHeads"),
+        T("13th-annual-fancy-anvil-awards-cartoon-network-2002","The 13th Annual Fancy Anvil Awards"),T("2001-10-31-cartoon-network","Night of the Living Doo"),
+        T("cn-nov-19-2003-woc-recording","Ed, Edd n Eddy, Samurai Jack and more"),T("fosters-class-of-3000-camp-lazlo_202610","Foster's Home, Camp Lazlo and more"),
+        T("courage-cow-and-chicken-the-emperors-new-school-x-2-een-e-the-proud-family-x-4-b","Courage, Cow and Chicken and more"),
+        T("brandy-and-mr.-whiskers-american-dragon-fosters-x-3-ed-edd-n-eddy-atomic-betty-c","Foster's Home, Ed, Edd n Eddy and more"),
+        T("brandy-and-mr.-whiskers-x-2-same-fosters-camp-lazlo-catscratch-danny-phantom-ed-","Foster's Home, Camp Lazlo and more"),
+        T("tape-1-superdog-jimmy-to-end-aug-05-deinterlaced","Krypto the Superdog, Jimmy Neutron and more"),T("cnnick","The Powerpuff Girls, Hey Arnold! and more"),T("blank-vhs-cn-2000s"),T("2023-06-26-02-56-16")]},
+  {id:"endsville", num:"75", name:"ENDSVILLE", type:"archive", limit:12, breaks:"cn00s", icon:"🪦", blurb:"Billy & Mandy, all day long. Off Cartoon Network from premiere night in 2003 to the last movie.",
+   ids:[T("cartoon-netowkr-summer-2004",GRIM),T("cartoon-network-2003-and-2004-with-mucha-lucha-billy-and-mandy-woc-vhs",GRIM,/Premiere \(June 13/),
+        T("4-14-billy-and-mandy-save-christmas","Billy & Mandy Save Christmas"),T("billy-and-mandys-big-boogey-adventure","Billy & Mandy's Big Boogey Adventure"),
+        T("wrath-of-the-spider-queen","Billy & Mandy: Wrath of the Spider Queen"),T("underfist-halloween-bash-2008-ant","Underfist: Halloween Bash")]},
+  {id:"cartoon-fridays", num:"76", name:"CARTOON FRIDAYS", type:"archive", limit:12, breaks:"cn00s", icon:"🥤", blurb:"Friday nights on Cartoon Network, 2000 to 2006. New episodes, the hosts, and nobody making you go to bed.",
+   ids:[T("cartoon-cartoon-fridays-mayor-hosts-november-24-2000-full-broadcast-tape","Cartoon Cartoon Fridays"),T("cartoon-cartoon-fridays-2001-2002-full-episodes-with-commercials","Cartoon Cartoon Fridays"),
+        T("cartoon-cartoon-fridays-big-pick-2001-full-episodes-with-commercials","Cartoon Cartoon Fridays: The Big Pick"),T("cartoon-network-october-1-2004-woc_202509","Cartoon Network Fridays"),
+        T("SmokesVHSTape1036","Ed, Edd n Eddy, Kids Next Door and more",/Disc 2/),T("cartoon-network-2003-and-2004-with-mucha-lucha-billy-and-mandy-woc-vhs","Mucha Lucha! and Billy & Mandy",/March 2004/),
+        T("cartoon-network-fridays-spirited-grimm-juniper","Spirited Away, Billy & Mandy and Juniper Lee"),T("cartoonnetworksummer-2005kickoff","Summer 2005 Kickoff")]},
+  {id:"one-saturday", num:"78", name:"ONE SATURDAY", type:"archive", limit:14, icon:"☀️", blurb:"Recess, Pepper Ann, Doug and The Weekenders off ABC, then Toon Disney and Disney Channel till dinner.",
+   ids:[T("vts011_20200326","Disney's One Saturday Morning"),T("vts-01-1_20261027_0909","The Weekenders and Recess"),T("2004-toon-disney-chip-n-dales-doug-pepper-ann","Rescue Rangers, Doug and Pepper Ann"),
+        T("old-cartoons-woc-vol.-269-toon-disney-2004-6-more-hours-h-264","Darkwing Duck, TaleSpin and more"),T("old-cartoons-woc-vol.-268-toon-disney-2004-6-hours-h-264","Toon Disney"),
+        T("disneychanneljuly252002","The Parent Trap II and So Weird",/Disney Channel - July/),T("vts-01-1_20260901","Lilo & Stitch, Boy Meets World and more"),
+        T("thebuzzonmaggieandbrandymr.whiskers","The Buzz on Maggie and Brandy & Mr. Whiskers"),T("lilostitchtank","Lilo & Stitch: The Series")]},
+  {id:"slime-time", rev:2, num:"31", name:"SLIME TIME", type:"archive", minDur:600, limit:24, icon:"🟢", blurb:"Nicktoons, 1993 to 2007. Hey Arnold!, Rocko, CatDog, Invader Zim and SpongeBob. Get slimed.",
+   ids:[T("vts-01-1_20261027","Hey Arnold!"),T("MP2Sep231939200Mpeg2video","Hey Arnold! and CatDog"),T("nicktoons-network-1","Rocko, Hey Arnold!, Invader Zim and more"),T("tape-59-ren-stimpy","The Ren & Stimpy Show"),
+        T("nick-october-5th-2001-totallytwistedtelly-spongebob-invader-zim-kablam","SpongeBob, Invader Zim and KaBlam!"),T("nickelodeon-march-1st-2002-woc","SpongeBob SquarePants"),T("spongebob-house-party","SpongeBob's House Party"),
+        T("nick-june2000","SpongeBob SquarePants and CatDog",/nick-june18/),T("vts-01-1_20260323","Jimmy Neutron, SpongeBob and more"),T("nickelodeon-nicktoons-2001-woc","Nicktoons Wild Hair Day"),
+        T("nickelodeon-1998-rugrats","Rugrats"),T("2026-01-04-17-43-44-1","Rugrats and The Wild Thornberrys"),T("vts-01-1_20260516_0606","SNICK"),T("kids-choice-catdogrugrats","Kids' Choice Awards 1998"),
+        T("nickelodeon-july-august96-complete","Muppet Babies, Beetlejuice and more"),T("nick050893"),T("1993-nickelodeon-nick-news-salute-your-shorts-rugrats-doug-ren-stimpy-are-you-af","Salute Your Shorts, Doug, Ren & Stimpy and more")]},
   {id:"anime-04", num:"56", name:"ANIME NIGHT", type:"archive", breaks:"toonami", icon:"🌸", blurb:"English dubs off Toonami and Adult Swim. Stay up late.",
    // Only tapes recorded off US Toonami / Adult Swim broadcasts, so every episode is the English dub. No open search here.
    ids:[{id:"2004-adult-swim-witch-hunter-robin",all:true},{id:"inuyasha-on-adult-swim",all:true},"zzAdultSwimBroadcasts",
@@ -189,7 +215,7 @@ const CHANNELS = [
    exclude:/(anime ?rg|\bdvds?\b|complete collection|box ?set)/i},
   {id:"checkerboard-98", num:"27", name:"CHECKERBOARD '98", type:"archive", shows:true, limit:18, minDur:900, maxYear:1999, icon:"🏁", blurb:"Cartoon Network in the checkerboard years. Cartoon Cartoons, Cult Toons, Toon Heads.",
    q:'title:("Cartoon Network") AND '+YRS(1992,1999)+' AND mediatype:movies', exclude:/(adult swim|\[as\])/i},
-  {id:"home-by-330", num:"34", name:"HOME BY 3:30", type:"archive", shows:true, limit:20, minDur:900, maxYear:2000, icon:"🚌", blurb:"Backpack down, TV on. The Disney Afternoon, Animaniacs, Tiny Toons and Batman.",
+  {id:"home-by-330", rev:2, exclude:/(dubbelg|lassie|sing[- ]along)/i, num:"34", name:"HOME BY 3:30", type:"archive", shows:true, limit:20, minDur:900, maxYear:2000, icon:"🚌", blurb:"Backpack down, TV on. The Disney Afternoon, Animaniacs, Tiny Toons and Batman.",
    q:'(title:("Disney Afternoon") OR title:("Rescue Rangers") OR title:(DuckTales) OR title:(TaleSpin) OR title:("Darkwing Duck") OR title:("Goof Troop") OR title:(Animaniacs) OR title:("Tiny Toon") OR title:("Batman: The Animated")) AND '+TAPE_Q+' AND mediatype:movies',
    match:/(disney afternoon|rescue rangers|ducktales|duck tales|talespin|darkwing|goof troop|animaniacs|tiny toon|batman)/i},
   {id:"cartoon-express", num:"42", name:"CARTOON EXPRESS", type:"archive", shows:true, limit:24, minDur:900, maxYear:2004, icon:"👻", blurb:"Yogi, Scooby, the Flintstones and the Jetsons, taped off Boomerang and the USA Cartoon Express.",
@@ -456,7 +482,7 @@ async function archiveSearch(q, rows=300, sort="identifier asc"){
 }
 async function pool(list,n,fn){const out=new Array(list.length);let i=0;await Promise.all(Array.from({length:Math.min(n,list.length)},async()=>{while(i<list.length){const k=i++;out[k]=await fn(list[k],k)}}));return out}
 async function buildArchive(ch){
-  const fixed=(ch.ids||[]).map(x=>typeof x==="string"?{identifier:x}:{identifier:x.id,all:!!x.all});
+  const fixed=(ch.ids||[]).map(x=>typeof x==="string"?{identifier:x}:{identifier:x.id,all:!!x.all,only:x.only,show:x.show});
   let found=[];
   if(ch.q){try{found=(await archiveSearch(ch.q,ch.rows||300,ch.sort)).filter(d=>!fixed.some(f=>f.identifier===d.identifier))}catch(e){if(!fixed.length)throw e}}
   if(!fixed.length&&!found.length) throw new Error("no tapes");
@@ -502,6 +528,7 @@ function tapeSegs(ch,d,m){
     const groups={}, shots={};
     for(const f of m.files){
       const th=f.format==="Thumbnail"&&f.name.match(/^([^/]+\.thumbs\/)(.+)_(\d{6})\.jpg$/);if(th){(shots[th[2]]||=[]).push(+th[3]);continue}
+      if(d.only&&!d.only.test(f.name))continue;
       if(!/\.mp4$/i.test(f.name)||f.private==="true"||NON_EN_FILE.test(f.name)||(+f.height&&+f.height<200)||(!d.all&&(RIP_RE.test(f.name)||FILMED_RE.test(f.name))))continue;
       if(!d.all){const hay=titleOf(d)+" "+f.name;if(ch.match&&!ch.match.test(hay))continue;if(ch.exclude&&ch.exclude.test(hay))continue;if(ch.shows&&SHOW_SKIP.test(hay))continue}
       const base=f.name.replace(/(\.ia)?\.mp4$/i,"").replace(/_512kb$/i,"");
@@ -519,14 +546,14 @@ function tapeSegs(ch,d,m){
       if(+fs[0].size&&dur>60&&(+fs[0].size*8)/(dur*1e6)<0.18)continue; // too low-bitrate to watch
       const shot=shots[base]||shots[base.split("/").pop()];
       segs.push({title:name+(bases.length>1?", "+labels[bases.indexOf(base)].toLowerCase():""), year, date, dur,
-        mbps:+fs[0].size?Math.round((+fs[0].size*8)/(dur*1e6)*100)/100:0, notes, item:d.identifier, file:fs[0].name,
+        mbps:+fs[0].size?Math.round((+fs[0].size*8)/(dur*1e6)*100)/100:0, notes, item:d.identifier, show:d.show, file:fs[0].name,
         th:shot&&shot.length?base.split("/").pop():"", tt:shot?packTimes(shot.sort((a,b)=>a-b)):""});
     }
     return segs;
 }
 /* the short form that's stored and sent, and back again */
-const slim=x=>({t:x.title,y:x.year,a:x.date||undefined,d:Math.round(x.dur*100)/100,m:x.mbps||undefined,n:x.notes||undefined,i:x.item,f:x.file,h:x.th||undefined,s:x.tt||undefined,u:x.item?undefined:x.src,l:x.item?undefined:x.link,v:x.item?undefined:x.via});
-const fat=x=>hydrate({title:cleanTitle(x.t),year:x.y||"",date:x.a||"",dur:x.d,mbps:x.m||0,notes:cleanDesc(x.n),item:x.i,file:x.f,th:x.h||"",tt:x.s||"",src:x.u,link:x.l,via:x.v});
+const slim=x=>({t:x.title,w:x.show||undefined,y:x.year,a:x.date||undefined,d:Math.round(x.dur*100)/100,m:x.mbps||undefined,n:x.notes||undefined,i:x.item,f:x.file,h:x.th||undefined,s:x.tt||undefined,u:x.item?undefined:x.src,l:x.item?undefined:x.link,v:x.item?undefined:x.via});
+const fat=x=>hydrate({title:cleanTitle(x.t),show:x.w||"",year:x.y||"",date:x.a||"",dur:x.d,mbps:x.m||0,notes:cleanDesc(x.n),item:x.i,file:x.f,th:x.h||"",tt:x.s||"",src:x.u,link:x.l,via:x.v});
 function hydrate(x){
   if(x.item){x.src="https://archive.org/download/"+encodeURIComponent(x.item)+"/"+encPath(x.file);x.link="https://archive.org/details/"+x.item;x.via="via archive.org"}
   return x;
@@ -687,7 +714,7 @@ function showName(tape,ch,item){
   const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   if(q.get("c")){ // a channel, built right here
     const def=LINEUPS.get(q.get("c")),t=Date.now(),b=await buildLineup(def);
-    o.innerHTML=`<b>${q.get("c")}: ${b.segs.length} tapes, ${(b.segs.reduce((a,s)=>a+s.dur,0)/3600).toFixed(1)}h, ${Date.now()-t}ms</b><br>`+b.segs.map(s=>`${(s.dur/60).toFixed(0)}m ${s.mbps}Mb | ${esc(showName(s.title,CHANNELS.find(c=>c.id===q.get("c"))||{id:q.get("c"),name:""},s.item).name)} | ${esc(s.title)} | ${esc(s.item)}`).join("<br>");
+    o.innerHTML=`<b>${q.get("c")}: ${b.segs.length} tapes, ${(b.segs.reduce((a,s)=>a+s.dur,0)/3600).toFixed(1)}h, ${Date.now()-t}ms</b><br>`+b.segs.map(s=>`${(s.dur/60).toFixed(0)}m ${s.mbps}Mb | ${esc((s.show?{name:s.show}:showName(s.title,CHANNELS.find(c=>c.id===q.get("c"))||{id:q.get("c"),name:""},s.item)).name)} | ${esc(s.title)} | ${esc(s.item)}`).join("<br>");
     document.getElementById("done").textContent="ALLDONE";return}
   const rows=await Promise.all(ids.map(async id=>{
     const m=await getJSON("https://archive.org/metadata/"+id).catch(()=>null);if(!m||!m.metadata)return `<h3>${id} NOT FOUND</h3>`;

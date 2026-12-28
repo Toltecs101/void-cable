@@ -564,3 +564,4 @@ body.onTV .toast{font-size:clamp(18px,2cqw,34px);bottom:8%}
 body.tvmode .osd{top:15%;font-size:8cqw}
 .screen:fullscreen .osd{top:15%;font-size:8cqw}
 .rowbtn:disabled{opacity:.5}
+.deck-b.live-row{grid-template-columns:minmax(0,1.35fr)}
