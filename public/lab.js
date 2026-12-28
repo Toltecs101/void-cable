@@ -721,7 +721,7 @@ function showName(tape,ch,item){
  }
  rows.sort((a,b)=>(a.ch+a.x.item+a.x.th).localeCompare(b.ch+b.x.item+b.x.th));
  document.getElementById("done").textContent="rows "+rows.length;
- rows.slice((p-1)*per,p*per).forEach(({ch,x,nm},i)=>{
+ const pick=(q.get("i")||"").split(",").filter(Boolean).map(Number);(pick.length?pick.map(k=>rows[k-1]):rows.slice((p-1)*per,p*per)).forEach(({ch,x,nm},i)=>{
   const h=document.createElement("h3");h.textContent=((p-1)*per+i+1)+" | "+ch+" | "+x.item+" | "+x.th+" | "+Math.round(x.dur/60)+"m";o.append(h);
   const r=document.createElement("div");r.className="r";const T=stillTimes(x);
   for(let j=0;j<N;j++){const t=x.dur*(j+.5)/N;const im=new Image();im.src=stillFor(x,t);r.append(im)}

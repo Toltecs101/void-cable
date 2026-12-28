@@ -18,7 +18,8 @@ const https = u => String(u).replace(/^http:/,"https:").replace(/ /g,"%20");
    ids: hand-picked archive.org items ({id, all:true} takes the item as is, skipping the search filters)   */
 /* helpers for the searches below: TAPE_Q = "taped off TV" (a VHS Vault item, or a title that says so); YRS = any year in a range */
 const TAPE_Q='(collection:(vhsvault) OR title:("with commercials") OR title:(WOC) OR title:(broadcast) OR title:(airing) OR title:(VHS) OR title:(recording))';
-/* T(archive.org item, what to call it, which file to take): one hand-picked tape */
+/* T(archive.org item, what to call it, which file to take): one hand-picked tape. For a tape in several files, the name can be
+   {file: name}, and a file named "" is left out. */
 const T=(id,show,only)=>({id,all:true,show,only}), GRIM="The Grim Adventures of Billy & Mandy";
 const YRS=(a,b)=>{const y=[];for(let i=a;i<=b;i++)y.push(i);return `(year:[${a} TO ${b}] OR title:(${y.join(" OR ")}))`};
 const CHANNELS = [
@@ -42,7 +43,13 @@ const CHANNELS = [
    limit:32, q:'(title:(Toonami) OR subject:(Toonami)) AND (title:(WOC) OR title:(VHS) OR title:(broadcast) OR title:(airing) OR title:(recording)) AND mediatype:movies'},
   /* Hand-picked recordings off American TV, chosen from their descriptions and stills. A search here mostly turned up promo clips. */
   {id:"cartoon-2000s", rev:2, num:"25", name:"CARTOON BLOCK '00s", type:"archive", limit:24, minDur:420, breaks:"cn00s", icon:"📺", blurb:"Cartoon Network after school, 2000 to 2007. Dexter, the Powerpuff Girls, Ed, Edd n Eddy, Courage and Foster's.",
-   ids:[T("CN000611WOC"),T("CN001402WOC"),T("cartoon-network-2-19-2001-1"),T("cartoon-network-june-20-2000-woc"),T("cartoon-network-december-18-2006-woc"),T("CN1CNCity"),
+   ids:[T("CN000611WOC",{VTS_01_1:"Blue Submarine No. 6",VTS_01_2:"Blue Submarine No. 6",VTS_01_3:"Scooby-Doo",VTS_01_4:"Johnny Bravo",VTS_01_5:"Johnny Bravo",VTS_02_1:"Ed, Edd n Eddy",
+          VTS_02_2:"Dexter's Laboratory",VTS_02_3:"Looney Tunes",VTS_02_4:"Tom and Jerry",VTS_02_5:"The Flintstones",VTS_03_1:"The Flintstones",VTS_03_2:"Scooby-Doo",VTS_03_3:"Ed, Edd n Eddy"}),
+        T("CN001402WOC",{"Vts 01 1-1":"","Vts 01 2-1":"Animaniacs","Vts 01 3-1":"Tiny Toon Adventures","Vts 01 4-1":"Batman: The Animated Series","Vts 02 1-1":"Scooby-Doo","Vts 02 2-1":""}),
+        T("cartoon-network-2-19-2001-1",{"Cartoon Network 2 19 2001 (1)":"Scooby-Doo","Cartoon Network 2 19 2001 (2)":"Cow and Chicken","Cartoon Network 2 19 2001 (3)":"Dexter's Laboratory","Cartoon Network 2 19 2001 (4)":"Dragon Ball Z"}),
+        T("cartoon-network-june-20-2000-woc",{VTS_04_4:"Freakazoid!",VTS_05_1:"Freakazoid!",VTS_05_2:"The Jetsons",VTS_05_3:"The Jetsons",VTS_05_4:"2 Stupid Dogs",VTS_06_1:"2 Stupid Dogs",
+          VTS_06_2:"Gumby",VTS_06_3:"Gumby",VTS_06_4:"Tom and Jerry",VTS_07_1:"Tom and Jerry",VTS_07_2:""}),
+        T("cartoon-network-december-18-2006-woc"),T("CN1CNCity"),
         T("feb601","Cow and Chicken, Dexter's Laboratory and more"),T("Powerpuff_Girls_Cartoon_Network_WOC_2000-02","The Powerpuff Girls"),T("cn-jbvo-toonheads-2000","JBVO and ToonHeads"),
         T("13th-annual-fancy-anvil-awards-cartoon-network-2002","The 13th Annual Fancy Anvil Awards"),T("2001-10-31-cartoon-network","Night of the Living Doo"),
         T("cn-nov-19-2003-woc-recording","Ed, Edd n Eddy, Samurai Jack and more"),T("fosters-class-of-3000-camp-lazlo_202610","Foster's Home, Camp Lazlo and more"),
@@ -539,7 +546,8 @@ function tapeSegs(ch,d,m){
     if(bases.length>(d.all?16:10))bases=shuffleSeeded(bases,seedOf(d.identifier)).slice(0,d.all?16:10).sort();   // one big upload can't take over a channel
     let labels=bases.map(partLabel);if(new Set(labels).size<labels.length)labels=bases.map((_,i)=>`Part ${i+1}`);
     for(const base of bases){
-      const fs=groups[base];
+      const fs=groups[base], show=d.show&&typeof d.show==="object"?d.show[base]:d.show;
+      if(show==="")continue;
       const dur=Math.max(...fs.map(f=>parseLen(f.length)));
       if(dur<(ch.minDur||(ch.shows?600:20))||dur>(ch.maxDur||Infinity))continue;
       fs.sort((a,b)=>(+a.size||9e12)-(+b.size||9e12));
@@ -547,7 +555,7 @@ function tapeSegs(ch,d,m){
       if(+fs[0].size&&dur>60&&(+fs[0].size*8)/(dur*1e6)<0.18)continue; // too low-bitrate to watch
       const shot=shots[base]||shots[base.split("/").pop()];
       segs.push({title:name+(bases.length>1?", "+labels[bases.indexOf(base)].toLowerCase():""), year, date, dur,
-        mbps:+fs[0].size?Math.round((+fs[0].size*8)/(dur*1e6)*100)/100:0, notes, item:d.identifier, show:d.show, file:fs[0].name,
+        mbps:+fs[0].size?Math.round((+fs[0].size*8)/(dur*1e6)*100)/100:0, notes, item:d.identifier, show, file:fs[0].name,
         th:shot&&shot.length?base.split("/").pop():"", tt:shot?packTimes(shot.sort((a,b)=>a-b)):""});
     }
     return segs;
