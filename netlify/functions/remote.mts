@@ -5,7 +5,7 @@ import type { Config, Context } from "@netlify/functions";
 // the TV polls for them. The TV also posts what it's playing so the phone can show it.
 //   commands: c/<code>/<time>-<rand>  (one key each, value = JSON command)
 //   state:    s/<code>                (latest "now playing" from the TV)
-const COMMANDS = new Set(["up", "down", "sound", "full", "tune", "react"]);
+const COMMANDS = new Set(["hi", "up", "down", "sound", "full", "tune", "react"]);
 const WINDOW_MS = 30_000;
 
 export default async (req: Request, context: Context) => {
